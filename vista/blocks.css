@@ -726,7 +726,7 @@ table.mat a { color: inherit; text-decoration: underline; text-underline-offset:
   .pz.ab .pz-bt::after { transform: rotate(45deg); }
   .pz:not(.ab) > .pz-cab .rblk { display: none; }
   .pz:not(.ab) > .pz-cu { display: none; }
-  .pz-cu { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; justify-content: space-evenly; overflow: hidden; }
+  .pz-cu { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; justify-content: flex-start; gap: calc(var(--u) * 8); overflow: hidden; }   /* v11.73 · bloques pegados arriba, sin franjas vacías (Josep) */
   .pz-cu > .blk { flex: none; background: none; border: 0; border-radius: 0; box-shadow: none; overflow: visible; }
   .pz-cu > .blk + .blk { border-top: 1px solid color-mix(in srgb, var(--linea) 70%, transparent); }
   .pz-cu > .blk > .blk-cu { flex: none; overflow: visible; }

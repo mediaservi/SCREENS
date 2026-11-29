@@ -3,7 +3,7 @@
    Fuentes: NovaStar solo de novastar.show y novastar.tech; PIXELHUE de pixelhue.com. Lo de detrás del signo igual es JSON puro (lo lee el panel). GPL-3.0 · mediaservi.com */
 globalThis.SC_EQUIPOS = {
  "v": 1,
- "actualizado": "2026-11-13",
+ "actualizado": "2026-11-29",
  "fuentes": {
   "NOVASTAR": "Solo novastar.show y novastar.tech (fichas de producto y sus PDF)",
   "PIXELHUE": "pixelhue.com y sus fichas técnicas"
@@ -268,8 +268,8 @@ globalThis.SC_EQUIPOS = {
     "opt": 1,
     "ppo": 6,
     "capPx": 3900000,
-    "maxW": 4096,
-    "maxH": 4096,
+    "maxW": 3840,
+    "maxH": 2560,
     "escalador": "si",
     "resumen": "Controladora COEX · 1 capa · HDMI 1.3 con bucle · 6 puertos Ethernet + 1 SFP+ · hasta 3,9 Mpx",
     "url": "",
@@ -287,8 +287,8 @@ globalThis.SC_EQUIPOS = {
     "opt": 2,
     "ppo": 10,
     "capPx": 3900000,
-    "maxW": 4096,
-    "maxH": 4096,
+    "maxW": 3840,
+    "maxH": 2560,
     "escalador": "si",
     "resumen": "Controladora COEX · 3 capas · 2 HDMI 1.3 y 3G-SDI · 6 puertos Ethernet + 2 fibras · hasta 3,9 Mpx",
     "url": "",

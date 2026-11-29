@@ -33,7 +33,7 @@ import { interpretar } from './peticion.js';
 import { vistasTecnicas, activarVistas } from './vistas.js';
 import { t, idiomaInicial, fijarIdioma, idioma, IDIOMAS } from './i18n.js';
 
-const VERSION = 'v11.73';
+const VERSION = 'v11.74';
 // v8.9 · crédito común de AVHUB (credito.js) y seta de aviso de fallos (fallo.js), los mismos en toda la familia
 if (window.AVCREDITO) window.AVCREDITO.alCambiar(() => { try { pintarCabecera(); } catch (e) {} });
 if (window.AVFALLO) { const bi = document.querySelector('#btn-idioma'); if (bi) { const bf = window.AVFALLO.boton({ app: 'SCREENS', version: VERSION, idioma: () => idioma() }); bf.id = 'btn-fallo'; bi.before(bf);
@@ -858,7 +858,7 @@ function bloqueObst(sala) {
 }
 function partesLed(c) {
   const l = E.led, lista = c.lista || [];
-  const opts = lista.map(m => `<option value="${m.crm}"${m.crm === l.crm ? ' selected' : ''}${enStock(m) ? ' class="stk"' : ''}>[${m.pitch}p] ${m.crm}</option>`).join('');
+  const opts = lista.map(m => `<option value="${m.crm}"${m.crm === l.crm ? ' selected' : ''}${enStock(m) ? ' class="stk"' : ''}>[${m.pitch}p] ${m.crm}${enStock(m) ? ' ●' : ''}</option>`).join('');
   let mat = '';
   if (estadoCat === 'cargando' && !catalogo.length) mat += `<p class="ayuda">${t('cargando')}</p>`;
   else if (!catalogo.length) mat += `<p class="aviso">${t('sinCat')}</p>`;

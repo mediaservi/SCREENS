@@ -66,7 +66,10 @@ export function interpretar(texto, tecCtx, br) {
   if (!cantidad && m && m[3] == null && c.esp.tipo !== 'sala') { cantidad = 'una'; vistos.push({ k: 'una' }); }
   if (m) {
     const a = n(m[1]), b = n(m[2]), h = m[3] != null ? n(m[3]) : NaN;
-    if (c.esp.tipo === 'sala' || (cantidad !== 'una' && !nPant && !isNaN(h))) { c.esp.tipo = 'sala'; cantidad = 'varias'; c.esp.ancho = a; c.esp.fondo = b; if (!isNaN(h)) c.esp.alto = h; vistos.push({ k: 'medida', v: isNaN(h) ? [a, b] : [a, b, h] }); }
+    /* v11.88 · «3 paredes de 3,5 x 2 m»: dos medidas que van con las paredes son el ancho y el alto de cada pared (antes salía una sala de 3,5 × 2 de planta) */
+    const dePared = isNaN(h) && /\b(?:paredes|parets|walls|pared|paret|wall|cada una|each)\b[^\d]*$/.test(m.antes || '');
+    if (dePared && (c.esp.tipo === 'sala' || cantidad !== 'una')) { c.esp.tipo = 'sala'; cantidad = 'varias'; c.esp.ancho = a; c.esp.fondo = a; c.esp.alto = b; vistos.push({ k: 'medida', v: [a, a, b] }); }
+    else if (c.esp.tipo === 'sala' || (cantidad !== 'una' && !nPant && !isNaN(h))) { c.esp.tipo = 'sala'; cantidad = 'varias'; c.esp.ancho = a; c.esp.fondo = b; if (!isNaN(h)) c.esp.alto = h; vistos.push({ k: 'medida', v: isNaN(h) ? [a, b] : [a, b, h] }); }
     else { c.sueltas.ancho = a; c.sueltas.alto = b; c.sueltas.formato = Math.abs(a / b - 16 / 9) < 0.003 ? '16:9' : 'libre'; c.sueltas.medPor = 'ancho'; c.sueltas.medVal = a; vistos.push({ k: 'medida', v: [a, b] }); }   // v11.54 · la medida dicha no se fuerza a 16:9
   }
   // v7.9 · varias pantallas de medidas distintas (auditorio): «una central de 6,6 x 3,7 y dos laterales (verticales) de 4,2 x 2,36»

@@ -32,7 +32,7 @@ export const BRIAN_DEF = {
   'led.encaje.aviso': 0.10, 'led.encaje.pasarseMax': 0.05, 'led.linea.factorPotencia': 0.8, 'led.linea.usoMaximo': 0.8, 'led.holo.filasMax': 2, 'led.medida.maxM': 200, 'led.cabinets.max': 20000, 'led.calor.btuPorW': 3.412, 'led.trifasica.desdeLineas': 3, 'led.fuente.pxSalida': 8847360, 'led.fuente.anchoMax': 4096, 'led.formato.tolerancia': 0.03, 'led.trifasica.tension': 400,
   /* electrónica LED (motor común con SYSTEMS: tema de app TODAS) */
   'elec.pixelesPorPuerto': 650000, 'elec.conversor.puertos': 10, 'elec.mx2000.ranurasEntrada': 2, 'elec.mx2000.ranurasSalida': 2, 'elec.mx6000.ranurasEntrada': 8, 'elec.mx6000.ranurasSalida': 8,
-  'elec.mx.tarjetaSalida.fibras': 4, 'elec.h.tarjetaRJ45.puertos': 20, 'elec.h.tarjetaFibra.fibras': 2, 'elec.h.tarjetaFibra.puertosPorFibra': 8, 'elec.reparto.maxEquipos': 4
+  'elec.mx.tarjetaSalida.fibras': 4, 'elec.h.tarjetaRJ45.puertos': 20, 'elec.h.tarjetaFibra.fibras': 2, 'elec.h.tarjetaFibra.puertosPorFibra': 8, 'elec.reparto.maxEquipos': 8
 };
 /* textos (listas y medidas): marcas por orden, cuerpos preferidos en salas y chasis por defecto */
 export const BRIAN_TXT = { 'proy.marcas.orden': 'EPSON, VIVITEK, CHRISTIE', 'proy.sala.prioridad': 'EB-L695SE', 'proy.chasis.defecto': '0,55 × 0,45 × 0,2' };

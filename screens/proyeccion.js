@@ -362,7 +362,10 @@ export function calcularPared(sup, p, { alcance, solapeMin = SOLAPE_MIN, oos = f
     }
   }
   /* la franja solo sustituye a una rejilla de varias filas (lo que en salas pequeñas hace chocar los cuerpos) y si monta con menos equipos */
-  if (mejorF && mejor && mejor.rows > 1 && !mejorF.fuera && !mejorF.limite && !mejorF.chica && mejorF.cols * mejorF.rows < mejor.cols * mejor.rows) mejor = mejorF;
+  /* v11.88 · y también cuando la pared entera no se puede cubrir dentro de lo que admite el proyector (EB-815E: una sola fila; antes elegía una imagen
+     de 250″ por encima de su máximo y salía «no realizable» aunque con una franja de imagen sí se monta, como hace la competencia) */
+  const malo = (k) => k.fuera || k.limite || k.chica;
+  if (mejorF && mejor && !malo(mejorF) && ((mejor.rows > 1 && mejorF.cols * mejorF.rows < mejor.cols * mejor.rows) || (malo(mejor) && mejorF.cols * mejorF.rows <= mejor.cols * mejor.rows))) mejor = mejorF;
   const { o, cols, rows, iw, ih, ox, oy, oxR, oyR, recX, recY, tiro, fuera, lux, limite, chica, noCubre, kb, fueraFoco, fueraMec, parcial, fSpec, fr } = mejor, vert = o === 'v';
   const nwF = vert ? ih : iw, tMin = p.trMin * nwF, tMaxZ = p.trMax * nwF;
   const pxW = vert ? p.resY : p.resX, pxH = vert ? p.resX : p.resY;

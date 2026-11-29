@@ -117,7 +117,8 @@ select.sel { width: 100%; min-width: 0; border: 1px solid var(--verde-txt); back
 .porque-v table { width: 100%; border-collapse: collapse; margin: calc(var(--u) * 8) 0; }
 .porque-v th, .porque-v td { text-align: left; padding: calc(var(--u) * 4) calc(var(--u) * 6); border-bottom: 1px solid var(--line, rgba(128,128,128,.3)); overflow-wrap: anywhere; }
 .porque-v p { margin: 0; opacity: .85; }
-.eq-elige { display: flex; justify-content: flex-end; margin-top: calc(var(--u) * -6); }
+.eq-par { display: flex; flex-direction: column; gap: calc(var(--u) * 6); min-width: 0; }
+.eq-elige { display: flex; justify-content: flex-end; }
 .eq-elige .tog { min-width: calc(var(--u) * 150); }
 /* cabinet en miniatura */
 .cabmini { display: flex; gap: calc(var(--u) * 10); align-items: center; min-height: 0; }

@@ -33,7 +33,7 @@ import '../comun/ficha.js?v=11.35';   /* v10.50 · con versión: el icono de sto
 import '../comun/voz.js';
 import { idiomaInicial, idioma, fijaIdioma, vigila, tr, IDIOMAS, NOMBRE } from './idiomas.js?v=10.71';
 idiomaInicial();   /* el idioma guardado de la familia SCREENS o, la primera vez, el del navegador */
-const ELEC = globalThis.SC_ELEC, FICHA = globalThis.SC_FICHA, VERSION = 'SCREENS v11.81';
+const ELEC = globalThis.SC_ELEC, FICHA = globalThis.SC_FICHA, VERSION = 'SCREENS v11.82';
 /* v11.79 · (auditoría LED, bloque 1 punto 6) «sin solución» explicado, como SYSTEMS: los procesadores más cercanos y qué les falta */
 function porQueSinProc(r) {
   return (ELEC.ELEC_DEVICES || []).filter((d) => !d.reproductor).map((d) => { const f = [];
@@ -1195,7 +1195,12 @@ function svgEsquema() {
   const pcK = 'elec'; g += `<rect x="${cx(pcK) - 115}" y="18" width="230" height="56" rx="8" fill="${S.ctrl}" fill-opacity=".12" stroke="${S.ctrl}" stroke-width="2.5"/>${tx(cx(pcK), 42, 'PC DE CONTROL', { w: 800, c: S.ctrl, sz: 15 })}${tx(cx(pcK), 62, 'Software del fabricante', { sz: 12.5 })}${linea(cx(pcK), 74, cx(pcK), by - 3, 'ctrl')}${tx(cx(pcK) + 10, 104, 'USB / Ethernet', { a: 'start', sz: 12.5, c: S.ctrl, w: 700 })}`;
   /* fuentes */
   const verF = Math.min(d.nF, d.nF > 4 ? 3 : 4); let cu = '';
-  for (let i = 0; i < verF; i++) { const x = X.fuentes + 16, y = by + 42 + i * 34; cu += `<rect x="${x}" y="${y}" width="36" height="23" rx="2" fill="${tc}" fill-opacity=".15" stroke="${tc}" stroke-width="1.6"/><rect x="${x + 15}" y="${y + 23}" width="6" height="4" fill="${tc}"/><rect x="${x + 9}" y="${y + 27}" width="18" height="2.5" fill="${tc}"/>` + tx(x + 46, y + 17, 'FUENTE ' + (i + 1), { a: 'start', sz: 12.5, w: 700 }); }
+  /* v11.82 · (auditoría LED, bloque 1 punto 4) cada fuente con el dibujo de su conector, el color de su generación y su nombre */
+  const idsF = entLista().flatMap(([id, k]) => Array(k).fill(id));
+  for (let i = 0; i < verF; i++) { const x = X.fuentes + 12, y = by + 42 + i * 34, cn = CONN_ID[idsF[i] || idsF[0]], gc = (GEN[cn[3]] || GEN.k1)[1];
+    cu += `<rect x="${x}" y="${y}" width="30" height="20" rx="2" fill="${tc}" fill-opacity=".15" stroke="${tc}" stroke-width="1.5"/><rect x="${x + 12}" y="${y + 20}" width="6" height="4" fill="${tc}"/><rect x="${x + 7}" y="${y + 24}" width="16" height="2.5" fill="${tc}"/>`
+      + `<rect x="${x + 35}" y="${y + 1}" width="34" height="22" rx="4" fill="${gc}" fill-opacity=".45" stroke="${tc}" stroke-opacity=".5"/><g transform="translate(${x + 37} ${y + 2.5}) scale(.75)" fill="none" stroke="${tc}" stroke-width="2" stroke-linejoin="round">${CONN_SVG[cn[4]] || ''}</g>`
+      + tx(x + 74, y + 16, cn[1], { a: 'start', sz: 12, w: 700, max: bw - 90 }); }
   if (d.nF > verF) cu += tx(cx('fuentes'), by + 42 + verF * 34 + 16, '+ ' + (d.nF - verF) + ' más', { sz: 12.5, w: 700 });
   g += caja('fuentes', cu);
   if (me) { cu = ''; for (let i = 0; i < 3; i++) cu += `<rect x="${X.media + 16}" y="${by + 44 + i * 24}" width="${bw - 32}" height="17" rx="2" fill="#14a38b" fill-opacity=".22" stroke="#14a38b"/><circle cx="${X.media + 28}" cy="${by + 52.5 + i * 24}" r="3" fill="#14a38b"/><line x1="${X.media + 40}" y1="${by + 52.5 + i * 24}" x2="${X.media + bw - 28}" y2="${by + 52.5 + i * 24}" stroke="#14a38b" stroke-width="1.4"/>`;
@@ -1208,7 +1213,7 @@ function svgEsquema() {
   /* conexiones: el color dice el tipo de cable; el backup va en discontinua */
   const etqTipo = E.tipoEntrada === 'DP' ? 'DisplayPort' : E.tipoEntrada && E.tipoEntrada !== 'MIXTO' ? E.tipoEntrada : 'HDMI/DP/SDI', etqRes = E.resEntrada === '4K' ? '4K' : E.resEntrada === 'FHD' ? '1080p' : E.resEntrada === 'HD' ? '720p' : '';
   for (let i = 0; i < n - 1; i++) { const a = keys[i], b = keys[i + 1]; let c, l1, l2, bk;
-    if (a === 'fuentes') { c = 'video'; l1 = etqTipo + ' ×' + d.nF; l2 = [etqRes, d.conCable ? (d.cab ? d.cab.ref : 'HDMI > 20 m') : ''].filter(Boolean).join(' · '); bk = false; }
+    if (a === 'fuentes') { c = 'video'; l1 = E.ent ? entTxt() : etqTipo + ' ×' + d.nF; l2 = [etqRes, d.conCable ? (d.cab ? d.cab.ref : 'HDMI > 20 m') : ''].filter(Boolean).join(' · '); bk = false; }
     else if (a === 'media') { c = 'video'; l1 = 'HDMI/DP 4K'; l2 = '×' + (me.need || r.salidas4k || 1); bk = d.backup && !me.backupNativo; }
     else if (a === 'elec' && b === 'cvt') { c = 'fibra'; l1 = 'Fibra ×' + d.fibras + (d.backup ? ' (' + d.cvt + ' + ' + d.cvt + ' backup)' : ''); l2 = 'SM/MM'; bk = d.backup; }
     else { c = 'eth'; l1 = 'Cat6 ×' + d.lines + (d.backup ? ' + ' + d.lines + ' backup' : ''); l2 = d.backup ? '= ' + d.lines * 2 + ' cables' : ''; bk = d.backup; }

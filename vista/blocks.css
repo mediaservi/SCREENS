@@ -112,7 +112,7 @@ select.sel { width: 100%; min-width: 0; border: 1px solid var(--verde-txt); back
 .aj > label { font-size: calc(var(--u) * 15); font-weight: 700; }
 .aj > label small { display: block; font-weight: 400; color: var(--tenue); font-size: calc(var(--u) * 12.5); }
 .fichas-v { display: grid; grid-template-columns: repeat(auto-fit, minmax(calc(var(--u) * 430), 1fr)); gap: calc(var(--u) * 14); align-items: start; }
-/* v11.81 · «sin solución» explicado: los procesadores más cercanos y qué les falta */
+/* v11.82 · «sin solución» explicado: los procesadores más cercanos y qué les falta */
 .porque-v { grid-column: 1 / -1; padding: calc(var(--u) * 12); border: 1px solid var(--rojo, #e5484d); border-radius: 10px; font-size: calc(var(--u) * 14); }
 .porque-v table { width: 100%; border-collapse: collapse; margin: calc(var(--u) * 8) 0; }
 .porque-v th, .porque-v td { text-align: left; padding: calc(var(--u) * 4) calc(var(--u) * 6); border-bottom: 1px solid var(--line, rgba(128,128,128,.3)); overflow-wrap: anywhere; }

@@ -4,7 +4,7 @@
 
 Web app de mediaservi.com para calcular pantallas LED y de proyección, desde una sola pantalla hasta salas inmersivas de 4 paredes y suelo. Todo funciona en **una sola pantalla fija**, sin desplazar la página en ordenador ni en TV: cabecera, franja de modo y petición, bloques de mandos, dos vistas grandes, una fila de cifras y pie. En el móvil, las mismas piezas se apilan y se recorren por dentro.
 
-**Versión actual: v11.81** · Web: **https://screens.mediaservi.com** · Licencia GPL-3.0
+**Versión actual: v11.82** · Web: **https://screens.mediaservi.com** · Licencia GPL-3.0
 
 - **Una pantalla LED** → la portada (`index.html` + `vista/una-led.js`).
 - **Varias pantallas, sala inmersiva y proyección** → la consola (`vista/consola.html?modo=varias-led | varias-proy | una-proy`, con el cálculo de `screens/app.js`), con el mismo formato.
@@ -78,7 +78,10 @@ Bloques en burbuja sobre gris (tema gris oscuro o gris claro), cabecera oscura c
 
 Los calculadores de audio y escenario que nacieron aquí (primero como «Hardware») son ya una app propia, **SYSTEMS**, con su repositorio (`mediaservi/SYSTEMS`) y su dirección (systems.mediaservi.com). Este repositorio vuelve a contener solo SCREENS.
 
-## Cambios de la versión actual (v11.81)
+## Cambios de la versión actual (v11.82)
+- **El esquema de conexión dibuja las fuentes con su conector:** cada fuente lleva el dibujo de su conector, el color de su generación (1080p · 4K30 · 4K60 · 8K · IP) y su nombre («HDMI 2.0», «NDI»…), y la flecha hacia la electrónica dice las entradas elegidas («2× HDMI 2.0 · 1× NDI»). También en el PDF. Las fotos del frontal y la trasera de cada procesador ya salían en «Equipos del proyecto», con zoom.
+
+## Cambios de la v11.81
 - **Soluciones comparables:** en «Equipos del proyecto», cada procesador alternativo lleva ELEGIR. El elegido pasa arriba y marcado, y cambia el cálculo y el PDF; «Volver a la recomendada» lo deshace. El desplegable del bloque ELECTRÓNICA sigue igual.
 
 ## Cambios de la v11.80

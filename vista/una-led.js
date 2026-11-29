@@ -33,7 +33,7 @@ import '../comun/ficha.js?v=11.35';   /* v10.50 · con versión: el icono de sto
 import '../comun/voz.js';
 import { idiomaInicial, idioma, fijaIdioma, vigila, tr, IDIOMAS, NOMBRE } from './idiomas.js?v=10.71';
 idiomaInicial();   /* el idioma guardado de la familia SCREENS o, la primera vez, el del navegador */
-const ELEC = globalThis.SC_ELEC, FICHA = globalThis.SC_FICHA, VERSION = 'SCREENS v11.82';
+const ELEC = globalThis.SC_ELEC, FICHA = globalThis.SC_FICHA, VERSION = 'SCREENS v11.83';
 /* v11.79 · (auditoría LED, bloque 1 punto 6) «sin solución» explicado, como SYSTEMS: los procesadores más cercanos y qué les falta */
 function porQueSinProc(r) {
   return (ELEC.ELEC_DEVICES || []).filter((d) => !d.reproductor).map((d) => { const f = [];
@@ -242,6 +242,14 @@ function interpreta(raw, nueva) {
   else if (SIT.sol) E.sol = SIT.sol;   /* v11.54 · «le da el sol por la tarde» */
   if (/(sin|sense|without|no) (backup|redundanc)/.test(t)) E.backup = false; else if (/backup|redundan/.test(t)) E.backup = true;
   if (/fibra|fiber|fibre/.test(t)) E.conexion = 'fibra';
+  /* v11.83 · (auditoría LED) la petición entiende las entradas de vídeo, como SYSTEMS: «2 HDMI 2.0», «NDI», «12G-SDI», «DP 1.4»… y las pone en ENTRADAS */
+  { const PAT = [['hdmi21', /hdmi\s*2\.1/], ['hdmi20', /hdmi\s*2(?:\.0)?\b(?!\.1)/], ['hdmi14', /hdmi\s*1\.4/], ['hdmi13', /hdmi\s*1\.3/], ['dp14', /(?:dp|displayport)\s*1\.4/], ['dp12', /(?:dp|displayport)\s*1\.2/], ['dp11', /(?:dp|displayport)\s*1\.1/],
+      ['sdi12g', /12\s*g[ -]?sdi/], ['sdi6g', /6\s*g[ -]?sdi/], ['sdi3g', /3\s*g[ -]?sdi|\bhd[ -]?sdi/], ['ndi', /\bndi\b/], ['st2110', /st\s*2110/], ['dvi', /\bdvi\b/], ['vga', /\bvga\b/], ['hdbt4k', /hdbaset\s*4k/], ['hdbt2k', /hdbaset/], ['usb', /\busb\b/]];
+    const NUM = { una: 1, un: 1, uno: 1, one: 1, dos: 2, two: 2, tres: 3, three: 3, cuatro: 4, quatre: 4, four: 4 }; let resto = t; const L = [];
+    PAT.forEach(([id, rx]) => { const g = new RegExp('(?:(\\d{1,2}|una|un|uno|one|dos|two|tres|three|cuatro|quatre|four)\\s*(?:x\\s*|entradas?\\s*(?:de\\s*)?|inputs?\\s*|fuentes?\\s*(?:de\\s*)?)?)?' + rx.source); const m = resto.match(g);
+      if (m) { const k = m[1] ? (NUM[m[1]] || parseInt(m[1], 10)) : 1; L.push([id, Math.min(16, Math.max(1, k))]); resto = resto.replace(m[0], ' '); } });
+    if (!L.length && /\bhdmi\b/.test(t)) { const m = t.match(/(\d{1,2})\s*(?:x\s*)?(?:entradas?\s*)?hdmi/); L.push(['hdmi20', m ? Math.min(16, +m[1]) : 1]); }
+    if (L.length && L.reduce((a, x) => a + x[1], 0) <= 16) { E.ent = L.map((x) => x.join(':')).join(','); syncEnt(); v.push(entTxt()); } }
   if (/(sin|sense|without|no) (mediaserver|media server|servidor)/.test(t)) E.marca = 'ninguno'; else if (/mediaserver|media server|servidor de|content server/.test(t)) E.marca = 'todos';
   /* v10.95 · con el modelo nombrado, el entorno y el uso son los suyos y no se elige otro por pitch, brillo ni stock */
   if (!mod && (cabMm || cabPx)) { const cerca = (x, y) => Math.abs(+x - +y) <= 1; let L = CAT.filter((m) => (!cabMm || (cerca(m.cabAncho, cabMm[0]) && cerca(m.cabAlto, cabMm[1]))) && (!cabPx || (+m.cabPixAncho === cabPx[0] && +m.cabPixAlto === cabPx[1])));

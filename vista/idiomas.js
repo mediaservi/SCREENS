@@ -20,6 +20,8 @@ const MAPA = {
   'Prueba sin backup o con escalador «Igual».': ['Try no backup or scaler «Either».', 'Prova sense backup o amb escalador «Igual».'],
   'sin salida de fibra': ['no fibre output', 'sense sortida de fibra'], 'lleva escalador': ['has a scaler', 'porta escalador'],
   'Elegir': ['Choose', 'Tria'], 'Volver a la recomendada': ['Back to the recommended one', 'Torna a la recomanada'], 'Procesador elegido': ['Chosen processor', 'Processador triat'],
+  'Cuadros': ['Frames', 'Quadres'], 'Color': ['Colour', 'Color'], 'Imágenes por segundo de la señal: a más hercios, menos píxeles por puerto': ['Signal frames per second: more hertz, fewer pixels per port', 'Imatges per segon del senyal: a més hertzs, menys píxels per port'],
+  'A 10 bit cada puerto carga menos píxeles y quedan fuera los equipos que solo trabajan a 8 bit': ['At 10 bit each port carries fewer pixels and units that only work at 8 bit are left out', 'A 10 bit cada port carrega menys píxels i queden fora els equips que només treballen a 8 bit'],
   'Por qué no hay procesador': ['Why there is no processor', 'Per què no hi ha processador'], 'Le falta': ['Missing', 'Li falta'],
   'con escalador': ['with scaler', 'amb escalador'], 'sin escalador': ['no scaler', 'sense escalador'],
   '+ Añadir entrada…': ['+ Add input…', '+ Afegir entrada…'], 'Añadir una entrada': ['Add an input', 'Afegir una entrada'], 'Fibra': ['Fibre', 'Fibra'], 'Otras': ['Others', 'Altres'],

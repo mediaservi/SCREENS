@@ -20,7 +20,10 @@ let M_POR_MM = 1, TOL_M = 0.005, PASA = 0, PX_SALIDA = 8847360, ANCHO_SALIDA = 4
 export function salidasFuente(resW, resH) { const altoMax = Math.max(1, Math.floor(PX_SALIDA / ANCHO_SALIDA)), tiras = Math.ceil(resW / ANCHO_SALIDA);
   const porEmpaque = resH <= altoMax ? Math.ceil(tiras / Math.max(1, Math.floor(altoMax / resH))) : tiras * Math.ceil(resH / altoMax);
   return Math.max(1, Math.ceil(resW * resH / PX_SALIDA), porEmpaque); }
-export function fijaParamsLed(b) { PX_SALIDA = b['led.fuente.pxSalida'] || 8847360; ANCHO_SALIDA = b['led.fuente.anchoMax'] || 4096; PX_PUERTO = b['led.pixelesPorPuerto'] || 650000; M_POR_MM = b['led.distancia.metrosPorMmPitch'] || 1; TOL_M = (b['led.medida.toleranciaMm'] || 0) / 1000; PASA = b['led.encaje.pasarseMax'] || 0; }
+/* v11.84 · (auditoría LED, bloque 2) carga por puerto según los cuadros por segundo y el color: × 60/Hz y × elec.factor10bit (BRIAN) a 10 bit */
+let PX_BASE = 650000;
+export function fijaCarga(hz, bits, f10) { PX_PUERTO = Math.round(PX_BASE * 60 / (hz > 0 ? hz : 60) * (bits === 10 ? (f10 > 0 && f10 <= 1 ? f10 : 0.75) : 1)); return PX_PUERTO; }
+export function fijaParamsLed(b) { PX_SALIDA = b['led.fuente.pxSalida'] || 8847360; ANCHO_SALIDA = b['led.fuente.anchoMax'] || 4096; PX_PUERTO = PX_BASE = b['led.pixelesPorPuerto'] || 650000; M_POR_MM = b['led.distancia.metrosPorMmPitch'] || 1; TOL_M = (b['led.medida.toleranciaMm'] || 0) / 1000; PASA = b['led.encaje.pasarseMax'] || 0; }
 
 // Superficies del espacio. Sala centrada en el origen, suelo en y = 0; el público mira hacia la pared frontal (−z).
 // Cada superficie: id, ancho y alto disponibles (m), elevación, posición del centro de su base y giro (rad) en el eje Y.

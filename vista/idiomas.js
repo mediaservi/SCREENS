@@ -18,6 +18,7 @@ const MAPA = {
   'Sin procesador que cubra este proyecto con estas opciones.': ['No processor covers this project with these options.', 'Cap processador cobreix aquest projecte amb aquestes opcions.'],
   'Prueba con fibra, sin backup o con escalador «Igual».': ['Try fibre, no backup or scaler «Either».', 'Prova amb fibra, sense backup o amb escalador «Igual».'],
   'Prueba sin backup o con escalador «Igual».': ['Try no backup or scaler «Either».', 'Prova sense backup o amb escalador «Igual».'],
+  'sin salida de fibra': ['no fibre output', 'sense sortida de fibra'], 'lleva escalador': ['has a scaler', 'porta escalador'],
   'Por qué no hay procesador': ['Why there is no processor', 'Per què no hi ha processador'], 'Le falta': ['Missing', 'Li falta'],
   'con escalador': ['with scaler', 'amb escalador'], 'sin escalador': ['no scaler', 'sense escalador'],
   '+ Añadir entrada…': ['+ Add input…', '+ Afegir entrada…'], 'Añadir una entrada': ['Add an input', 'Afegir una entrada'], 'Fibra': ['Fibre', 'Fibra'], 'Otras': ['Others', 'Altres'],
@@ -372,6 +373,7 @@ const MAPA = {
 const k = (l) => (l === 'en' ? 0 : 1);
 // textos con cifras o nombres: [expresión, (trozos, idioma) => texto]
 const REGLAS = [
+  [/^capacidad (.+) Mpx$/, (m, l) => [`capacity ${m[1]} Mpx`, `capacitat ${m[1]} Mpx`][k(l)]], [/^ancho máximo (.+) px$/, (m, l) => [`max. width ${m[1]} px`, `amplada màxima ${m[1]} px`][k(l)]], [/^alto máximo (.+) px$/, (m, l) => [`max. height ${m[1]} px`, `alçada màxima ${m[1]} px`][k(l)]], [/^(\d+) puertos RJ45$/, (m, l) => [`${m[1]} RJ45 ports`, `${m[1]} ports RJ45`][k(l)]],
   [/^(.+?): le falta (.+)$/, (m, l) => [m[1] + [': missing ', ': li falta '][k(l)], m[2].split(' · ').map((x) => x.replace(/^capacidad (.+) Mpx$/, ['capacity $1 Mpx', 'capacitat $1 Mpx'][k(l)]).replace(/^ancho máximo (.+) px$/, ['max. width $1 px', 'amplada màxima $1 px'][k(l)]).replace(/^alto máximo (.+) px$/, ['max. height $1 px', 'alçada màxima $1 px'][k(l)]).replace(/^(\d+) puertos RJ45$/, ['$1 RJ45 ports', '$1 ports RJ45'][k(l)]).replace(/^sin salida de fibra$/, ['no fibre output', 'sense sortida de fibra'][k(l)]).replace(/^sin escalador$/, ['no scaler', 'sense escalador'][k(l)]).replace(/^lleva escalador$/, ['has a scaler', 'porta escalador'][k(l)])).join(' · ')].join('')],
   [/^(\d+) \+ (\d+) backup$/, (m, l) => `${m[1]} + ${m[2]} backup`],
   [/^MANGUERA · (Al procesador|Al conversor de fibra|Al cuadro eléctrico)$/, (m, l) => [{ 'Al procesador': 'CABLE BUNDLE · To the processor', 'Al conversor de fibra': 'CABLE BUNDLE · To the fibre converter', 'Al cuadro eléctrico': 'CABLE BUNDLE · To the electrical panel' }, { 'Al procesador': 'MÀNEGA · Al processador', 'Al conversor de fibra': 'MÀNEGA · Al convertidor de fibra', 'Al cuadro eléctrico': 'MÀNEGA · Al quadre elèctric' }][k(l)][m[1]]],

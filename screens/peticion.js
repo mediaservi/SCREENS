@@ -68,7 +68,7 @@ export function interpretar(texto, tecCtx, br) {
     const a = n(m[1]), b = n(m[2]), h = m[3] != null ? n(m[3]) : NaN;
     /* v11.88 · «3 paredes de 3,5 x 2 m»: dos medidas que van con las paredes son el ancho y el alto de cada pared (antes salía una sala de 3,5 × 2 de planta) */
     const dePared = isNaN(h) && /\b(?:paredes|parets|walls|pared|paret|wall|cada una|each)\b[^\d]*$/.test(m.antes || '');
-    if (dePared && (c.esp.tipo === 'sala' || cantidad !== 'una')) { c.esp.tipo = 'sala'; cantidad = 'varias'; c.esp.ancho = a; c.esp.fondo = a; c.esp.alto = b; vistos.push({ k: 'medida', v: [a, a, b] }); }
+    if (dePared && (c.esp.tipo === 'sala' || cantidad !== 'una')) { c.esp.tipo = 'sala'; cantidad = 'varias'; c.esp.ancho = a; c.esp.fondo = a; c.esp.alto = b; c.esp.altoDePared = true; vistos.push({ k: 'medida', v: [a, a, b] }); }
     else if (c.esp.tipo === 'sala' || (cantidad !== 'una' && !nPant && !isNaN(h))) { c.esp.tipo = 'sala'; cantidad = 'varias'; c.esp.ancho = a; c.esp.fondo = b; if (!isNaN(h)) c.esp.alto = h; vistos.push({ k: 'medida', v: isNaN(h) ? [a, b] : [a, b, h] }); }
     else { c.sueltas.ancho = a; c.sueltas.alto = b; c.sueltas.formato = Math.abs(a / b - 16 / 9) < 0.003 ? '16:9' : 'libre'; c.sueltas.medPor = 'ancho'; c.sueltas.medVal = a; vistos.push({ k: 'medida', v: [a, b] }); }   // v11.54 · la medida dicha no se fuerza a 16:9
   }
@@ -124,7 +124,7 @@ export function interpretar(texto, tecCtx, br) {
   const g = t.match(/(?:ganancia|gain|guany)\s*(?:de\s*)?(\d+(?:\.\d+)?)/); if (g) { c.proy.ganancia = n(g[1]); vistos.push({ k: 'ganancia', v: c.proy.ganancia }); }
   const te = t.replace(/(?:colgad[oa]s?|penjats?|hung)\s*(?:del|from the|of the)?\s*(?:techo|sostre|ceiling)\s*(?:a|at)?\s*(?=\d)/g, 'colgado a ').match(/techo\s*(?:de|a)?\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*(?:m|metros)?\s*de techo|ceiling\s*(?:of\s*)?(\d+(?:\.\d+)?)|sostre\s*(?:de\s*|a\s*)?(\d+(?:\.\d+)?)/);
   if (!te && /pabellon|pavello|exterior|outdoor|aire libre|aire lliure|fachada|facade|facana|\bedificio\b/.test(t.replace(/(?:\bno\b|\bnot\b|n't|\bsin\b|\bsense\b|\bwithout\b|\btampoco\b|\bni\b)[^.,;:!?\n]{0,45}?(?:exterior|outdoor|outside|intemperie|aire libre|aire lliure)/g, ' '))) c.sueltas.techo = 0;   // v10.89 · sin techo que limite
-  if (te) { const v = n(te[1] || te[2] || te[3] || te[4]); c.sueltas.techo = v; if (c.esp.tipo === 'sala' && c.esp.alto == null) c.esp.alto = v; vistos.push({ k: 'techo', v }); }
+  if (te) { const v = n(te[1] || te[2] || te[3] || te[4]); c.sueltas.techo = v; if (c.esp.tipo === 'sala' && (c.esp.alto == null || (c.esp.altoDePared && v > c.esp.alto))) c.esp.alto = v;   /* v11.88 · «paredes de 3,5 x 2, techo a 2,8»: la sala mide el techo */ vistos.push({ k: 'techo', v }); }
   // v8.2 · tipo de proyección: mapping (fachada o edificio, «mapping») o pared (auditorio, pared); la sala inmersiva sale de «sala»
   if (/mapping|fachada|facade|facana|\bedificio\b|\bedifici\b|building/.test(t)) { c.proy.tipo = 'mapping'; vistos.push({ k: 'tipo', v: 'mapping' }); }
   else if (/auditorio|auditorium|auditori\b/.test(t)) { c.proy.tipo = 'pared'; vistos.push({ k: 'tipo', v: 'pared' }); }
@@ -208,5 +208,6 @@ export function interpretar(texto, tecCtx, br) {
     const fm = t.match(/\b(16:9|16:10|4:3|21:9|1:1)\b/);
     if (fm && !c.sueltas.formato) { const [fa, fb] = fm[1].split(':').map(Number), a = c.sueltas.ancho, b = c.sueltas.alto; if (!(a && b) || Math.abs(a / b - fa / fb) / (fa / fb) > 0.03) noUsado.push(fm[1]); }
   }
+  if (c.esp) delete c.esp.altoDePared;
   return { cantidad, tecnologia, cambios: c, vistos, pitch, cob: /\bcob\b/.test(t), noUsado: [...new Set(noUsado)] };
 }

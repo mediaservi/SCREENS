@@ -15,6 +15,10 @@ export const idioma = () => actual;
 export function fijaIdioma(l) { if (!IDIOMAS.includes(l)) return; actual = l; try { localStorage.setItem('screens_idioma', l); } catch (e) {} document.documentElement.lang = l; }
 
 const MAPA = {
+  'Sin procesador que cubra este proyecto con estas opciones.': ['No processor covers this project with these options.', 'Cap processador cobreix aquest projecte amb aquestes opcions.'],
+  'Prueba con fibra, sin backup o con escalador «Igual».': ['Try fibre, no backup or scaler «Either».', 'Prova amb fibra, sense backup o amb escalador «Igual».'],
+  'Prueba sin backup o con escalador «Igual».': ['Try no backup or scaler «Either».', 'Prova sense backup o amb escalador «Igual».'],
+  'Por qué no hay procesador': ['Why there is no processor', 'Per què no hi ha processador'], 'Le falta': ['Missing', 'Li falta'],
   'con escalador': ['with scaler', 'amb escalador'], 'sin escalador': ['no scaler', 'sense escalador'],
   '+ Añadir entrada…': ['+ Add input…', '+ Afegir entrada…'], 'Añadir una entrada': ['Add an input', 'Afegir una entrada'], 'Fibra': ['Fibre', 'Fibra'], 'Otras': ['Others', 'Altres'],
   'VGA y CVBS son señales analógicas: hace falta un conversor a HDMI por cada fuente.': ['VGA and CVBS are analogue signals: each source needs an HDMI converter.', 'VGA i CVBS són senyals analògics: cal un convertidor a HDMI per a cada font.'],
@@ -368,6 +372,7 @@ const MAPA = {
 const k = (l) => (l === 'en' ? 0 : 1);
 // textos con cifras o nombres: [expresión, (trozos, idioma) => texto]
 const REGLAS = [
+  [/^le falta: (.+)$/, (m, l) => [['missing: ', 'li falta: '][k(l)], m[1].split(' · ').map((x) => x.replace(/^capacidad (.+) Mpx$/, ['capacity $1 Mpx', 'capacitat $1 Mpx'][k(l)]).replace(/^ancho máximo (.+) px$/, ['max. width $1 px', 'amplada màxima $1 px'][k(l)]).replace(/^alto máximo (.+) px$/, ['max. height $1 px', 'alçada màxima $1 px'][k(l)]).replace(/^(\d+) puertos RJ45$/, ['$1 RJ45 ports', '$1 ports RJ45'][k(l)]).replace(/^sin salida de fibra$/, ['no fibre output', 'sense sortida de fibra'][k(l)]).replace(/^sin escalador$/, ['no scaler', 'sense escalador'][k(l)]).replace(/^lleva escalador$/, ['has a scaler', 'porta escalador'][k(l)])).join(' · ')].join('')],
   [/^(\d+) \+ (\d+) backup$/, (m, l) => `${m[1]} + ${m[2]} backup`],
   [/^MANGUERA · (Al procesador|Al conversor de fibra|Al cuadro eléctrico)$/, (m, l) => [{ 'Al procesador': 'CABLE BUNDLE · To the processor', 'Al conversor de fibra': 'CABLE BUNDLE · To the fibre converter', 'Al cuadro eléctrico': 'CABLE BUNDLE · To the electrical panel' }, { 'Al procesador': 'MÀNEGA · Al processador', 'Al conversor de fibra': 'MÀNEGA · Al convertidor de fibra', 'Al cuadro eléctrico': 'MÀNEGA · Al quadre elèctric' }][k(l)][m[1]]],
   [/^(\d+) \+ (\d+) backup = (\d+) cables Cat6$/, (m, l) => [`${m[1]} + ${m[2]} backup = ${m[3]} Cat6 cables`, `${m[1]} + ${m[2]} backup = ${m[3]} cables Cat6`][k(l)]],

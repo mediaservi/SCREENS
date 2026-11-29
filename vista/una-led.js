@@ -249,7 +249,8 @@ function interpreta(raw, nueva) {
     PAT.forEach(([id, rx]) => { const g = new RegExp('(?:(\\d{1,2}|una|un|uno|one|dos|two|tres|three|cuatro|quatre|four)\\s*(?:x\\s*|entradas?\\s*(?:de\\s*)?|inputs?\\s*|fuentes?\\s*(?:de\\s*)?)?)?' + rx.source); const m = resto.match(g);
       if (m) { const k = m[1] ? (NUM[m[1]] || parseInt(m[1], 10)) : 1; L.push([id, Math.min(16, Math.max(1, k))]); resto = resto.replace(m[0], ' '); } });
     if (!L.length && /\bhdmi\b/.test(t)) { const m = t.match(/(\d{1,2})\s*(?:x\s*)?(?:entradas?\s*)?hdmi/); L.push(['hdmi20', m ? Math.min(16, +m[1]) : 1]); }
-    if (L.length && L.reduce((a, x) => a + x[1], 0) <= 16) { E.ent = L.map((x) => x.join(':')).join(','); syncEnt(); v.push(entTxt()); } }
+    if (L.length && L.reduce((a, x) => a + x[1], 0) <= 16) { E.ent = L.map((x) => x.join(':')).join(','); syncEnt(); v.push(entTxt()); }
+    else if (nueva && E.ent) { E.ent = ''; E.entradas = 1; E.tipoEntrada = DEF.tipoEntrada; E.resEntrada = DEF.resEntrada; } }   /* petición nueva sin entradas: vuelven las de por defecto */
   if (/(sin|sense|without|no) (mediaserver|media server|servidor)/.test(t)) E.marca = 'ninguno'; else if (/mediaserver|media server|servidor de|content server/.test(t)) E.marca = 'todos';
   /* v10.95 · con el modelo nombrado, el entorno y el uso son los suyos y no se elige otro por pitch, brillo ni stock */
   if (!mod && (cabMm || cabPx)) { const cerca = (x, y) => Math.abs(+x - +y) <= 1; let L = CAT.filter((m) => (!cabMm || (cerca(m.cabAncho, cabMm[0]) && cerca(m.cabAlto, cabMm[1]))) && (!cabPx || (+m.cabPixAncho === cabPx[0] && +m.cabPixAlto === cabPx[1])));

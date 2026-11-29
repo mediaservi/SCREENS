@@ -4,7 +4,7 @@
 
 Web app de mediaservi.com para calcular pantallas LED y de proyección, desde una sola pantalla hasta salas inmersivas de 4 paredes y suelo. Todo funciona en **una sola pantalla fija**, sin desplazar la página en ordenador ni en TV: cabecera, franja de modo y petición, bloques de mandos, dos vistas grandes, una fila de cifras y pie. En el móvil, las mismas piezas se apilan y se recorren por dentro.
 
-**Versión actual: v11.74** · Web: **https://screens.mediaservi.com** · Licencia GPL-3.0
+**Versión actual: v11.75** · Web: **https://screens.mediaservi.com** · Licencia GPL-3.0
 
 - **Una pantalla LED** → la portada (`index.html` + `vista/una-led.js`).
 - **Varias pantallas, sala inmersiva y proyección** → la consola (`vista/consola.html?modo=varias-led | varias-proy | una-proy`, con el cálculo de `screens/app.js`), con el mismo formato.
@@ -17,7 +17,7 @@ SCREENS es uno de los apartados de AVHUB, cada uno con su subdominio: screens, s
 
 ## Icono
 
-Icono de pestaña y de app (noviembre 2026) en el estilo de placa de la familia AVHUB: placa con degradado negro a morado, filete negro y sombra verde, con el isotipo de la app. El logo de la cabecera no cambia.
+Icono de pestaña y de app: el isotipo original de la app, con su color. El icono en estilo de placa de noviembre de 2026 se retiró el 29-11-2026 por decisión de Josep.
 
 ## Para qué sirve
 
@@ -78,7 +78,10 @@ Bloques en burbuja sobre gris (tema gris oscuro o gris claro), cabecera oscura c
 
 Los calculadores de audio y escenario que nacieron aquí (primero como «Hardware») son ya una app propia, **SYSTEMS**, con su repositorio (`mediaservi/SYSTEMS`) y su dirección (systems.mediaservi.com). Este repositorio vuelve a contener solo SCREENS.
 
-## Cambios de la versión actual (v11.74)
+## Cambios de la versión actual (v11.75)
+- **Icono de pestaña y de app:** vuelve el isotipo original con su color. Se retira el icono en estilo de placa de noviembre.
+
+## Cambios de la v11.74
 - **Desplegable de cabinets · el indicio de stock se ve en todos los equipos:** los modelos con stock llevan un punto discreto (●) detrás del nombre. El fondo de color de la lista se mantiene donde el navegador lo pinta; en Mac y en el móvil, donde la lista la dibuja el sistema, el punto es lo que se ve. Sigue siendo el único indicio público de stock.
 
 ## Cambios de la v11.73

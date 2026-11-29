@@ -4,7 +4,7 @@
 
 Web app de mediaservi.com para calcular pantallas LED y de proyección, desde una sola pantalla hasta salas inmersivas de 4 paredes y suelo. Todo funciona en **una sola pantalla fija**, sin desplazar la página en ordenador ni en TV: cabecera, franja de modo y petición, bloques de mandos, dos vistas grandes, una fila de cifras y pie. En el móvil, las mismas piezas se apilan y se recorren por dentro.
 
-**Versión actual: v11.86** · Web: **https://screens.mediaservi.com** · Licencia GPL-3.0
+**Versión actual: v11.87** · Web: **https://screens.mediaservi.com** · Licencia GPL-3.0
 
 - **Una pantalla LED** → la portada (`index.html` + `vista/una-led.js`).
 - **Varias pantallas, sala inmersiva y proyección** → la consola (`vista/consola.html?modo=varias-led | varias-proy | una-proy`, con el cálculo de `screens/app.js`), con el mismo formato.
@@ -78,7 +78,10 @@ Bloques en burbuja sobre gris (tema gris oscuro o gris claro), cabecera oscura c
 
 Los calculadores de audio y escenario que nacieron aquí (primero como «Hardware») son ya una app propia, **SYSTEMS**, con su repositorio (`mediaservi/SYSTEMS`) y su dirección (systems.mediaservi.com). Este repositorio vuelve a contener solo SCREENS.
 
-## Cambios de la versión actual (v11.86)
+## Cambios de la versión actual (v11.87)
+- **Ayuda «i» entera en inglés y catalán:** tres párrafos que salían en castellano (dónde está cada opción, proyecto y PDF, y uso sin conexión).
+
+## Cambios de la v11.86
 - **ACCESOS DIRECTOS** al final de la información (botón «i»): la dirección de una pantalla LED, la primera y resaltada; después la general de SCREENS y las de varias pantallas LED, una y varias de proyección y las dos salas inmersivas. Cada línea lleva su nombre (abre la dirección), la dirección entera y COPIAR, en español, inglés y catalán.
 
 ## Cambios de la v11.85

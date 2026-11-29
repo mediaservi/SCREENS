@@ -19,6 +19,7 @@ const MAPA = {
   'Prueba con fibra, sin backup o con escalador «Igual».': ['Try fibre, no backup or scaler «Either».', 'Prova amb fibra, sense backup o amb escalador «Igual».'],
   'Prueba sin backup o con escalador «Igual».': ['Try no backup or scaler «Either».', 'Prova sense backup o amb escalador «Igual».'],
   'sin salida de fibra': ['no fibre output', 'sense sortida de fibra'], 'lleva escalador': ['has a scaler', 'porta escalador'],
+  'Elegir': ['Choose', 'Tria'], 'Volver a la recomendada': ['Back to the recommended one', 'Torna a la recomanada'], 'Procesador elegido': ['Chosen processor', 'Processador triat'],
   'Por qué no hay procesador': ['Why there is no processor', 'Per què no hi ha processador'], 'Le falta': ['Missing', 'Li falta'],
   'con escalador': ['with scaler', 'amb escalador'], 'sin escalador': ['no scaler', 'sense escalador'],
   '+ Añadir entrada…': ['+ Add input…', '+ Afegir entrada…'], 'Añadir una entrada': ['Add an input', 'Afegir una entrada'], 'Fibra': ['Fibre', 'Fibra'], 'Otras': ['Others', 'Altres'],

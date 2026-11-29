@@ -33,7 +33,7 @@ import '../comun/ficha.js?v=11.35';   /* v10.50 · con versión: el icono de sto
 import '../comun/voz.js';
 import { idiomaInicial, idioma, fijaIdioma, vigila, tr, IDIOMAS, NOMBRE } from './idiomas.js?v=10.71';
 idiomaInicial();   /* el idioma guardado de la familia SCREENS o, la primera vez, el del navegador */
-const ELEC = globalThis.SC_ELEC, FICHA = globalThis.SC_FICHA, VERSION = 'SCREENS v11.80';
+const ELEC = globalThis.SC_ELEC, FICHA = globalThis.SC_FICHA, VERSION = 'SCREENS v11.81';
 /* v11.79 · (auditoría LED, bloque 1 punto 6) «sin solución» explicado, como SYSTEMS: los procesadores más cercanos y qué les falta */
 function porQueSinProc(r) {
   return (ELEC.ELEC_DEVICES || []).filter((d) => !d.reproductor).map((d) => { const f = [];
@@ -990,8 +990,11 @@ function fichas() {
   f.push(FICHA.fichaHTML({ cat: 'Cabinet LED', icono: 'led', marca: m.family || '', modelo: m.crm, foto: m.urlFoto, fotoTrasera: m.urlFotoTrasera || m.urlTrasera || m.urlFoto2, vistas: m.fotos, acento: '#b566ff', stock: enStock(m), avisos: [] /* v10.88 · la ficha es pública y sale en el PDF: el stock interno solo en el bloque CABINET del admin */,
     specs: [['Pitch', m.pitch + ' mm'], ['Cabinet', `${m.cabAncho}×${m.cabAlto}${m.thick ? '×' + m.thick : ''} mm`], ['Píxeles', `${m.cabPixAncho}×${m.cabPixAlto}`], ['Brillo', m.nits ? m.nits + ' nits' : ''], ['Refresco', m.hz ? m.hz + ' Hz' : ''], ['Peso', m.cabKg ? fmt(m.cabKg, 1) + ' kg' : ''], ['Consumo máx.', m.wMax ? fmt(m.wMax) + ' W' : ''], ['Tarjeta', m.card || ''], ['Tecnología', m.tech || '']],
     enlace: m.crm ? 'https://traulux.net/buscar/?q=' + encodeURIComponent(m.crm) : '', enlaceTxt: 'Ficha del fabricante' }));
-  R.procs.filter((x, i) => i < 4 || x === R.proc).forEach((x, i) => f.push(FICHA.fichaHTML({ cat: x.reproductor ? 'Reproductor multimedia con controladora' : i ? 'Procesador alternativo' : 'Procesador recomendado', icono: 'elec', marca: x.marca, modelo: x.modelo, foto: x.front, fotoTrasera: x.back, acento: '#d4ff00', stock: x.enStock ? true : null, sel: !i,
-    specs: [['Puertos', x.puertos], ['Capacidad', x.capacidad], ['Escalador', x.escalador ? 'Sí' : 'No']], notas: [trM(x.resumen), x.reproductor ? 'Lleva la controladora dentro: no hace falta otro procesador.' : ''].filter(Boolean), enlaces: [[x.pdf, 'Ficha técnica (PDF)'], x.urlFab && x.url ? [x.url, 'Charmex'] : null].filter((z) => z && z[0]), piezas: (x.equipos || []).map((q) => ({ cant: q.cant, ref: q.ref, desc: trM(q.desc) })), enlace: x.urlFab || x.url, enlaceTxt: 'Ficha del fabricante' })));
+  /* v11.81 · (auditoría LED, bloque 1 punto 2) soluciones comparables, como SYSTEMS: la elegida arriba y marcada, cada alternativa con ELEGIR y «Volver a la recomendada» */
+  const elige = (x, i) => x === R.proc ? (i ? `<div class="eq-elige"><button type="button" class="tog" data-elegir="">Volver a la recomendada</button></div>` : '') : `<div class="eq-elige"><button type="button" class="tog" data-elegir="${esc(x.modelo)}">Elegir</button></div>`;
+  const ordenP = R.procs.filter((x, i) => i < 4 || x === R.proc).map((x) => [x, R.procs.indexOf(x)]).sort((a, b) => (b[0] === R.proc) - (a[0] === R.proc));
+  ordenP.forEach(([x, i]) => f.push(FICHA.fichaHTML({ cat: x.reproductor ? 'Reproductor multimedia con controladora' : i ? (x === R.proc ? 'Procesador elegido' : 'Procesador alternativo') : 'Procesador recomendado', icono: 'elec', marca: x.marca, modelo: x.modelo, foto: x.front, fotoTrasera: x.back, acento: '#d4ff00', stock: x.enStock ? true : null, sel: x === R.proc,
+    specs: [['Puertos', x.puertos], ['Capacidad', x.capacidad], ['Escalador', x.escalador ? 'Sí' : 'No']], notas: [trM(x.resumen), x.reproductor ? 'Lleva la controladora dentro: no hace falta otro procesador.' : ''].filter(Boolean), enlaces: [[x.pdf, 'Ficha técnica (PDF)'], x.urlFab && x.url ? [x.url, 'Charmex'] : null].filter((z) => z && z[0]), piezas: (x.equipos || []).map((q) => ({ cant: q.cant, ref: q.ref, desc: trM(q.desc) })), enlace: x.urlFab || x.url, enlaceTxt: 'Ficha del fabricante' }) + elige(x, i)));
   if (!R.proc && R.porque.length) f.push(`<div class="porque-v"><b>Por qué no hay procesador</b><table><tr><th>Equipo</th><th>Le falta</th></tr>${R.porque.map((q) => `<tr><td>${esc(q.d.modelo)}</td><td>${q.f.map((z) => `<span>${esc(z)}</span>`).join(' · ')}</td></tr>`).join('')}</table><p>${pruebaSinProc()}</p></div>`);
   if (R.media) f.push(FICHA.fichaHTML({ cat: R.media.tipo === 'switcher' ? 'Switcher de presentación' : 'Mediaserver', icono: 'media', marca: R.media.marca, modelo: R.media.modelo, foto: R.media.front, fotoTrasera: R.media.back, acento: '#ffb000', enlaces: [[R.media.pdf, 'Ficha técnica (PDF)'], R.media.urlFab && R.media.url ? [R.media.url, 'Charmex'] : null].filter((x) => x && x[0]), specs: [['Salidas 4K', R.media.out4k], ['Necesarias', R.r.salidas4k]], notas: [trM(R.media.resumen)], enlace: R.media.urlFab || R.media.url, enlaceTxt: 'Ficha del fabricante' }));
   return `<div class="fichas-v">${f.join('')}</div>`;
@@ -1062,6 +1065,7 @@ function monta() {
     else if (q('[data-fondo-aplica]')) { const i = $('#url-fondo'), u = i ? i.value.trim() : ''; if (u && u !== FPROP) fondoUrl(u); else if (FPROP) { E.fondo = 'propio'; cierra(); todo(); } else tostada('Pega un enlace o sube una imagen.'); }
     else if (q('[data-fondo-quita]')) { FPROP = ''; try { localStorage.removeItem(FPROP_K); } catch (er) {} if (E.fondo === 'propio') E.fondo = DEF.fondo; cierra(); todo(); tostada('Fondo propio quitado.'); }
     else if ((b = q('[data-vista]'))) { E.vista = +b.dataset.vista; todo(); }
+    else if ((b = q('[data-elegir]'))) { E.procSel = b.dataset.elegir; todo(); abre('equipo'); }
     else if ((b = q('[data-ver]'))) abre(b.dataset.ver);
     else if ((b = q('[data-cambiatema]'))) pon('tema', E.tema === 'oscuro' ? 'claro' : 'oscuro');
     else if ((b = q('[data-paso]'))) { VENT.i = (VENT.i + +b.dataset.paso + VENT.LISTA.length) % VENT.LISTA.length; VENT.pinta(); }

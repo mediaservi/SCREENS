@@ -324,15 +324,15 @@ export function calcularPared(sup, p, { alcance, solapeMin = SOLAPE_MIN, oos = f
       const kc = 1 + (cols - 1) * (1 - sMin), kr = 1 + (rows - 1) * (1 - sMin);
       /* v11.7 · sala inmersiva con proyectores de óptica fija (EB-815E, EB-805F…): además de cubrir la pared entera, se mira una sola fila que cubre todo
          el ancho y una franja de al menos «banda» metros de alto (así se montan las salas pequeñas; queda una franja sin imagen arriba y abajo) */
-      /* v11.88 · franja 2 = «tope»: si cubrir la pared pide una imagen mayor que el máximo del proyector (aun fuera de especificación), la mayor que admite,
-         con lo que sobra a los lados enmascarado (sala del Museu Egipci: frontal de 3,28 m con la misma altura de imagen que los laterales de 4,4 m) */
+      /* v11.88 · franja 2 = «tope»: si cubrir la pared pide una imagen mayor que el máximo del proyector, la que cubre el alto fuera de especificación
+         (o la mayor que admite así), con lo que sobra a los lados enmascarado (sala del Museu Egipci: frontal de 3,28 m con la misma altura de imagen que los laterales de 4,4 m) */
       for (const franja of (banda > 0 && !p.optica && rows === 1 && !(dist > 0) ? [0, 1, 2] : [0])) {
       const ihW = W / (a * kc);
       if (franja === 1 && !(ihW >= Math.min(banda, H) - 1e-6)) continue;   // una fila que cubre el ancho (si pasa del alto, lo que sobra se enmascara)
       const Hu = salaPleg ? Math.max(0.3, H - (sepP(Math.hypot(H * a, H) / 0.0254) + altoChP + 0.05)) : H;   // alto aprovechable
-      const nwTope = anchoMax(p, true), ihTope = o === 'v' ? nwTope : nwTope / a;
-      if (franja === 2 && !(nwTope > 0 && Math.max(Hu / kr, ihW) > ihTope * 1.0001 && ihTope >= ihW - 1e-6 && ihTope >= Math.min(banda, H) - 1e-6)) continue;
-      const ihNec = franja === 2 ? ihTope : franja ? ihW : Math.max(Hu / kr, ihW);   // la imagen más pequeña que cubre con el solape mínimo
+      const ihFull = Math.max(Hu / kr, ihW), aIh = (nw0) => o === 'v' ? nw0 : nw0 / a, ihTope = Math.min(ihFull, aIh(anchoMax(p, true)));
+      if (franja === 2 && !(ihFull > aIh(nwMax) * 1.0001 && ihTope >= ihW - 1e-6 && ihTope >= Math.min(banda, H) - 1e-6)) continue;
+      const ihNec = franja === 2 ? ihTope : franja ? ihW : ihFull;   // la imagen más pequeña que cubre con el solape mínimo
       let nw = o === 'v' ? ihNec : ihNec * a, tiro, fueraZoom = false, noCubre = false;
       if (dist > 0) {
         const nwLejos = dist / p.trMin, nwCerca = dist / p.trMax;   // a esa distancia, el zoom da imágenes entre nwCerca y nwLejos

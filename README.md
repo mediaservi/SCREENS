@@ -80,6 +80,7 @@ Los calculadores de audio y escenario que nacieron aquí (primero como «Hardwar
 
 ## Cambios de la versión actual (v11.88)
 - **Sala inmersiva con ultracortas de óptica fija (EB-815E):** cuando la pared entera no se puede cubrir con lo que admite el proyector, se monta una franja de imagen a lo ancho (una fila, colgada bajo el techo) en vez de elegir una imagen por encima de su máximo y dar la sala por «no realizable». Antes la franja solo se usaba en lugar de varias filas, y el EB-815E solo admite una.
+- **La misma altura de imagen en todas las paredes** de una sala con ópticas fijas en una fila: la de la pared más baja (como en el Museu Egipci, 242 cm en las tres).
 - **Pared más estrecha que la imagen máxima:** en sala con ópticas fijas, si cubrir la pared pide una imagen mayor que el máximo del proyector (aun fuera de especificación), se usa la mayor que admite y se enmascara lo que sobra a los lados (la frontal de 3,28 m sale con la misma altura de imagen que los laterales de 4,4 m).
 - **«3 paredes de 3,5 x 2 m»:** dos medidas que van con las paredes son el ancho y el alto de cada pared (antes salía una sala de 3,5 × 2 m de planta, con las laterales de 2 m).
 - **Arranque seguro:** el cálculo de proyección también se carga con la versión en la dirección.

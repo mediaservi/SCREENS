@@ -306,14 +306,14 @@ const anchoMin = (p) => (p.minDiagPulg > 0 ? p.minDiagPulg * 0.0254 * p.ar / Mat
 // tiroObjetivo, la distancia preferida en metros (pared: el proyector a la altura del público). Si el zoom no llega, el extremo más cercano
 // v10.66 · una: una pantalla = un proyector (regla de Josep, 18-11-2026). Con «una», la rejilla es siempre 1 × 1: si esa imagen no llega,
 // no cubre o pasa del máximo, sale así, con su aviso, en vez de repartirla en varios equipos. El blending solo se calcula si se pide.
-export function calcularPared(sup, p, { alcance, solapeMin = SOLAPE_MIN, oos = false, dist = 0, orient = 'auto', trObjetivo = 0, tiroObjetivo = 0, una = false, banda = 0, nitsMin = 0 } = {}) {
+export function calcularPared(sup, p, { alcance, solapeMin = SOLAPE_MIN, oos = false, dist = 0, orient = 'auto', trObjetivo = 0, tiroObjetivo = 0, una = false, banda = 0, nitsMin = 0, ihFija = 0 } = {}) {
   const W = sup.ancho, H = sup.alto, nwMax = anchoMax(p, oos), nwMin = anchoMin(p), sMin = Math.max(0, solapeMin);
   const puedeV = !p.plegada && !(p.ust && (p.shiftSube || !p.optica)) && !p.offset;   // v10.89 · las plegadas y las de lente en el borde (offset), solo en horizontal
   const ors = orient === 'vertical' ? (puedeV ? ['v'] : ['h']) : orient === 'horizontal' ? ['h'] : (puedeV ? ['h', 'v'] : ['h']);
   /* v11.13 · en una sala inmersiva los proyectores nunca van en el suelo (Josep, 24-11-2026): las ultracortas plegadas (EB-815E, EB-805F, ópticas X0xS)
      van colgadas, una sola fila, con la imagen por debajo del proyector; lo que no llega abajo queda sin imagen (aviso de cobertura parcial) */
   const salaPleg = banda > 0 && !!p.plegada, sepP = (d) => typeof p.sepUST === 'function' ? p.sepUST(d) : (p.sepUST || 0), altoChP = p.chasis ? p.chasis[2] : 0.2;
-  let mejor = null, mejorF = null;
+  let mejor = null, mejorF = null, mejorFix = null;
   for (const o of ors) {
     const a = o === 'v' ? 1 / p.ar : p.ar;   // ancho / alto de la imagen sobre la superficie
     /* v11.42 · límites de mosaico del fabricante: el EB-810E/815E solo mezcla en columnas y hasta 4 proyectores; en el resto, hasta 15 por superficie */
@@ -326,13 +326,14 @@ export function calcularPared(sup, p, { alcance, solapeMin = SOLAPE_MIN, oos = f
          el ancho y una franja de al menos «banda» metros de alto (así se montan las salas pequeñas; queda una franja sin imagen arriba y abajo) */
       /* v11.88 · franja 2 = «tope»: si cubrir la pared pide una imagen mayor que el máximo del proyector, la que cubre el alto fuera de especificación
          (o la mayor que admite así), con lo que sobra a los lados enmascarado (sala del Museu Egipci: frontal de 3,28 m con la misma altura de imagen que los laterales de 4,4 m) */
-      for (const franja of (banda > 0 && !p.optica && rows === 1 && !(dist > 0) ? [0, 1, 2] : [0])) {
+      for (const franja of (banda > 0 && !p.optica && rows === 1 && !(dist > 0) ? (ihFija > 0 ? [0, 3] : [0, 1, 2]) : [0])) {
       const ihW = W / (a * kc);
       if (franja === 1 && !(ihW >= Math.min(banda, H) - 1e-6)) continue;   // una fila que cubre el ancho (si pasa del alto, lo que sobra se enmascara)
       const Hu = salaPleg ? Math.max(0.3, H - (sepP(Math.hypot(H * a, H) / 0.0254) + altoChP + 0.05)) : H;   // alto aprovechable
       const ihFull = Math.max(Hu / kr, ihW), aIh = (nw0) => o === 'v' ? nw0 : nw0 / a, ihTope = Math.min(ihFull, aIh(anchoMax(p, true)));
       if (franja === 2 && !(ihFull > aIh(nwMax) * 1.0001 && ihTope >= ihW - 1e-6 && ihTope >= Math.min(banda, H) - 1e-6)) continue;
-      const ihNec = franja === 2 ? ihTope : franja ? ihW : ihFull;   // la imagen más pequeña que cubre con el solape mínimo
+      if (franja === 3 && !(ihFija >= ihW - 1e-6)) continue;   /* v11.88 · sala: la misma altura de imagen en todas las paredes */
+      const ihNec = franja === 3 ? ihFija : franja === 2 ? ihTope : franja ? ihW : ihFull;   // la imagen más pequeña que cubre con el solape mínimo
       let nw = o === 'v' ? ihNec : ihNec * a, tiro, fueraZoom = false, noCubre = false;
       if (dist > 0) {
         const nwLejos = dist / p.trMin, nwCerca = dist / p.trMax;   // a esa distancia, el zoom da imágenes entre nwCerca y nwLejos
@@ -361,7 +362,7 @@ export function calcularPared(sup, p, { alcance, solapeMin = SOLAPE_MIN, oos = f
       const coste = (fuera ? 1e7 : 0) + (noCubre ? 4e6 : 0) + (limite || chica ? 2e6 : 0) + (fueraMec ? 4e6 : fueraFoco && !oos ? 1.5e6 : 0) + (exS > 0 ? 5e6 + exS * 1e5 : 0) + (exR > 0 ? 1e6 + exR * 1e5 : 0)
         + cols * rows * 1000 + (recX + recY) * 300 + (oxR + oyR) * 60 - Math.min(lux / Math.PI, 300) * 0.2 + (o === 'v' ? 2 : 0) + (franja ? 3000 : 0) + (fSpec ? 1500 : 0) + (nitsMin > 0 && lux / Math.PI < nitsMin ? (1 - lux / Math.PI / nitsMin) * 20000 : 0);   /* v11.11 · blending para llegar al brillo: cada proyector de más compensa si acerca al objetivo */
       const cand = { o, cols, rows, iw, ih, ox, oy, oxR, oyR, recX, recY, tiro, fuera, lux, limite, chica, noCubre, fueraZoom, coste, kb, fueraFoco, fueraMec, parcial: franja || salaPleg ? Math.max(0, H - Math.min(ih, disp)) : 0, disp, fSpec, fr: !!franja };
-      if (franja) { if (!mejorF || coste < mejorF.coste) mejorF = cand; } else if (!mejor || coste < mejor.coste) mejor = cand;
+      if (franja === 3) { if (!mejorFix || coste < mejorFix.coste) mejorFix = cand; } else if (franja) { if (!mejorF || coste < mejorF.coste) mejorF = cand; } else if (!mejor || coste < mejor.coste) mejor = cand;
       }
     }
   }
@@ -369,6 +370,7 @@ export function calcularPared(sup, p, { alcance, solapeMin = SOLAPE_MIN, oos = f
   /* v11.88 · y también cuando la pared entera no se puede cubrir dentro de lo que admite el proyector (EB-815E: una sola fila; antes elegía una imagen
      de 250″ por encima de su máximo y salía «no realizable» aunque con una franja de imagen sí se monta, como hace la competencia) */
   const malo = (k) => k.fuera || k.limite || k.chica;
+  if (mejorFix && !malo(mejorFix)) mejor = mejorFix;
   if (mejorF && mejor && !malo(mejorF) && ((mejor.rows > 1 && mejorF.cols * mejorF.rows < mejor.cols * mejor.rows) || (malo(mejor) && mejorF.cols * mejorF.rows <= mejor.cols * mejor.rows))) mejor = mejorF;
   const { o, cols, rows, iw, ih, ox, oy, oxR, oyR, recX, recY, tiro, fuera, lux, limite, chica, noCubre, kb, fueraFoco, fueraMec, parcial, fSpec, fr } = mejor, vert = o === 'v';
   const nwF = vert ? ih : iw, tMin = p.trMin * nwF, tMaxZ = p.trMax * nwF;

@@ -295,6 +295,9 @@ function calcularBase(forzarMulti) {
     const filas = sups.map(s => s.tipo === 'suelo'
       ? { s, p: calcularSuelo(s, pS, { altoSala: esp.alto, ...opc, ...(extra || {}) }), proyector: pS, nombre: nombreSup(s) }
       : ((q) => ({ s, p: calcularPared(s, q, { alcance: alcanceDe(s), ...optDe(q, extra) }), proyector: q, nombre: nombreSup(s) }))(s.central && pC ? pC : pP));
+    /* v11.88 · sala inmersiva con ópticas fijas en una fila: la misma altura de imagen en todas las paredes, la de la más baja (como en el Museu Egipci, 242 cm en las tres) */
+    if (esp.tipo === 'sala') { const fp = filas.filter(f => f.s.tipo !== 'suelo' && f.p && f.p.rows === 1 && !f.proyector.optica), hMin = Math.min(...fp.map(f => f.p.imgH));
+      if (fp.length > 1 && fp.some(f => f.p.imgH > hMin + 0.01)) fp.forEach(f => { if (f.p.imgH <= hMin + 0.01) return; const r = calcularPared(f.s, f.proyector, { alcance: alcanceDe(f.s), ...optDe(f.proyector, extra), ihFija: hMin }); if (!(r.fuera || r.limite || r.chica || r.noCubre) && Math.abs(r.imgH - hMin) < 0.01) f.p = r; }); }
     let cerca = 0; filas.forEach(f => { if (f.s.tipo !== 'suelo' && corta(f.p)) { f.p.fuera = true; cerca++; } });   // más cerca de lo que se puede poner: no cabe
     const S = analizarSombras(filas, esp, altoEsc, coloc); S.obst = obstaculosEnHaces(obs, S.haces);
     /* v11.0 · proyectores de pared que quedarían bajo el suelo o por encima del techo (pasaba con las ultracortas plegadas y salía en verde): cuentan

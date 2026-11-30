@@ -114,6 +114,9 @@ const numSt = (v) => (v === '' || v == null || isNaN(parseFloat(v)) ? null : par
 export const dispBatch = (m) => { const b = numSt(m.batchDisp); return b != null ? Math.max(0, b) : numSt(m.stockUds); };
 export const nivelStock = (m) => { if (!esInterno()) return null; const u = dispBatch(m); return u == null ? null : u >= 100 ? 3 : u >= 30 ? 2 : 1; };
 export const cabeEnBatch = (m, n) => { if (!esInterno()) return null; const u = dispBatch(m); return u == null || !n ? null : n + 1 <= u; };
+/* v11.90 · EN CAMINO (panel v12.35): sin stock disponible pero con reposición prevista; en público, un asterisco en lugar del punto; con la llave interna, la fecha */
+export const enCamino = (m) => !enStock(m) && String(m.camino || '').toUpperCase() === 'SI';
+export const marcaStock = (m) => (enStock(m) ? ' ●' : enCamino(m) ? ' *' : '');
 export const enStock = (m) => { const u = dispBatch(m); if (u != null) return u >= 26; return String(m.disp || m.stock || '').toUpperCase() === 'STOCK' || String(m.stock || '').toUpperCase() === 'SI'; };
 // Prioridad a igual pitch (misma regla que led.html): 1º stock, 2º prioridad manual, 3º familia preferente (v10.1)
 export function ordenar(lista) {
@@ -125,10 +128,10 @@ export function ordenar(lista) {
       else if (m.tipo === 'ESCAPARATE') f = fam(m) === 'slimfix' ? 0 : 1;
       else if (m.tipo === 'OUTDOOR') f = fam(m) === 'jfix' ? (/^JFIX-K/.test(crm) ? 0 : /^JFIXII/.test(crm) ? 1 : 2) : 3;   // v10.62 · JFIX K (cobre, 6000 nits) delante de JFIX II
     }
-    return (enStock(m) ? 0 : 10) + f;
+    return (enStock(m) ? 0 : enCamino(m) ? 5 : 10) + f;
   };
   const pm = (m) => { const p = parseFloat(m.prioridad); return isNaN(p) ? 999 : p; };
-  return [...lista].sort((a, b) => (a.pitch - b.pitch) || ((enStock(a) ? 0 : 1) - (enStock(b) ? 0 : 1)) || (pm(a) - pm(b)) || (rank(a) - rank(b)) || (a.nits - b.nits));
+  return [...lista].sort((a, b) => (a.pitch - b.pitch) || ((enStock(a) ? 0 : enCamino(a) ? 1 : 2) - (enStock(b) ? 0 : enCamino(b) ? 1 : 2)) || (pm(a) - pm(b)) || (rank(a) - rank(b)) || (a.nits - b.nits));
 }
 
 /* v10.45 · listas de equipos por fabricante (controladoras, reproductores, chasis H, mediaservers y switchers): las del panel AVHUB ADMIN

@@ -1257,8 +1257,8 @@ function senalProy(c) {
   if (c.elec && c.elec.media && c.elec.media.id === 'ET2S' && n <= 3) {
     const cad = n > 1 ? [[n - 1, 'PI1000', t('senCadena')]] : [];
     if (d <= max) return { d, L: [[1, 'PI1000', t('senHdmi', { m: d <= 10 ? 10 : 15 })], ...cad], nota: t('senCadNota') };
-    if (hdbt && d <= 100) return { d, L: [[1, 'HDMI-HBT-T', t('senHdbt')], ...cad], nota: t('senRed') + ' ' + t('senCadNota') };
-    return { d, L: [[1, 'FX-I352', t('senFibra')], ...cad], nota: t('senCadNota') };
+    /* el HDMI Out del Epson solo emite cuando la fuente es HDMI1: a más distancia, cable HDMI de fibra hasta el HDMI1 del primero (no HDBaseT) */
+    return { d, L: [[1, 'FX-I352', t('senFibra')], ...cad], nota: t('senCadNota') + ' ' + t('senCadHdmi1') };
   }
   if (d <= max) return { d, L: [[n, 'PI5110', t('senCable', { m: d <= 10 ? 10 : d <= 12.5 ? 12.5 : 15 })]] };
   if (hdbt && d <= 100) return { d, L: [[n, 'IS101', t('senAdap')], [n, 'HDMI-HBT-T', t('senHdbt')]], nota: t('senRed') };

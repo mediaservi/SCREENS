@@ -79,7 +79,7 @@ Bloques en burbuja sobre gris (tema gris oscuro o gris claro), cabecera oscura c
 Los calculadores de audio y escenario que nacieron aquí (primero como «Hardware») son ya una app propia, **SYSTEMS**, con su repositorio (`mediaservi/SYSTEMS`) y su dirección (systems.mediaservi.com). Este repositorio vuelve a contener solo SCREENS.
 
 ## Cambios de la versión actual (v11.95)
-- **Sala inmersiva con el ET2S-G, corregido tras la respuesta de Gestión de Señal:** el reproductor solo tiene 2 salidas activas. Ahora se usa una sola salida HDMI hasta el primer proyector y los demás van encadenados (HDMI Out → HDMI1), con un cable HDMI PureLink entre proyectores; el software reparte un slide de 1920 × 1080 por pared con su corrección geométrica y fusión. Desaparece el adaptador IS101 y, a más de 15 m, basta un emisor HDBaseT.
+- **Sala inmersiva con el ET2S-G, corregido tras la respuesta de Gestión de Señal:** el reproductor solo tiene 2 salidas activas. Ahora se usa una sola salida HDMI hasta el primer proyector y los demás van encadenados (HDMI Out → HDMI1), con un cable HDMI PureLink entre proyectores; el software reparte un slide de 1920 × 1080 por pared con su corrección geométrica y fusión. Desaparece el adaptador IS101. A más de 15 m se usa un cable HDMI de fibra hasta el primer proyector, porque el HDMI Out del Epson solo emite con la señal entrando por HDMI1.
 
 ## Cambios de la v11.94
 - **Sala inmersiva como solución, no como kit:** el aviso de los soportes dice «Cada sala es un mundo: la solución se ajusta tras su estudio previo» (es, en y ca).

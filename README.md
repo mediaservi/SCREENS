@@ -4,7 +4,7 @@
 
 Web app de mediaservi.com para calcular pantallas LED y de proyección, desde una sola pantalla hasta salas inmersivas de 4 paredes y suelo. Todo funciona en **una sola pantalla fija**, sin desplazar la página en ordenador ni en TV: cabecera, franja de modo y petición, bloques de mandos, dos vistas grandes, una fila de cifras y pie. En el móvil, las mismas piezas se apilan y se recorren por dentro.
 
-**Versión actual: v11.95** · Web: **https://screens.mediaservi.com** · Licencia GPL-3.0
+**Versión actual: v11.96** · Web: **https://screens.mediaservi.com** · Licencia GPL-3.0
 
 - **Una pantalla LED** → la portada (`index.html` + `vista/una-led.js`).
 - **Varias pantallas, sala inmersiva y proyección** → la consola (`vista/consola.html?modo=varias-led | varias-proy | una-proy`, con el cálculo de `screens/app.js`), con el mismo formato.
@@ -78,7 +78,10 @@ Bloques en burbuja sobre gris (tema gris oscuro o gris claro), cabecera oscura c
 
 Los calculadores de audio y escenario que nacieron aquí (primero como «Hardware») son ya una app propia, **SYSTEMS**, con su repositorio (`mediaservi/SYSTEMS`) y su dirección (systems.mediaservi.com). Este repositorio vuelve a contener solo SCREENS.
 
-## Cambios de la versión actual (v11.95)
+## Cambios de la versión actual (v11.96)
+- **Sala inmersiva · soporte:** el EB-815E lleva de serie el soporte de techo EUROMET Arakno OMNIA 29600 (±30 cm lateral y en profundidad), confirmado por el PM de proyección; el Arakno Mini 09504 queda como alternativa.
+
+## Cambios de la v11.95
 - **Sala inmersiva con el ET2S-G, corregido tras la respuesta de Gestión de Señal:** el reproductor solo tiene 2 salidas activas. Ahora se usa una sola salida HDMI hasta el primer proyector y los demás van encadenados (HDMI Out → HDMI1), con un cable HDMI PureLink entre proyectores; el software reparte un slide de 1920 × 1080 por pared con su corrección geométrica y fusión. Desaparece el adaptador IS101. A más de 15 m se usa un cable HDMI de fibra hasta el primer proyector, porque el HDMI Out del Epson solo emite con la señal entrando por HDMI1.
 
 ## Cambios de la v11.94

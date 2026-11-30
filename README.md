@@ -4,7 +4,7 @@
 
 Web app de mediaservi.com para calcular pantallas LED y de proyección, desde una sola pantalla hasta salas inmersivas de 4 paredes y suelo. Todo funciona en **una sola pantalla fija**, sin desplazar la página en ordenador ni en TV: cabecera, franja de modo y petición, bloques de mandos, dos vistas grandes, una fila de cifras y pie. En el móvil, las mismas piezas se apilan y se recorren por dentro.
 
-**Versión actual: v11.93** · Web: **https://screens.mediaservi.com** · Licencia GPL-3.0
+**Versión actual: v11.94** · Web: **https://screens.mediaservi.com** · Licencia GPL-3.0
 
 - **Una pantalla LED** → la portada (`index.html` + `vista/una-led.js`).
 - **Varias pantallas, sala inmersiva y proyección** → la consola (`vista/consola.html?modo=varias-led | varias-proy | una-proy`, con el cálculo de `screens/app.js`), con el mismo formato.
@@ -78,10 +78,13 @@ Bloques en burbuja sobre gris (tema gris oscuro o gris claro), cabecera oscura c
 
 Los calculadores de audio y escenario que nacieron aquí (primero como «Hardware») son ya una app propia, **SYSTEMS**, con su repositorio (`mediaservi/SYSTEMS`) y su dirección (systems.mediaservi.com). Este repositorio vuelve a contener solo SCREENS.
 
-## Cambios de la versión actual (v11.93)
+## Cambios de la versión actual (v11.94)
+- **Sala inmersiva como solución, no como kit:** el aviso de los soportes dice «Cada sala es un mundo: la solución se ajusta tras su estudio previo» (es, en y ca).
+
+## Cambios de la v11.93
 - **Kit de sala inmersiva, tras la validación técnica:** con hasta 3 proyectores Full HD o WUXGA el reproductor propuesto es el NovaStar ET2S-G (2 HDMI + 1 DisplayPort, una salida por proyector), parámetro de BRIAN `proy.media.preferido3`.
 - **Señal con el ET2S-G:** cable HDMI 4K PureLink PI1000 de 10 o 15 m a cada proyector y adaptador activo IS101 en la salida DisplayPort. A más de 15 m, emisor HDBaseT o cable de fibra.
-- **Soportes:** se añaden como opción los Arakno OMNIA (±30 cm lateral y en profundidad), con la placa de cada proyector a confirmar con EUROMET; opcionales de audio y control, y el aviso «Kit de referencia: cada sala se valida con su estudio previo».
+- **Soportes:** se añaden como opción los Arakno OMNIA (±30 cm lateral y en profundidad), con la placa de cada proyector a confirmar con EUROMET; opcionales de audio y control, y un aviso de que cada sala se valida con su estudio previo.
 
 ## Cambios de la v11.92
 - **Stock interno (solo con la llave):** cuando un cabinet viene en camino, la misma fila del stock enseña la llegada prevista, por ejemplo «* llega 04/12/26 · 258 uds». Antes solo se veía abriendo la ficha de stock.

@@ -35,9 +35,9 @@ export const BRIAN_DEF = {
   'elec.mx.tarjetaSalida.fibras': 4, 'elec.h.tarjetaRJ45.puertos': 20, 'elec.h.tarjetaFibra.fibras': 2, 'elec.h.tarjetaFibra.puertosPorFibra': 8, 'elec.reparto.maxEquipos': 8, 'elec.factor10bit': 0.75
 };
 /* textos (listas y medidas): marcas por orden, cuerpos preferidos en salas y chasis por defecto */
-export const BRIAN_TXT = { 'proy.marcas.orden': 'EPSON, VIVITEK, CHRISTIE', 'proy.sala.prioridad': 'EB-L695SE', 'proy.chasis.defecto': '0,55 × 0,45 × 0,2' };
+export const BRIAN_TXT = { 'proy.marcas.orden': 'EPSON, VIVITEK, CHRISTIE', 'proy.sala.prioridad': 'EB-L695SE', 'proy.chasis.defecto': '0,55 × 0,45 × 0,2', 'proy.media.preferido': 'ET4SP2' };   /* v11.91 · kit de sala inmersiva: el ET4S-G (P2) delante del A4 */
 /* por modelo (los añade el panel): proy.chasis.<modelo> = «ancho × fondo × alto» (m) · proy.separacion.<modelo> = «con mampara / sin mampara» (m) */
-const POR_MODELO = /^proy\.(chasis|separacion|optica)\./;
+const POR_MODELO = /^proy\.(chasis|separacion|optica|soporte)\./;   /* v11.91 · proy.soporte.<modelo> = referencia del soporte (EUROMET) */
 const K = 'sc_brian_screens';
 export const num = (v) => { const n = Number(String(v == null ? '' : v).replace(',', '.').trim()); return isFinite(n) ? n : NaN; };
 export const medidas = (v) => String(v == null ? '' : v).split(/[x×*\/]/i).map(num).filter((n) => isFinite(n) && n >= 0);

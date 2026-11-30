@@ -7,10 +7,10 @@
    - encima de RESULTADOS, la frase del resultado (el equipo, la medida y cuántos) y COMPARTIR, que copia el resumen en texto.
    Los enlaces antiguos con ?vista=simple|pro siguen funcionando: se aceptan y se ignoran. Textos en español, inglés y catalán.
    Licencia GPL-3.0 · mediaservi.com */
-import { PROYECTORES } from '../screens/proyeccion.js?v=11.90';
-import { BR } from '../screens/brian.js?v=11.90';
+import { PROYECTORES } from '../screens/proyeccion.js?v=11.91';
+import { BR } from '../screens/brian.js?v=11.91';
 
-const VERSION = 'v11.90';
+const VERSION = 'v11.91';
 const PAG = document.getElementById('consola') ? 'consola' : 'portada';
 const RAIZ = new URL('../', import.meta.url).href;
 /* v11.20 · al saltar de página desde aquí, lo escrito viaja igual que desde la vista completa */

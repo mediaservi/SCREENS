@@ -175,6 +175,8 @@ export function interpretar(texto, tecCtx, br) {
   if (/alquiler|rental|lloguer|eventos|gira/.test(t)) { c.led.clase = 'RENTAL'; vistos.push({ k: 'ledTipo', v: 'alquiler' }); }
   if (/backup|redundan/.test(t)) { c.elec.backup = true; vistos.push({ k: 'ledTipo', v: 'backup' }); }
   if (/fibra|fiber|fibre/.test(t)) { c.elec.conexion = 'fibra'; vistos.push({ k: 'fibra' }); }
+  /* v11.89 · «rack a 25 m», «el rack está a 30 metros»: distancia del rack a los proyectores */
+  { const rk = t.match(/\brack\b[^\d]{0,20}(\d+(?:\.\d+)?)\s*(?:m|mts|metros|metres|meters)\b/); if (rk) c.elec.rackDist = n(rk[1]); }
   // v7.9 · pitch pedido («P1.5», «pitch 1,5», «1,5 mm de pitch»): la consola elige el modelo de ese pitch; «COB», uno COB
   // v10.0 · también la cifra delante de la p («3.9p», «exterior3.9p»), salvo 24p, 25p, 30p, 50p y 60p, que son fotogramas
   const pi = t.match(/\bp\s?(\d{1,2}(?:\.\d{1,3})?)\b|pitch\s*(?:de\s*)?(\d{1,2}(?:\.\d{1,3})?)|(\d{1,2}(?:\.\d{1,3})?)\s*mm\s*de\s*pitch/) || (() => { const m = t.match(/(?:^|[^\d.,])(\d{1,2}(?:[.,]\d{1,3})?)\s?p(?![a-z0-9])/); return m && (/[.,]/.test(m[1]) || parseFloat(m[1]) <= 20) ? [0, m[1].replace(',', '.')] : null; })();

@@ -11,7 +11,7 @@ export const BRIAN_DEF = {
   'proy.holgura.lado': 0.40, 'proy.holgura.vertical': 0.20, 'proy.holgura.sinMampara': 1.5,
   'proy.mosaico.maximo': 15, 'proy.mapping.relacionTiro': 2, 'proy.persona.alto': 1.85,
   'proy.contraste.auto': 10, 'proy.brillo.minimo': 45, 'proy.brillo.minimoMapping': 80, 'proy.brillo.maximo': 250, 'proy.blending.mejoraContraste': 1.25,
-  'proy.sala.bandaMinima': 1.9, 'proy.lumenes.tolerancia': 0.97, 'proy.puntos.marca': 50, 'proy.puntos.salaPrioridad': 400,
+  'proy.sala.bandaMinima': 1.9, 'proy.senal.cableMax': 15, 'proy.lumenes.tolerancia': 0.97, 'proy.puntos.marca': 50, 'proy.puntos.salaPrioridad': 400,
   'proy.luz.reunion': 140, 'proy.luz.aula': 210, 'proy.luz.evento': 140, 'proy.luz.salon': 70, 'proy.luz.teatro': 14, 'proy.luz.oscura': 15, 'proy.luz.calle': 5,
   /* v11.52 · salas inmersivas: brillo justo, suelo cenital y altura de lentes */
   'proy.sala.nitsTopeFactor': 2.5, 'proy.sala.puntosSobrebrillo': 3000, 'proy.sala.notaSobrebrillo': 30000, 'proy.sala.busquedaMs': 1500,

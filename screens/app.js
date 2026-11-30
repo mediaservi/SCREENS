@@ -4,7 +4,7 @@ document.addEventListener('click', (e) => { const a = e.target.closest && e.targ
 import { superficies, distanciaPublico, elegirModelo, calcularLed, totales, aplicarPuertas, obstaculoMundo, puertaMundo, PX_PUERTO, fijaParamsLed } from './led.js';
 import { svgPlanoSenal, svgPlanoElec, planCosido } from '../vista/plano-led.js?v=11.13';   // v10.94 · planos técnicos de señal y alimentación en el PDF
 import { tr as trPlano, fijaIdioma as idiomaPlano } from '../vista/idiomas.js?v=10.71';
-import { PROYECTORES, CUERPOS, calcularPared, calcularSuelo, SOLAPE_MAX, SOLAPE_RECO, RECORTE_MAX, analizarSombras, obstaculosEnHaces, rangoLente, fijaParamsProy } from './proyeccion.js?v=11.88';
+import { PROYECTORES, CUERPOS, calcularPared, calcularSuelo, SOLAPE_MAX, SOLAPE_RECO, RECORTE_MAX, analizarSombras, obstaculosEnHaces, rangoLente, fijaParamsProy } from './proyeccion.js?v=11.89';
 import { BR, cargarBrian, lista as brLista } from './brian.js';   /* v11.48 · umbrales del cálculo desde BRIAN */
 // v10.54 · marcas de proyección que hay en el catálogo, en su orden de prioridad (a igualdad de resultado: EPSON > VIVITEK > CHRISTIE)
 const ORDEN_MARCA = ['EPSON', 'VIVITEK', 'CHRISTIE'], prioMarca = (m) => { const i = ORDEN_MARCA.indexOf(m); return i < 0 ? ORDEN_MARCA.length : i; };
@@ -29,11 +29,11 @@ import '../comun/web.js';
 globalThis.SC_INTERNO = esInterno;   // v11.19 · los iconos de stock de ficha.js solo se pintan con la llave del admin
 import '../comun/ficha.js?v=11.35';   // v10.50 · con versión: el icono de stock es nuevo
 import '../comun/voz.js';
-import { interpretar } from './peticion.js';
+import { interpretar } from './peticion.js?v=11.89';
 import { vistasTecnicas, activarVistas } from './vistas.js';
-import { t, idiomaInicial, fijarIdioma, idioma, IDIOMAS } from './i18n.js';
+import { t, idiomaInicial, fijarIdioma, idioma, IDIOMAS } from './i18n.js?v=11.89';
 
-const VERSION = 'v11.88';
+const VERSION = 'v11.89';
 // v8.9 · crédito común de AVHUB (credito.js) y seta de aviso de fallos (fallo.js), los mismos en toda la familia
 if (window.AVCREDITO) window.AVCREDITO.alCambiar(() => { try { pintarCabecera(); } catch (e) {} });
 if (window.AVFALLO) { const bi = document.querySelector('#btn-idioma'); if (bi) { const bf = window.AVFALLO.boton({ app: 'SCREENS', version: VERSION, idioma: () => idioma() }); bf.id = 'btn-fallo'; bi.before(bf);
@@ -50,7 +50,7 @@ const DEF = () => ({
     obst: [] },
   led: { clase: 'INSTALL', tipo: 'INDOOR', crm: '', ajuste: 'dentro', transp: false, gold: false, protegido: false, sol: '', nitsMin: 0 },
   proy: { tipo: 'pared', cuerpo: '', optica: '', idSuelo: '', solape: 15, multi: false, lux: 140, luzUso: 'reunion', ganancia: 1, dist: 0, distMin: 0, distMax: 0, pubNS: false, marcas: [], orient: 'auto', montaje: 'auto', altura: 0, oos: false, lmMin: 0, tipoOpt: '', blendEn: 'proy' },
-  elec: { backup: false, escalador: 'con', conexion: 'directo', sel: '', marca: 'todos', dante: false, selMedia: '', proyEq: 'media', selBlend: '' },
+  elec: { backup: false, escalador: 'con', conexion: 'directo', sel: '', marca: 'todos', dante: false, selMedia: '', proyEq: 'media', selBlend: '', rackDist: 10 },
   vista: { contenido: 'carta', etiquetas: true, camara: 'exterior', zona: true, modo: 'continuo', tec: 'todas', vtSup: 0 }
 });
 let E = DEF();
@@ -1002,6 +1002,7 @@ function modElec(c) {
   }
   if (!led) {
     // v10.39 · proyección: qué equipo reparte la imagen entre los proyectores
+    h += campo(t('rackDist'), numIn('elec.rackDist', Number(e.rackDist) > 0 ? e.rackDist : 10, 'm', 1, 1, 150));   /* v11.89 · distancia del rack a los proyectores: decide cable, HDBaseT o fibra */
     const eq = e.proyEq || 'media';
     const op = ([k, l, ti]) => tog(eq === k, `data-set="elec.proyEq" data-v="${k}" title="${ti}"`, l);
     h += `<div class="fila c2">${[['blend', t('eqBlend'), t('procBlend')], ['media', t('mediaserver'), t('mediaserver')]].map(op).join('')}</div><div class="fila c1">${op(['ninguno', t('mNinguno'), t('mNinguno')])}</div>`;
@@ -1240,14 +1241,26 @@ function vistaMaterial(c) {
   return `<section class="res-sec mat"><div class="res-tit">${ICO_MAT}${t('matTit')}</div><div class="tabla-caja"><table class="tabla mat"><thead><tr><th>${t('matCant')}</th><th>${t('matRef')}</th><th>${t('matDesc')}</th></tr></thead><tbody>${materialLed(c).map(x => `<tr class="${x.titulo ? 'tit' : x.pieza ? 'pz' : ''}"><td>${x.c === '' ? '' : fmtPx(x.c) + (x.pieza ? '×' : '')}</td><td><i class="mat-v${x.pieza ? ' pz' : ''}" style="background:${COL_MAT[x.g] || '#999'}"></i>${x.url ? `<a href="${esc2(x.url)}" target="_blank" rel="noopener">${esc2(x.ref)}</a>` : esc2(x.ref)}</td><td>${esc2(x.desc)}</td></tr>`).join('')}</tbody></table></div><p class="ayuda">${t('matNota')}</p></section>`;
 }
 const ICO_MAT = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v3H9z"/><path d="M15 5h3v16H6V5h3"/><path d="M9 11h6M9 15h6"/></svg>';
+/* v11.89 · señal del equipo a cada proyector (Josep, 30-11-2026): hasta 15 m, cable DisplayPort a HDMI; más lejos, adaptador DP a HDMI + emisor HDBaseT
+   (Pixelhue HDMI-HBT-T, 100 m) al receptor HDBaseT del proyector; si el proyector no lo lleva, cable HDMI de fibra. El cable de red no se incluye. */
+const HDBT_DEF = /^(EB-815E|EB-805F|EB-L[67]95S[EU]|EB-P[UQ]\d)/;
+function senalProy(c) {
+  if (E.tecnologia !== 'proy' || !c.tot || !c.tot.n) return null;
+  const d = Number(E.elec.rackDist) > 0 ? Number(E.elec.rackDist) : 10, max = BR['proy.senal.cableMax'] || 15, n = c.tot.n;
+  const hdbt = (c.filas || []).filter(f => f.s.tipo !== 'suelo' && f.proyector).every(f => HDBT_DEF.test(f.proyector.modelo || '') || BR['proy.hdbt.' + f.proyector.modelo] === 1);
+  if (d <= max) return { d, L: [[n, 'PI5110', t('senCable', { m: d <= 10 ? 10 : d <= 12.5 ? 12.5 : 15 })]] };
+  if (hdbt && d <= 100) return { d, L: [[n, 'IS101', t('senAdap')], [n, 'HDMI-HBT-T', t('senHdbt')]], nota: t('senRed') };
+  return { d, L: [[n, 'IS101', t('senAdap')], [n, 'FX-I352', t('senFibra')]] };
+}
 function vistaElec(c) {
   const x = c.elec; if (!x) return '';
   const led = E.tecnologia === 'led', fichas = [];
   if (led && x.proc) fichas.push(fichaProc(x.proc));
   if (x.blend) fichas.push(fichaBlend(x.blend));
   if (x.media) fichas.push(fichaMedia(x.media, x.need, led));
-  if (!fichas.length) return '';
-  return `<section class="res-sec"><div class="res-tit">${ICO.elec}${t('elecTit')}</div><div class="fichas">${fichas.join('')}</div></section>`;
+  const sg = senalProy(c), sgH = sg ? `<div class="etq">${t('senTit', { d: fmt(sg.d, 0) })}</div><ul class="sim-l">${sg.L.map(([k, r, ds]) => `<li><b>${k} ×</b> <span class="mono">${r}</span> · ${ds}</li>`).join('')}</ul>${sg.nota ? `<p class="ayuda">${sg.nota}</p>` : ''}` : '';
+  if (!fichas.length && !sgH) return '';
+  return `<section class="res-sec"><div class="res-tit">${ICO.elec}${t('elecTit')}</div><div class="fichas">${fichas.join('')}</div>${sgH}</section>`;
 }
 // sombras del público, safety zone y cruces de haces (proyección)
 function vistaSombras(c) {

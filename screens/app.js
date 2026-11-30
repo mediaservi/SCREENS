@@ -4,7 +4,7 @@ document.addEventListener('click', (e) => { const a = e.target.closest && e.targ
 import { superficies, distanciaPublico, elegirModelo, calcularLed, totales, aplicarPuertas, obstaculoMundo, puertaMundo, PX_PUERTO, fijaParamsLed } from './led.js';
 import { svgPlanoSenal, svgPlanoElec, planCosido } from '../vista/plano-led.js?v=11.13';   // v10.94 · planos técnicos de señal y alimentación en el PDF
 import { tr as trPlano, fijaIdioma as idiomaPlano } from '../vista/idiomas.js?v=10.71';
-import { PROYECTORES, CUERPOS, calcularPared, calcularSuelo, SOLAPE_MAX, SOLAPE_RECO, RECORTE_MAX, analizarSombras, obstaculosEnHaces, rangoLente, fijaParamsProy } from './proyeccion.js?v=11.92';
+import { PROYECTORES, CUERPOS, calcularPared, calcularSuelo, SOLAPE_MAX, SOLAPE_RECO, RECORTE_MAX, analizarSombras, obstaculosEnHaces, rangoLente, fijaParamsProy } from './proyeccion.js?v=11.93';
 import { BR, cargarBrian, lista as brLista } from './brian.js';   /* v11.48 · umbrales del cálculo desde BRIAN */
 // v10.54 · marcas de proyección que hay en el catálogo, en su orden de prioridad (a igualdad de resultado: EPSON > VIVITEK > CHRISTIE)
 const ORDEN_MARCA = ['EPSON', 'VIVITEK', 'CHRISTIE'], prioMarca = (m) => { const i = ORDEN_MARCA.indexOf(m); return i < 0 ? ORDEN_MARCA.length : i; };
@@ -29,11 +29,11 @@ import '../comun/web.js';
 globalThis.SC_INTERNO = esInterno;   // v11.19 · los iconos de stock de ficha.js solo se pintan con la llave del admin
 import '../comun/ficha.js?v=11.35';   // v10.50 · con versión: el icono de stock es nuevo
 import '../comun/voz.js';
-import { interpretar } from './peticion.js?v=11.92';
+import { interpretar } from './peticion.js?v=11.93';
 import { vistasTecnicas, activarVistas } from './vistas.js';
-import { t, idiomaInicial, fijarIdioma, idioma, IDIOMAS } from './i18n.js?v=11.92';
+import { t, idiomaInicial, fijarIdioma, idioma, IDIOMAS } from './i18n.js?v=11.93';
 
-const VERSION = 'v11.92';
+const VERSION = 'v11.93';
 // v8.9 · crédito común de AVHUB (credito.js) y seta de aviso de fallos (fallo.js), los mismos en toda la familia
 if (window.AVCREDITO) window.AVCREDITO.alCambiar(() => { try { pintarCabecera(); } catch (e) {} });
 if (window.AVFALLO) { const bi = document.querySelector('#btn-idioma'); if (bi) { const bf = window.AVFALLO.boton({ app: 'SCREENS', version: VERSION, idioma: () => idioma() }); bf.id = 'btn-fallo'; bi.before(bf);
@@ -661,7 +661,10 @@ function electronica(c) {
       out.blends = ELEC.calcularBlending(out.need, out.clase); out.blend = out.blends.find(x => x.id === e.selBlend) || out.blends[0] || null;
     } else if (eq === 'media' && out.need) {
       out.medias = ELEC.calcularMediaservers({ totalPix: out.need * ELEC.ELEC_PX_4K }, { marca: 'todos', dante: e.dante, soloMedia: true });
-      out.media = out.medias.find(x => x.id === e.selMedia) || out.medias.find(x => x.id === BR['proy.media.preferido']) || out.medias[0] || null;   /* v11.91 · BRIAN proy.media.preferido (ET4S-G P2) */
+      /* v11.93 · hasta 3 proyectores Full HD o WUXGA: el ET2S-G (2 HDMI + 1 DP, una salida por proyector), BRIAN proy.media.preferido3; si no, proy.media.preferido (ET4S-G P2) */
+      const pxP = Math.max(0, ...[c.proyector, c.prSuelo].filter(Boolean).map(q => (q.resX || 0) * (q.resY || 0))), pref3 = out.need <= 3 && pxP <= 2560 * 1600 ? BR['proy.media.preferido3'] : '';
+      if (pref3 && !out.medias.some(x => x.id === pref3)) { const m3 = ELEC.ELEC_MEDIASERVERS.find(x => x.id === pref3); if (m3) out.medias.unshift({ ...m3, need: out.need }); }
+      out.media = out.medias.find(x => x.id === e.selMedia) || out.medias.find(x => x.id === (pref3 || BR['proy.media.preferido'])) || out.medias[0] || null;
     }
     return out;
   }
@@ -1249,6 +1252,13 @@ function senalProy(c) {
   if (E.tecnologia !== 'proy' || !c.tot || !c.tot.n) return null;
   const d = Number(E.elec.rackDist) > 0 ? Number(E.elec.rackDist) : 10, max = BR['proy.senal.cableMax'] || 15, n = c.tot.n;
   const hdbt = (c.filas || []).filter(f => f.s.tipo !== 'suelo' && f.proyector).every(f => HDBT_DEF.test(f.proyector.modelo || '') || BR['proy.hdbt.' + f.proyector.modelo] === 1);
+  /* v11.93 · con el ET2S-G (2 HDMI + 1 DP): cable HDMI PureLink PI1000 (10 o 15 m) a cada proyector y adaptador activo IS101 en la salida DP */
+  if (c.elec && c.elec.media && c.elec.media.id === 'ET2S' && n <= 3) {
+    const dp = [1, 'IS101', t('senAdapDp')];
+    if (d <= max) return { d, L: [[n, 'PI1000', t('senHdmi', { m: d <= 10 ? 10 : 15 })], dp] };
+    if (hdbt && d <= 100) return { d, L: [dp, [n, 'HDMI-HBT-T', t('senHdbt')]], nota: t('senRed') };
+    return { d, L: [dp, [n, 'FX-I352', t('senFibra')]] };
+  }
   if (d <= max) return { d, L: [[n, 'PI5110', t('senCable', { m: d <= 10 ? 10 : d <= 12.5 ? 12.5 : 15 })]] };
   if (hdbt && d <= 100) return { d, L: [[n, 'IS101', t('senAdap')], [n, 'HDMI-HBT-T', t('senHdbt')]], nota: t('senRed') };
   return { d, L: [[n, 'IS101', t('senAdap')], [n, 'FX-I352', t('senFibra')]] };

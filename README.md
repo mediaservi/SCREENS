@@ -4,7 +4,7 @@
 
 Web app de mediaservi.com para calcular pantallas LED y de proyección, desde una sola pantalla hasta salas inmersivas de 4 paredes y suelo. Todo funciona en **una sola pantalla fija**, sin desplazar la página en ordenador ni en TV: cabecera, franja de modo y petición, bloques de mandos, dos vistas grandes, una fila de cifras y pie. En el móvil, las mismas piezas se apilan y se recorren por dentro.
 
-**Versión actual: v11.91** · Web: **https://screens.mediaservi.com** · Licencia GPL-3.0
+**Versión actual: v11.92** · Web: **https://screens.mediaservi.com** · Licencia GPL-3.0
 
 - **Una pantalla LED** → la portada (`index.html` + `vista/una-led.js`).
 - **Varias pantallas, sala inmersiva y proyección** → la consola (`vista/consola.html?modo=varias-led | varias-proy | una-proy`, con el cálculo de `screens/app.js`), con el mismo formato.
@@ -78,7 +78,10 @@ Bloques en burbuja sobre gris (tema gris oscuro o gris claro), cabecera oscura c
 
 Los calculadores de audio y escenario que nacieron aquí (primero como «Hardware») son ya una app propia, **SYSTEMS**, con su repositorio (`mediaservi/SYSTEMS`) y su dirección (systems.mediaservi.com). Este repositorio vuelve a contener solo SCREENS.
 
-## Cambios de la versión actual (v11.91)
+## Cambios de la versión actual (v11.92)
+- **Stock interno (solo con la llave):** cuando un cabinet viene en camino, la misma fila del stock enseña la llegada prevista, por ejemplo «* llega 04/12/26 · 258 uds». Antes solo se veía abriendo la ficha de stock.
+
+## Cambios de la v11.91
 - **Kit de sala inmersiva de proyección:**
   - El servidor de medios por defecto es el NovaStar ET4S-G (P2), por delante del A4. Se cambia desde BRIAN con `proy.media.preferido`.
   - En ELECTRÓNICA salen los soportes de techo de cada proyector: con el EB-815E, el EUROMET Arakno Mini 09504 (20 kg).

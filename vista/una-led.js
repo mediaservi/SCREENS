@@ -7,6 +7,8 @@ document.addEventListener('click', (e) => { const a = e.target.closest && e.targ
 const stkNum = (v) => { const n = parseFloat(String(v == null ? '' : v).replace(',', '.')); return isFinite(n) ? n : null; }, stkDisp = (x) => { const b = stkNum(x.batchDisp); return b != null ? Math.max(0, b) : stkNum(x.stockUds); };
 /* v10.75 · solo con la llave interna: el icono de stock / bajo pedido del bloque CABINET abre la ficha de stock (lo que hay, lo que pide el proyecto, la llegada)
    y alternativas del mismo entorno con stock suficiente en un solo batch para esta pantalla, que se eligen con un toque */
+/* v11.92 · con la llave interna, la llegada de la reposición se ve en la misma fila del stock (no solo en la ficha emergente): «* llega 04/12/26 · 258 uds» */
+const caminoTxt = (m) => { const r = /(\d{1,2}\/\d{1,2}\/\d{2,4})\s*\((\d+)\)/.exec(String(m.caminoFecha || m.llegada || '')); return r ? 'llega ' + r[1] + ' · ' + r[2] + ' uds' : 'en camino'; };
 function stockInterno(m, nCab) { if (!esInterno()) return ''; const b = stkNum(m.batchDisp), tot = stkNum(m.stockUds), u = stkDisp(m);
   const cabe = cabeEnBatch(m, nCab), nv = nivelStock(m), col = nv === 3 ? 'v' : nv === 2 ? 'a' : 'r', fila = (k, v) => `<div class="f"><span>${k}</span><b>${v}</b></div>`;
   const necesita = nCab ? nCab + 1 : 0;
@@ -17,10 +19,10 @@ function stockInterno(m, nCab) { if (!esInterno()) return ''; const b = stkNum(m
     + (enCamino(m) ? fila('* En camino · reposición', esc(String(m.caminoFecha || m.llegada || 'fecha sin confirmar'))) : '')
     + fila('Próxima llegada', m.llegada ? esc(String(m.llegada)) : '—') + (m.stockFuente ? fila('Dato del', esc(String(m.stockFuente).replace(/^CRM\s*/, 'CRM '))) : '');
   const alt = alts.length ? `<h5>${cabe === false || u == null ? 'Alternativas con stock suficiente' : 'Otras opciones con stock'}</h5>` + alts.map((k) => `<button type="button" class="alt" data-alt-crm="${esc(k.x.crm)}"><span><b>${esc(k.x.crm)}</b><small>P${String(k.x.pitch).replace('.', ',')} · ${k.q.cols}×${k.q.rows} = ${k.q.cab} cab · ${(k.q.ancho * 100).toFixed(0)}×${(k.q.alto * 100).toFixed(0)} cm</small></span><em class="v">${k.d} uds</em></button>`).join('') : (cabe === false ? '<h5>Alternativas</h5><p>Ningún otro modelo de este entorno tiene stock suficiente en un batch para esta medida.</p>' : '');
-  return `${u == null ? '<span class="stk-int sin">Sin dato CRM</span>' : `<span class="stk-int"><b class="${col}">${u}${enCamino(m) ? '*' : ''}</b>${cabe == null ? '' : ` <b class="${cabe ? 'v' : 'r'}">${cabe ? '✓' : '✗'}</b>`}</span>`}<div id="stk-pop" class="stk-pop" popover><button type="button" class="stk-x" popovertarget="stk-pop" popovertargetaction="hide" aria-label="Cerrar" title="Cerrar">✕</button><h4>Stock interno · ${esc(m.crm)}</h4>${det}${alt}<p>Un proyecto no mezcla batches. Solo tú ves estos datos.</p></div>`; }
+  return `${u == null ? '<span class="stk-int sin">Sin dato CRM</span>' : `<span class="stk-int"><b class="${col}">${u}${enCamino(m) ? '*' : ''}</b>${cabe == null ? '' : ` <b class="${cabe ? 'v' : 'r'}">${cabe ? '✓' : '✗'}</b>`}${enCamino(m) ? ` <b class="a" title="En camino · reposición prevista">* ${esc(caminoTxt(m))}</b>` : ''}</span>`}<div id="stk-pop" class="stk-pop" popover><button type="button" class="stk-x" popovertarget="stk-pop" popovertargetaction="hide" aria-label="Cerrar" title="Cerrar">✕</button><h4>Stock interno · ${esc(m.crm)}</h4>${det}${alt}<p>Un proyecto no mezcla batches. Solo tú ves estos datos.</p></div>`; }
 const AV_BATCH = () => ({ en: 'This screen and its spare cabinet need more pieces than are left in a single production batch: check availability before quoting it.', ca: 'Aquesta pantalla i el seu cabinet de reserva necessiten més peces de les que queden en un mateix lot de fabricació: consulta la disponibilitat abans d’oferir-la.' })[document.documentElement.lang] || 'Esta pantalla y su cabinet de reserva necesitan más piezas de las que quedan en un mismo lote de fabricación: consulta la disponibilidad antes de ofertarla.';   /* v10.70 · un proyecto nunca mezcla batches */
-import { calcularLed, lineasCosido, PX_PUERTO, fijaParamsLed, salidasFuente, fijaCarga } from '../screens/led.js?v=11.91';
-import { BR, cargarBrian } from '../screens/brian.js?v=11.91';
+import { calcularLed, lineasCosido, PX_PUERTO, fijaParamsLed, salidasFuente, fijaCarga } from '../screens/led.js?v=11.92';
+import { BR, cargarBrian } from '../screens/brian.js?v=11.92';
 import { leeSitio, pantallaDeSala } from '../screens/sitio.js';   /* v11.54 · el sitio de la petición (sala, sol, público) */   /* v11.49 · todas las reglas del cálculo LED desde BRIAN (panel AVHUB ADMIN) */
 import { HUMAN_PATH } from '../screens/figura.js';
 import { svgPlanoSenal, svgPlanoElec } from './plano-led.js?v=11.13';   /* v10.94 · planos técnicos de señal y de alimentación */
@@ -34,7 +36,7 @@ import '../comun/ficha.js?v=11.35';   /* v10.50 · con versión: el icono de sto
 import '../comun/voz.js';
 import { idiomaInicial, idioma, fijaIdioma, vigila, tr, IDIOMAS, NOMBRE } from './idiomas.js?v=10.71';
 idiomaInicial();   /* el idioma guardado de la familia SCREENS o, la primera vez, el del navegador */
-const ELEC = globalThis.SC_ELEC, FICHA = globalThis.SC_FICHA, VERSION = 'SCREENS v11.91';
+const ELEC = globalThis.SC_ELEC, FICHA = globalThis.SC_FICHA, VERSION = 'SCREENS v11.92';
 /* v11.79 · (auditoría LED, bloque 1 punto 6) «sin solución» explicado, como SYSTEMS: los procesadores más cercanos y qué les falta */
 function porQueSinProc(r) {
   return (ELEC.ELEC_DEVICES || []).filter((d) => !d.reproductor).map((d) => { const f = [];

@@ -21,8 +21,8 @@ function stockInterno(m, nCab) { if (!esInterno()) return ''; const b = stkNum(m
   const alt = alts.length ? `<h5>${cabe === false || u == null ? 'Alternativas con stock suficiente' : 'Otras opciones con stock'}</h5>` + alts.map((k) => `<button type="button" class="alt" data-alt-crm="${esc(k.x.crm)}"><span><b>${esc(k.x.crm)}</b><small>P${String(k.x.pitch).replace('.', ',')} · ${k.q.cols}×${k.q.rows} = ${k.q.cab} cab · ${(k.q.ancho * 100).toFixed(0)}×${(k.q.alto * 100).toFixed(0)} cm</small></span><em class="v">${k.d} uds</em></button>`).join('') : (cabe === false ? '<h5>Alternativas</h5><p>Ningún otro modelo de este entorno tiene stock suficiente en un batch para esta medida.</p>' : '');
   return `${u == null ? '<span class="stk-int sin">Sin dato CRM</span>' : `<span class="stk-int"><b class="${col}">${u}${enCamino(m) ? '*' : ''}</b>${cabe == null ? '' : ` <b class="${cabe ? 'v' : 'r'}">${cabe ? '✓' : '✗'}</b>`}${enCamino(m) ? ` <b class="a" title="En camino · reposición prevista">* ${esc(caminoTxt(m))}</b>` : ''}</span>`}<div id="stk-pop" class="stk-pop" popover><button type="button" class="stk-x" popovertarget="stk-pop" popovertargetaction="hide" aria-label="Cerrar" title="Cerrar">✕</button><h4>Stock interno · ${esc(m.crm)}</h4>${det}${alt}<p>Un proyecto no mezcla batches. Solo tú ves estos datos.</p></div>`; }
 const AV_BATCH = () => ({ en: 'This screen and its spare cabinet need more pieces than are left in a single production batch: check availability before quoting it.', ca: 'Aquesta pantalla i el seu cabinet de reserva necessiten més peces de les que queden en un mateix lot de fabricació: consulta la disponibilitat abans d’oferir-la.' })[document.documentElement.lang] || 'Esta pantalla y su cabinet de reserva necesitan más piezas de las que quedan en un mismo lote de fabricación: consulta la disponibilidad antes de ofertarla.';   /* v10.70 · un proyecto nunca mezcla batches */
-import { calcularLed, lineasCosido, PX_PUERTO, fijaParamsLed, salidasFuente, fijaCarga } from '../screens/led.js?v=11.97';
-import { BR, cargarBrian } from '../screens/brian.js?v=11.97';
+import { calcularLed, lineasCosido, PX_PUERTO, fijaParamsLed, salidasFuente, fijaCarga } from '../screens/led.js?v=11.98';
+import { BR, cargarBrian } from '../screens/brian.js?v=11.98';
 import { leeSitio, pantallaDeSala } from '../screens/sitio.js';   /* v11.54 · el sitio de la petición (sala, sol, público) */   /* v11.49 · todas las reglas del cálculo LED desde BRIAN (panel AVHUB ADMIN) */
 import { HUMAN_PATH } from '../screens/figura.js';
 import { svgPlanoSenal, svgPlanoElec } from './plano-led.js?v=11.13';   /* v10.94 · planos técnicos de señal y de alimentación */
@@ -36,7 +36,7 @@ import '../comun/ficha.js?v=11.35';   /* v10.50 · con versión: el icono de sto
 import '../comun/voz.js';
 import { idiomaInicial, idioma, fijaIdioma, vigila, tr, IDIOMAS, NOMBRE } from './idiomas.js?v=10.71';
 idiomaInicial();   /* el idioma guardado de la familia SCREENS o, la primera vez, el del navegador */
-const ELEC = globalThis.SC_ELEC, FICHA = globalThis.SC_FICHA, VERSION = 'SCREENS v11.97';
+const ELEC = globalThis.SC_ELEC, FICHA = globalThis.SC_FICHA, VERSION = 'SCREENS v11.98';
 /* v11.79 · (auditoría LED, bloque 1 punto 6) «sin solución» explicado, como SYSTEMS: los procesadores más cercanos y qué les falta */
 function porQueSinProc(r) {
   return (ELEC.ELEC_DEVICES || []).filter((d) => !d.reproductor).map((d) => { const f = [];

@@ -4,7 +4,7 @@
 
 Web app de mediaservi.com para calcular pantallas LED y de proyección, desde una sola pantalla hasta salas inmersivas de 4 paredes y suelo. Todo funciona en **una sola pantalla fija**, sin desplazar la página en ordenador ni en TV: cabecera, franja de modo y petición, bloques de mandos, dos vistas grandes, una fila de cifras y pie. En el móvil, las mismas piezas se apilan y se recorren por dentro.
 
-**Versión actual: v11.97** · Web: **https://screens.mediaservi.com** · Licencia GPL-3.0
+**Versión actual: v11.98** · Web: **https://screens.mediaservi.com** · Licencia GPL-3.0
 
 - **Una pantalla LED** → la portada (`index.html` + `vista/una-led.js`).
 - **Varias pantallas, sala inmersiva y proyección** → la consola (`vista/consola.html?modo=varias-led | varias-proy | una-proy`, con el cálculo de `screens/app.js`), con el mismo formato.
@@ -78,7 +78,13 @@ Bloques en burbuja sobre gris (tema gris oscuro o gris claro), cabecera oscura c
 
 Los calculadores de audio y escenario que nacieron aquí (primero como «Hardware») son ya una app propia, **SYSTEMS**, con su repositorio (`mediaservi/SYSTEMS`) y su dirección (systems.mediaservi.com). Este repositorio vuelve a contener solo SCREENS.
 
-## Cambios de la versión actual (v11.97)
+## Cambios de la versión actual (v11.98)
+- **Contador de visitas anónimo y sin cookies**, el mismo de la portada de AVHUB: al abrir SCREENS en su dirección publicada manda al panel solo el sitio, la página, las etiquetas utm del enlace y el dominio de procedencia. Sin cookies, sin identificadores, sin guardar nada en el navegador; respeta «Do Not Track» y «Global Privacy Control»; no cuenta en beta, en local ni dentro de un marco. Va en `credito.js`, común a todas las apps.
+- **Aviso legal y PRIVACY.md al día:** ya no dicen «sin analítica», sino que solo se cuentan las visitas de forma anónima (es/en/ca).
+- La portada ya no borra de la dirección las etiquetas `utm_source`, `utm_campaign` y `utm_content`, para que el contador sepa de qué campaña llega la visita.
+- Caché nueva `screens-offline-v177`.
+
+## Cambios de la v11.97
 - **Lúmenes pedidos por escrito = lúmenes del cuerpo:** quien pide «un proyector de 20.000 lm» nombra la gama del proyector, no lo que queda con la óptica puesta. Antes, un EB-PU2220B (20.000 lm) con la ELPLM11 (19.000 lm) quedaba fuera; ahora entra, y la tarjeta sigue mostrando los lúmenes reales con la óptica. Ajuste de BRIAN `proy.lumenes.porCuerpo` (1 = cuerpo, 0 = combinación). Vale para Epson, Vivitek y Christie.
 - **«WUXGA» filtra:** escrito en la petición, AUTO elige solo proyectores de 1920 × 1200, igual que «4K» solo elige 4K. El veredicto lo muestra («≥ 20.000 lm · WUXGA»).
 - Caché nueva `screens-offline-v176`.

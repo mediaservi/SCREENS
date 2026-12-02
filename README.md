@@ -4,7 +4,7 @@
 
 Web app de mediaservi.com para calcular pantallas LED y de proyección, desde una sola pantalla hasta salas inmersivas de 4 paredes y suelo. Todo funciona en **una sola pantalla fija**, sin desplazar la página en ordenador ni en TV: cabecera, franja de modo y petición, bloques de mandos, dos vistas grandes, una fila de cifras y pie. En el móvil, las mismas piezas se apilan y se recorren por dentro.
 
-**Versión actual: v12.0** · Web: **https://screens.mediaservi.com** · Licencia GPL-3.0
+**Versión actual: v12.1** · Web: **https://screens.mediaservi.com** · Licencia GPL-3.0
 
 - **Una pantalla LED** → la portada (`index.html` + `vista/una-led.js`).
 - **Varias pantallas, sala inmersiva y proyección** → la consola (`vista/consola.html?modo=varias-led | varias-proy | una-proy`, con el cálculo de `screens/app.js`), con el mismo formato.
@@ -78,7 +78,12 @@ Bloques en burbuja sobre gris (tema gris oscuro o gris claro), cabecera oscura c
 
 Los calculadores de audio y escenario que nacieron aquí (primero como «Hardware») son ya una app propia, **SYSTEMS**, con su repositorio (`mediaservi/SYSTEMS`) y su dirección (systems.mediaservi.com). Este repositorio vuelve a contener solo SCREENS.
 
-## Cambios de la versión actual (v12.0)
+## Cambios de la versión actual (v12.1)
+- **Entradas de los equipos NovaStar, según la ficha del fabricante:** VX600 Pro y VX1000 Pro (1 HDMI 2.0, 2 HDMI 1.3 y 1 3G-SDI) y VX2000 Pro (2 HDMI 2.0, 4 HDMI 1.3, 1 DP 1.2 y 1 12G-SDI). Ya no salen como «sin datos de entradas».
+- **Reproductores asíncronos sin entrada de vídeo** (TB10 Plus, TB30 y TCC160): quedan fuera cuando el proyecto lleva una fuente de vídeo.
+- **Serie H con 12G-SDI:** tarjeta H-INPC-1X12GSDI (1×12G-SDI + loop). Con HDMI 2.1 o DP 1.4, la tarjeta 1×HDMI 2.1 + 1×DP 1.4, marcada para consultar disponibilidad.
+
+## Cambios de la v12.0
 - **Proyectores Vivitek DU7099Z y DU7199Z:** 8000 y 9000 lúmenes, como en el catálogo de Charmex (versión actual de la serie; el DU7299Z sigue en 10000).
 - **Desplazamiento de lente de la serie DU7000Z:** vertical +50 % / −45 % y horizontal ±12 %, el rango de trabajo que da el fabricante (antes se usaba el máximo mecánico).
 - **DU9057Z y DU9059Z:** desplazamiento vertical ±50 % (antes −30 % hacia abajo); lo heredan sus ópticas sin dato propio.

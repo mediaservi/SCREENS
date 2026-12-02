@@ -183,6 +183,7 @@ globalThis.SC_EQUIPOS = {
    },
    {
     "id": "VX600PRO",
+    "entradas": "1 HDMI 2.0, 2 HDMI 1.3, 1 3G-SDI",
     "tipo": "controladora",
     "activo": true,
     "marca": "NOVASTAR",
@@ -202,6 +203,7 @@ globalThis.SC_EQUIPOS = {
    },
    {
     "id": "VX1000PRO",
+    "entradas": "1 HDMI 2.0, 2 HDMI 1.3, 1 3G-SDI",
     "tipo": "controladora",
     "activo": true,
     "marca": "NOVASTAR",
@@ -221,6 +223,7 @@ globalThis.SC_EQUIPOS = {
    },
    {
     "id": "VX2000PRO",
+    "entradas": "2 HDMI 2.0, 4 HDMI 1.3, 1 DP 1.2, 1 12G-SDI",
     "tipo": "controladora",
     "activo": true,
     "marca": "NOVASTAR",
@@ -417,6 +420,7 @@ globalThis.SC_EQUIPOS = {
    },
    {
     "id": "TB10PLUS",
+    "entradas": "ninguna (reproductor asíncrono)",
     "tipo": "reproductor",
     "activo": true,
     "marca": "NOVASTAR",
@@ -455,6 +459,7 @@ globalThis.SC_EQUIPOS = {
    },
    {
     "id": "TB30",
+    "entradas": "ninguna (reproductor asíncrono)",
     "tipo": "reproductor",
     "activo": true,
     "marca": "NOVASTAR",
@@ -512,6 +517,7 @@ globalThis.SC_EQUIPOS = {
    },
    {
     "id": "TCC160",
+    "entradas": "ninguna (reproductor asíncrono)",
     "tipo": "reproductor",
     "activo": true,
     "marca": "NOVASTAR",

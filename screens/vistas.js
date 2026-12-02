@@ -2,7 +2,7 @@
 // con cotas, el rango posible del proyector (zoom × desplazamiento de la óptica), la imagen que se sale de la superficie
 // y el proyector que se puede arrastrar (la distancia y la altura quedan fijas, con su candado). GPL-3.0 · mediaservi.com
 import { t, idioma } from './i18n.js';
-import { HOLGURA } from './proyeccion.js?v=12.0';
+import { HOLGURA } from './proyeccion.js?v=12.1';
 import { figuraSVG } from './figura.js';
 
 const fmt = (v, d = 2) => Number(v || 0).toLocaleString(idioma() === 'en' ? 'en-GB' : 'es-ES', { minimumFractionDigits: 0, maximumFractionDigits: d });

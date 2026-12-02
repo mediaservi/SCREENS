@@ -68,7 +68,10 @@
     HDMI: { ref: 'H-INPC-4XHDMI',    n: 4, desc: 'Tarjeta entrada 4×HDMI' },
     HDMI4K: { ref: 'H-INPC-2XHDMI2.0', n: 2, desc: 'Tarjeta entrada 2×HDMI 2.0 (4K)' },
     DP:   { ref: 'H-INPC-1XDP1.2',   n: 1, desc: 'Tarjeta entrada 1×DP 1.2' },
-    SDI:  { ref: 'H-INPC-4X3GSDI',   n: 4, desc: 'Tarjeta entrada 4×3G-SDI' }
+    SDI:  { ref: 'H-INPC-4X3GSDI',   n: 4, desc: 'Tarjeta entrada 4×3G-SDI' },
+    /* SCREENS v12.1 · SYSTEMS v3.21 · 12G-SDI (CRM de Charmex) y HDMI 2.1 + DP 1.4 (tarjeta del fabricante, sin referencia en el CRM: se pide confirmar) */
+    SDI12G: { ref: 'H-INPC-1X12GSDI', n: 1, desc: 'Tarjeta entrada 1×12G-SDI + loop' },
+    HDMI21DP14: { ref: 'H_1xHDMI2.1+1xDP1.4', n: 1, desc: 'Tarjeta entrada 1×HDMI 2.1 + 1×DP 1.4 (consultar disponibilidad)' }
   };
 
   /* SYSTEMS v3.20 · SCREENS v11.99 · FILTRO POR ENTRADA: lo que entra en cada equipo sale del campo «entradas» de la lista del panel o, si no lo
@@ -81,6 +84,7 @@
   function entradasDe(d) {
     if (!d) return null; const key = d.id + '|' + (d.entradas || '') + '|' + (d.resumen || ''); if (ENT_CACHE.has(key)) return ENT_CACHE.get(key);
     const fuente = d.entradas ? [d.entradas] : String(d.resumen || '').split(' · ').filter((x) => /hdmi|dvi|\bdp\b|sdi/i.test(x) && !/puertos?|ethernet|mpx|capas?|ranuras|tarjetas/i.test(x));
+    if (/^\s*(ninguna|none)\b/i.test(d.entradas || '')) { ENT_CACHE.set(key, []); return []; }   // reproductores asíncronos: sin entrada de vídeo
     const L = []; fuente.join(', ').split(/,|\by\b|\band\b|\+/i).forEach((it) => { const t = it.trim().toLowerCase(); if (!t) return; const m = /^(\d+)(?:\s*[×x])?\s+/.exec(t);
       const q = ENT_PAT.find((z) => z[0].test(t)); if (q) L.push({ f: q[1], r: q[2], n: m ? +m[1] : 1 }); });
     const out = L.length ? L : null; ENT_CACHE.set(key, out); return out;
@@ -141,11 +145,12 @@
   function tarjetasH(U, o) {
     const V = unidadesDe(o, U), fams = new Set(V.map((u) => u.f));
     if (V.length <= 1 && fams.has('HDMI') && V[0].r <= 3) return { filas: [{ ref: ELEC_H_IN_BASE.ref, cant: 1, desc: ELEC_H_IN_BASE.desc }], n: 1, k: 2, base: true };
-    const g = { HDMI4K: 0, HDMI: 0, DP: 0, SDI: 0 }, falta = [];
-    V.forEach((u) => { if (u.f === 'HDMI') { if (u.r >= 4) falta.push(u); else g[u.r >= 2 ? 'HDMI4K' : 'HDMI']++; } else if (u.f === 'DP') { if (u.r >= 4) falta.push(u); else g.DP++; } else if (u.f === 'SDI') { if (u.r >= 2) falta.push(u); else g.SDI++; } });
+    const g = { HDMI4K: 0, HDMI: 0, DP: 0, SDI: 0, SDI12G: 0 }, falta = []; let h21 = 0, d14 = 0;
+    V.forEach((u) => { if (u.f === 'HDMI') { if (u.r >= 4) h21++; else g[u.r >= 2 ? 'HDMI4K' : 'HDMI']++; } else if (u.f === 'DP') { if (u.r >= 4) d14++; else g.DP++; } else if (u.f === 'SDI') { if (u.r >= 2) g.SDI12G++; else g.SDI++; } });
     const filas = []; let n = 0;
     Object.keys(g).forEach((f) => { if (!g[f]) return; const t = ELEC_H_TARJ_IN[f], c = Math.ceil(g[f] / t.n); n += c; filas.push({ ref: t.ref, cant: c, desc: t.desc }); });
-    [...new Set(falta.map(nomEnt))].forEach((x) => filas.push({ ref: '+ Tarjeta ' + x, cant: 0, desc: 'verificar con el fabricante' }));
+    if (h21 || d14) { const t = ELEC_H_TARJ_IN.HDMI21DP14, c = Math.max(h21, d14); n += c; filas.push({ ref: t.ref, cant: c, desc: t.desc }); falta.push({ f: 'CRM' }); }
+    [...new Set(falta.filter((u) => u.f !== 'CRM').map(nomEnt))].forEach((x) => filas.push({ ref: '+ Tarjeta ' + x, cant: 0, desc: 'verificar con el fabricante' }));
     return { filas, n: Math.max(1, n), k: falta.length && U && U.length ? 1 : 2 };
   }
 

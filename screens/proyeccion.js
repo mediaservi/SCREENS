@@ -132,7 +132,7 @@ function leer() {
     const base = { marca: c[0], modelo: c[1], serie: c[2] === 'fija' ? '' : c[2], ar: aw / ah, arTxt: c[5], resX: px[0] || 1920, resY: px[1] || 1080, resTxt: c[6],
       k4: /4K/i.test(c[7]), k4nativo: c[7] === '4K', maxDiagPulg: Number(c[8]), maxDiagPulgOOS: Number(c[9]), imagen: c[10] || '', chasis: CHASIS[c[1]] || [0.55, 0.45, 0.2], _sinChasis: !CHASIS[c[1]], ...(HOLG_MODELO[c[1]] ? { holgEsq: HOLG_MODELO[c[1]][0], holgSin: HOLG_MODELO[c[1]][1] } : {}) };
     const combo = (optica, tr, lumens, sh, x) => ({ ...base, id: c[1] + (optica ? '|' + optica : ''), optica, nombre: c[1] + (optica ? ' + ' + optica : ''),
-      trMin: Math.min(...tr), trMax: Math.max(...tr), lumens, ust: Math.min(...tr) < 0.4, shiftV: sh[0] || 0, shiftVcontra: sh[0] || 0, shiftH: sh[1] || 0, shiftSube: !!sh[2], ...(x || {}) });
+      trMin: Math.min(...tr), trMax: Math.max(...tr), lumens, lmCuerpo: Number(c[4]) /* v11.97 · los lúmenes nominales del cuerpo, sin la pérdida de la óptica */, ust: Math.min(...tr) < 0.4, shiftV: sh[0] || 0, shiftVcontra: sh[0] || 0, shiftH: sh[1] || 0, shiftSube: !!sh[2], ...(x || {}) });
     if (c[2] === 'fija') { const F = FIJA_EPSON[c[1]] || {}, tr = c[3].replace(':1', '').split('-').map(v => parseFloat(v.trim())).filter(v => !isNaN(v));
       out.push(combo('', tr, Number(c[4]), F.sh || [], { minDiagPulg: F.min || 0, ...(F.sep ? { ust: true, plegada: true, sepUST: F.sep, desfase: F.desfase } : { ust: false }) })); return; }
     OPTICAS.forEach((o) => {
@@ -196,7 +196,7 @@ function leerVivitek() {
   const out = [];
   VIVITEK.forEach((g) => g.m.forEach(([modelo, lumens]) => {
     const [aw, ah] = g.ar.split(':').map(Number), px = g.res.match(/(\d{3,5})\s*x\s*(\d{3,5})/).slice(1).map(Number);
-    const base = { marca: 'VIVITEK', modelo, serie: g.serie, ar: aw / ah, arTxt: g.ar, resX: px[0], resY: px[1], resTxt: g.res, k4: !!g.k4, k4nativo: !!g.k4, imagen: FOTO_VIVITEK[modelo] ? 'https://charmex.net/images/' + FOTO_VIVITEK[modelo] : '', chasis: g.chasis, lumens };
+    const base = { marca: 'VIVITEK', modelo, serie: g.serie, ar: aw / ah, arTxt: g.ar, resX: px[0], resY: px[1], resTxt: g.res, k4: !!g.k4, k4nativo: !!g.k4, imagen: FOTO_VIVITEK[modelo] ? 'https://charmex.net/images/' + FOTO_VIVITEK[modelo] : '', chasis: g.chasis, lumens, lmCuerpo: lumens };
     Object.entries(LENTES_VIVITEK[g.g]).forEach(([ref, d]) => {
       const [tipo, a, b, foco, focoMec, img, V, H, bri] = d, v = V || g.V, optica = ref ? (g.pref ? ref.replace('D99-', g.pref) : ref) : '';
       out.push({ ...base, id: modelo + (optica ? '|' + optica : ''), optica, nombre: modelo + (optica ? ' + ' + optica : ''), trMin: a, trMax: b, ust: false, tipoOptica: tipo,
@@ -276,7 +276,7 @@ function leerChristie() {
     const px = g.res.match(/(\d{3,5})\s*x\s*(\d{3,5})/).slice(1).map(Number), ar = px[0] / px[1], arTxt = g.arTxt || (Math.abs(ar - 1.6) < 0.01 ? '16:10' : '16:9'), diag = (cm) => cm / 2.54 * Math.sqrt(1 + ar * ar) / ar;
     const base = { marca: 'CHRISTIE', modelo, serie: g.serie, ar, arTxt, resX: px[0], resY: px[1], resTxt: g.res, k4: !!g.k4, k4nativo: !!g.k4, imagen: '', chasis: g.chasis };
     const combo = (optica, tr, img, sh, sube, brillo) => { const mx = img[1] > 0 ? Math.floor(img[1]) : Infinity; return { ...base, id: modelo + (optica ? '|' + optica : ''), optica, nombre: modelo + (optica ? ' + ' + optica : ''), trMin: tr[0], trMax: tr[1], ust: tr[0] < 0.4,
-      lumens: Math.round(lumens * (brillo || 1)), minDiagPulg: Math.ceil(img[0]), maxDiagPulg: mx, maxDiagPulgOOS: mx, shiftV: sh[0], shiftH: sh[1], shiftSube: !!sube }; };
+      lumens: Math.round(lumens * (brillo || 1)), lmCuerpo: lumens, minDiagPulg: Math.ceil(img[0]), maxDiagPulg: mx, maxDiagPulgOOS: mx, shiftV: sh[0], shiftH: sh[1], shiftSube: !!sube }; };
     if (g.fija) { out.push(combo('', g.fija, g.img, g.sh, g.fija[0] < 0.4, 1)); return; }
     OPTICAS_CHRISTIE.forEach((o) => { if (!o.s.includes(g.serie)) return; out.push(combo(o.ref, o.tr, o.cm ? [diag(o.cm[0]), diag(o.cm[1])] : o.img, o.sh, o.sube, o.brillo)); });
   }));

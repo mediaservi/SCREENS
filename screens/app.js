@@ -4,7 +4,7 @@ document.addEventListener('click', (e) => { const a = e.target.closest && e.targ
 import { superficies, distanciaPublico, elegirModelo, calcularLed, totales, aplicarPuertas, obstaculoMundo, puertaMundo, PX_PUERTO, fijaParamsLed } from './led.js';
 import { svgPlanoSenal, svgPlanoElec, planCosido } from '../vista/plano-led.js?v=11.13';   // v10.94 · planos técnicos de señal y alimentación en el PDF
 import { tr as trPlano, fijaIdioma as idiomaPlano } from '../vista/idiomas.js?v=10.71';
-import { PROYECTORES, CUERPOS, calcularPared, calcularSuelo, SOLAPE_MAX, SOLAPE_RECO, RECORTE_MAX, analizarSombras, obstaculosEnHaces, rangoLente, fijaParamsProy } from './proyeccion.js?v=11.96';
+import { PROYECTORES, CUERPOS, calcularPared, calcularSuelo, SOLAPE_MAX, SOLAPE_RECO, RECORTE_MAX, analizarSombras, obstaculosEnHaces, rangoLente, fijaParamsProy } from './proyeccion.js?v=11.97';
 import { BR, cargarBrian, lista as brLista } from './brian.js';   /* v11.48 · umbrales del cálculo desde BRIAN */
 // v10.54 · marcas de proyección que hay en el catálogo, en su orden de prioridad (a igualdad de resultado: EPSON > VIVITEK > CHRISTIE)
 const ORDEN_MARCA = ['EPSON', 'VIVITEK', 'CHRISTIE'], prioMarca = (m) => { const i = ORDEN_MARCA.indexOf(m); return i < 0 ? ORDEN_MARCA.length : i; };
@@ -29,11 +29,11 @@ import '../comun/web.js';
 globalThis.SC_INTERNO = esInterno;   // v11.19 · los iconos de stock de ficha.js solo se pintan con la llave del admin
 import '../comun/ficha.js?v=11.35';   // v10.50 · con versión: el icono de stock es nuevo
 import '../comun/voz.js';
-import { interpretar } from './peticion.js?v=11.96';
+import { interpretar } from './peticion.js?v=11.97';
 import { vistasTecnicas, activarVistas } from './vistas.js';
-import { t, idiomaInicial, fijarIdioma, idioma, IDIOMAS } from './i18n.js?v=11.96';
+import { t, idiomaInicial, fijarIdioma, idioma, IDIOMAS } from './i18n.js?v=11.97';
 
-const VERSION = 'v11.96';
+const VERSION = 'v11.97';
 // v8.9 · crédito común de AVHUB (credito.js) y seta de aviso de fallos (fallo.js), los mismos en toda la familia
 if (window.AVCREDITO) window.AVCREDITO.alCambiar(() => { try { pintarCabecera(); } catch (e) {} });
 if (window.AVFALLO) { const bi = document.querySelector('#btn-idioma'); if (bi) { const bf = window.AVFALLO.boton({ app: 'SCREENS', version: VERSION, idioma: () => idioma() }); bf.id = 'btn-fallo'; bi.before(bf);
@@ -331,7 +331,10 @@ function calcularBase(forzarMulti) {
   const mAct = marcasActivas(), CAT = mAct.length === MARCAS_PROY.length ? PROYECTORES : PROYECTORES.filter(q => mAct.includes(q.marca));
   // v10.89 · lúmenes mínimos y tipo de óptica pedidos (petición o MATERIAL): solo si queda alguno que los cumpla
   const lmMin = Number(E.proy.lmMin) || 0, tOpt = E.proy.tipoOpt || '';
-  const CATf = CAT.filter(q => (!lmMin || q.lumens >= lmMin * BR['proy.lumenes.tolerancia']) && (!tOpt || tipoTiro(q) === tOpt) && (!E.proy.res4k || q.k4));
+  /* v11.97 · BRIAN proy.lumenes.porCuerpo (1 = sí): quien pide «un proyector de 20.000 lm» nombra la gama del cuerpo, no lo que queda con la óptica puesta.
+     Antes se comparaba con los lúmenes de cada combinación y un EB-PU2220B (20.000 lm) con la ELPLM11 (19.000 lm) quedaba fuera de «20.000 lm» */
+  const lmDe = q => (BR['proy.lumenes.porCuerpo'] ? Math.max(q.lmCuerpo || 0, q.lumens) : q.lumens);
+  const CATf = CAT.filter(q => (!lmMin || lmDe(q) >= lmMin * BR['proy.lumenes.tolerancia']) && (!tOpt || tipoTiro(q) === tOpt) && (!E.proy.res4k || q.k4) && (E.proy.resNat !== 'wuxga' || (q.resX === 1920 && q.resY === 1200)));   /* v11.97 · «WUXGA» pedido por escrito: solo proyectores de 1920 × 1200 */
   const cand = (CATf.length ? CATf : CAT).filter(q => (!E.proy.cuerpo || q.modelo === E.proy.cuerpo) && (!E.proy.optica || q.optica === E.proy.optica));
   let lista = cand.length ? cand : CAT;
   if (!cand.length && E.proy.cuerpo && E.proy.optica) { const soloC = CAT.filter(q => q.modelo === E.proy.cuerpo); if (soloC.length) { lista = soloC; E.proy.optica = ''; } }   // v10.89 · una óptica que no va con ese cuerpo: se queda el cuerpo, la óptica vuelve a AUTO
@@ -505,7 +508,7 @@ function veredicto(c) {
     if (c.consejo) R('consejo', t('noValeProy', { a: c.consejo.nombre }));
     else if (c.multiPosible) A('multiPosible', t('vMultiPosible', { n: c.multiPosible.n }));
     if (SUELTO.dist) A('candadoDist', t('vCandadoDist', { d: fmt(SUELTO.dist, 2) })); if (SUELTO.altura) A('candadoAlt', t('vCandadoAlt', { d: fmt(SUELTO.altura, 2) }));
-    { const lm = Number(E.proy.lmMin) || 0, to = E.proy.tipoOpt || '', k4 = !!E.proy.res4k; if (lm || to || k4) A('filtro', t('vFiltro', { s: [lm ? '≥ ' + fmtPx(lm) + ' lm' : '', to ? t('opt_' + to).toLowerCase() : '', k4 ? '4K' : ''].filter(Boolean).join(' · ') })); }   /* v10.99 · se ve lo que limita la elección */
+    { const lm = Number(E.proy.lmMin) || 0, to = E.proy.tipoOpt || '', k4 = !!E.proy.res4k, wx = E.proy.resNat === 'wuxga'; if (lm || to || k4 || wx) A('filtro', t('vFiltro', { s: [lm ? '≥ ' + fmtPx(lm) + ' lm' : '', to ? t('opt_' + to).toLowerCase() : '', k4 ? '4K' : '', wx ? 'WUXGA' : ''].filter(Boolean).join(' · ') })); }   /* v10.99 · se ve lo que limita la elección */
     if (S.fueraSala) R('fueraSala', t('vFueraSala', { n: S.fueraSala }));
     if (pw.some(f => f.p.noCubre)) R('noCubre', t('noCubre'));
     { const L = pw.filter(f => f.p.fuera); if (L.length) R('fuera', t('fuera') + ': ' + nom(L) + '.'); }
@@ -1405,7 +1408,7 @@ function calcularPeticion() {
   if (E.cantidad === 'una' && !c.esp.tipo) E.esp.tipo = 'sueltas';   /* v11.1 · también cuando la petición no dice «pantalla»: en UNA no hay sala inmersiva (se quedaba con los 15 lx de la sala) */
   // v8.0 · una petición de proyección parte de la posición AUTO, salvo lo que diga (distancia, orientación, montaje)
   if (r.tecnologia === 'proy') Object.assign(E.proy, { dist: 0, orient: 'auto', montaje: 'auto', altura: 0, tipo: 'pared' });
-  E.proy.lmMin = 0; E.proy.tipoOpt = ''; E.proy.res4k = false;   /* v10.99 · cada petición empieza sin los lúmenes mínimos ni el tipo de óptica de la anterior */
+  E.proy.lmMin = 0; E.proy.tipoOpt = ''; E.proy.res4k = false; E.proy.resNat = '';   /* v10.99 · cada petición empieza sin los lúmenes mínimos ni el tipo de óptica de la anterior */
   Object.assign(E.led, c.led); Object.assign(E.proy, c.proy); Object.assign(E.elec, c.elec);
   if (c.proy.tipo === 'mapping' && !r.vistos.some(x => x.k === 'medida')) { const d = Number(E.proy.dist) || 0; alMapping(); if (r.vistos.some(x => x.k === 'distProy')) E.proy.dist = d; }   // v10.63
   if (c.sueltas.salaFondo && !c.proy.dist) E.proy.distMax = Math.max(1, c.sueltas.salaFondo - 0.3);   // v10.89 · el proyector tiene que caber en la sala
@@ -1680,7 +1683,7 @@ document.addEventListener('click', (ev) => {
     if ((k === 'a' || k === 'a2') && (led || E.esp.tipo === 'sala')) { cp(E.esp, d.esp, ['ancho', 'fondo', 'alto']); E.esp.paredes = d.esp.paredes; cp(E.esp.sueltas, d.esp.sueltas, ['n', 'disp', 'ancho', 'alto', 'sep', 'angulo', 'central', 'cAncho', 'cAlto']); delete E.esp.sueltas.tams; }
     if ((k === 'a' || k === 'a3') && !led) { cp(E.proy, d.proy, ['lux', 'luzUso', 'ganancia']); E.proy.luzMano = false; }
     if (led && (k === 'a' || k === 'a2' || k === 'a4')) { cp(E.esp, d.esp, ['elev', 'altoCubierto']); cp(E.esp.sueltas, d.esp.sueltas, ['elev', 'dist', 'techo']); E.esp.obst = []; }
-    if (k === 'b1') { if (led) E.led.crm = ''; else cp(E.proy, d.proy, ['cuerpo', 'optica', 'idSuelo', 'oos', 'lmMin', 'tipoOpt', 'res4k']); }
+    if (k === 'b1') { if (led) E.led.crm = ''; else cp(E.proy, d.proy, ['cuerpo', 'optica', 'idSuelo', 'oos', 'lmMin', 'tipoOpt', 'res4k', 'resNat']); }
     if (k === 'b2') { if (led) E.led.ajuste = d.led.ajuste; else cp(E.proy, d.proy, ['solape', 'multi', 'orient', 'blendEn']); }
     }
     ajuste.esp = ''; ajuste.obst = ''; actualizar(); return; }

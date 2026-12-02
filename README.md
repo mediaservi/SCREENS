@@ -4,7 +4,7 @@
 
 Web app de mediaservi.com para calcular pantallas LED y de proyección, desde una sola pantalla hasta salas inmersivas de 4 paredes y suelo. Todo funciona en **una sola pantalla fija**, sin desplazar la página en ordenador ni en TV: cabecera, franja de modo y petición, bloques de mandos, dos vistas grandes, una fila de cifras y pie. En el móvil, las mismas piezas se apilan y se recorren por dentro.
 
-**Versión actual: v11.98** · Web: **https://screens.mediaservi.com** · Licencia GPL-3.0
+**Versión actual: v11.99** · Web: **https://screens.mediaservi.com** · Licencia GPL-3.0
 
 - **Una pantalla LED** → la portada (`index.html` + `vista/una-led.js`).
 - **Varias pantallas, sala inmersiva y proyección** → la consola (`vista/consola.html?modo=varias-led | varias-proy | una-proy`, con el cálculo de `screens/app.js`), con el mismo formato.
@@ -78,7 +78,19 @@ Bloques en burbuja sobre gris (tema gris oscuro o gris claro), cabecera oscura c
 
 Los calculadores de audio y escenario que nacieron aquí (primero como «Hardware») son ya una app propia, **SYSTEMS**, con su repositorio (`mediaservi/SYSTEMS`) y su dirección (systems.mediaservi.com). Este repositorio vuelve a contener solo SCREENS.
 
-## Cambios de la versión actual (v11.98)
+## Cambios de la versión actual (v11.99)
+- **Un solo archivo de conectores** para SCREENS y SYSTEMS: `comun/conectores.js` (los 20 tipos de ENTRADAS con su dibujo, su generación y su resolución máxima). La portada ya no lleva su propia copia.
+- **Escalera de equipos por píxeles:** el procesador recomendado es el peldaño más pequeño que cubre la pantalla. En «Equipos del proyecto», una regla con todos los peldaños, dónde cae el proyecto y el equipo elegido.
+- **Taurus pequeño para pantallas pequeñas:** hasta 650.000 px (BRIAN `elec.tbPequeno.maxPx`) va delante el reproductor más pequeño con entrada HDMI, que hace de controladora y escala la imagen del ordenador.
+- **Filtro por entrada y tarjetas de entrada:** el procesador se elige por las ENTRADAS pedidas (familia y generación que hace falta para la imagen). Fuera los que no tienen esa entrada (con 12G-SDI ya no sale un equipo sin SDI); con adaptador o sin datos de entradas, detrás y avisado. En los equipos modulares (serie H y MX), una tarjeta de entrada por cada familia pedida. «Sin procesador» dice también la entrada que falta.
+- **Accesorios de las fuentes** en el despiece y en la lista de material: conversores analógicos a HDMI, receptores HDBaseT, decodificadores NDI, pasarelas ST 2110, conversores HDMI por fibra y adaptadores DP ↔ HDMI.
+- **Carga por puerto con 3D y HDR** (Señal, fila IMAGEN): con 3D activo cada puerto carga la mitad de píxeles (BRIAN `elec.factor3D`, 0,5) y el HDR va siempre a 10 bit, con los equipos de 8 bit fuera. La capacidad de cada procesador se compara con los píxeles equivalentes a 60 Hz y 8 bit.
+- **Cableado de señal y eléctrico con su carga:** cada tarjeta de puerto dice el % de píxeles que lleva y cada línea sus amperios, con una barra de carga.
+- **Móvil · planos legibles:** en el teléfono, los dibujos de CABLEADO (señal, eléctrico, distancia, esquema y planos técnicos) se ven al tamaño que hace falta para que la letra no baje de 11 px y se desplazan de lado; los mandos de cosido, manguera y plano se quedan fijos encima.
+- **Móvil · «Nuevo cálculo» se puede deshacer** también en varias pantallas, proyección y salas: un aviso con DESHACER recupera lo de antes durante unos segundos.
+- Textos en español, inglés y catalán. Caché nueva `screens-offline-v178`.
+
+## Cambios de la v11.98
 - **Contador de visitas anónimo y sin cookies**, el mismo de la portada de AVHUB: al abrir SCREENS en su dirección publicada manda al panel solo el sitio, la página, las etiquetas utm del enlace y el dominio de procedencia. Sin cookies, sin identificadores, sin guardar nada en el navegador; respeta «Do Not Track» y «Global Privacy Control»; no cuenta en beta, en local ni dentro de un marco. Va en `credito.js`, común a todas las apps.
 - **Aviso legal y PRIVACY.md al día:** ya no dicen «sin analítica», sino que solo se cuentan las visitas de forma anónima (es/en/ca).
 - La portada ya no borra de la dirección las etiquetas `utm_source`, `utm_campaign` y `utm_content`, para que el contador sepa de qué campaña llega la visita.

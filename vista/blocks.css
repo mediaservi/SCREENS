@@ -117,6 +117,10 @@ select.sel { width: 100%; min-width: 0; border: 1px solid var(--verde-txt); back
 .porque-v table { width: 100%; border-collapse: collapse; margin: calc(var(--u) * 8) 0; }
 .porque-v th, .porque-v td { text-align: left; padding: calc(var(--u) * 4) calc(var(--u) * 6); border-bottom: 1px solid var(--line, rgba(128,128,128,.3)); overflow-wrap: anywhere; }
 .porque-v p { margin: 0; opacity: .85; }
+/* v11.99 · escalera de equipos por píxeles en «Equipos del proyecto»: a todo el ancho, con su alto natural */
+.escalera-v { grid-column: 1 / -1; padding: calc(var(--u) * 12); border: 1px solid var(--linea, rgba(128,128,128,.35)); border-radius: 10px; color: var(--txt); }
+.escalera-v > b { display: block; font-size: max(12px, calc(var(--u) * 13)); letter-spacing: .12em; text-transform: uppercase; opacity: .8; }
+.escalera-v > svg { display: block; width: 100%; height: auto; max-width: 760px; margin: calc(var(--u) * 6) auto 0; }
 .eq-par { display: flex; flex-direction: column; gap: calc(var(--u) * 6); min-width: 0; }
 .eq-elige { display: flex; justify-content: flex-end; }
 .eq-elige .tog { min-width: calc(var(--u) * 150); }
@@ -1018,3 +1022,11 @@ select[data-crm] option.stk { background: #0f5a50; color: #e4fbf7; }
 .acc-l .acc-cp { flex: none; width: auto; min-height: 0; padding: calc(var(--u) * 5) calc(var(--u) * 12); font-size: calc(var(--u) * 11); letter-spacing: .08em; }
 .acc-l .acc-cp.hecho { border-color: var(--marca, #d4ff00); }
 @media (max-width: 560px) { .acc-l { grid-template-columns: minmax(0, 1fr) auto; } .acc-l code { grid-column: 1 / -1; grid-row: 2; } }
+
+/* v11.99 · dibujos técnicos legibles en el teléfono: el plano a su tamaño legible y desplazamiento de lado dentro de la caja (legibleMovil) */
+@media (max-width: 559px), (max-height: 520px) {
+  [data-blk="S1B"] .lienzo.panea { flex: none; height: auto; min-height: 0; overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+  [data-blk="S1B"] .lienzo.panea { display: flex; flex-direction: column; align-items: flex-start; }
+  [data-blk="S1B"] .lienzo.panea > svg { position: static; inset: auto; flex: none; max-width: none; display: block; order: 2; }
+  [data-blk="S1B"] .lienzo.panea > .cosidos, [data-blk="S1B"] .lienzo.panea > .mangas, [data-blk="S1B"] .lienzo.panea > .tira { position: sticky; left: 0; top: auto; transform: none; order: 1; align-self: stretch; justify-content: center; flex-wrap: wrap; margin: calc(var(--u) * 6) 0 0; }
+}

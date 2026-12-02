@@ -3,8 +3,8 @@ import { cargarCatalogo, cargarEquipos, ordenar, enStock, enCamino, marcaStock, 
 document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('[data-salir-interno]'); if (a) { e.preventDefault(); e.stopPropagation(); salirInterno(); } }, true);   /* v10.88 · candado verde: cerrar el acceso interno */
 import { superficies, distanciaPublico, elegirModelo, calcularLed, totales, aplicarPuertas, obstaculoMundo, puertaMundo, PX_PUERTO, fijaParamsLed } from './led.js';
 import { svgPlanoSenal, svgPlanoElec, planCosido } from '../vista/plano-led.js?v=11.13';   // v10.94 · planos técnicos de señal y alimentación en el PDF
-import { tr as trPlano, fijaIdioma as idiomaPlano } from '../vista/idiomas.js?v=10.71';
-import { PROYECTORES, CUERPOS, calcularPared, calcularSuelo, SOLAPE_MAX, SOLAPE_RECO, RECORTE_MAX, analizarSombras, obstaculosEnHaces, rangoLente, fijaParamsProy } from './proyeccion.js?v=11.98';
+import { tr as trPlano, fijaIdioma as idiomaPlano } from '../vista/idiomas.js?v=11.99';
+import { PROYECTORES, CUERPOS, calcularPared, calcularSuelo, SOLAPE_MAX, SOLAPE_RECO, RECORTE_MAX, analizarSombras, obstaculosEnHaces, rangoLente, fijaParamsProy } from './proyeccion.js?v=11.99';
 import { BR, cargarBrian, lista as brLista } from './brian.js';   /* v11.48 · umbrales del cálculo desde BRIAN */
 // v10.54 · marcas de proyección que hay en el catálogo, en su orden de prioridad (a igualdad de resultado: EPSON > VIVITEK > CHRISTIE)
 const ORDEN_MARCA = ['EPSON', 'VIVITEK', 'CHRISTIE'], prioMarca = (m) => { const i = ORDEN_MARCA.indexOf(m); return i < 0 ? ORDEN_MARCA.length : i; };
@@ -29,11 +29,11 @@ import '../comun/web.js';
 globalThis.SC_INTERNO = esInterno;   // v11.19 · los iconos de stock de ficha.js solo se pintan con la llave del admin
 import '../comun/ficha.js?v=11.35';   // v10.50 · con versión: el icono de stock es nuevo
 import '../comun/voz.js';
-import { interpretar } from './peticion.js?v=11.98';
+import { interpretar } from './peticion.js?v=11.99';
 import { vistasTecnicas, activarVistas } from './vistas.js';
-import { t, idiomaInicial, fijarIdioma, idioma, IDIOMAS } from './i18n.js?v=11.98';
+import { t, idiomaInicial, fijarIdioma, idioma, IDIOMAS } from './i18n.js?v=11.99';
 
-const VERSION = 'v11.98';
+const VERSION = 'v11.99';
 // v8.9 · crédito común de AVHUB (credito.js) y seta de aviso de fallos (fallo.js), los mismos en toda la familia
 if (window.AVCREDITO) window.AVCREDITO.alCambiar(() => { try { pintarCabecera(); } catch (e) {} });
 if (window.AVFALLO) { const bi = document.querySelector('#btn-idioma'); if (bi) { const bf = window.AVFALLO.boton({ app: 'SCREENS', version: VERSION, idioma: () => idioma() }); bf.id = 'btn-fallo'; bi.before(bf);
@@ -1368,6 +1368,14 @@ let tEstado = 0;
 function estadoNl(txt, fijo) { const e = $('#con-estado'); if (!e) return; e.textContent = txt || ''; e.classList.toggle('ver', !!txt); clearTimeout(tEstado); if (txt && !fijo) tEstado = setTimeout(() => e.classList.remove('ver'), 6000); }
 // cálculo de una pantalla LED (la app de la raíz, dentro de la consola): los mensajes esperan a que avise de que está lista
 let ledListo = false, colaLed = [];
+/* v11.99 · DESHACER tras «Nuevo cálculo» (en la consola: varias pantallas, proyección y salas) */
+let DESH_C = null, tDesh = 0;
+const txtDesh = (k) => ({ es: ['Nuevo cálculo: todo vuelve a como al empezar.', 'DESHACER', 'Recuperado lo de antes.'], en: ['New calculation: everything is back to the start.', 'UNDO', 'Previous calculation restored.'], ca: ['Nou càlcul: tot torna a com al principi.', 'DESFER', 'Recuperat el d’abans.'] }[idioma()] || [])[k] || '';
+function avisoDeshacer(txt, conBoton) {
+  let t = document.getElementById('con-desh'); if (!t) { t = document.createElement('div'); t.id = 'con-desh'; t.className = 'bk-tostada con-desh'; t.setAttribute('role', 'status'); t.setAttribute('aria-live', 'polite'); document.body.appendChild(t); }
+  t.innerHTML = `<span>${txt}</span>` + (conBoton ? `<button type="button" data-accion="deshacer">${txtDesh(1)}</button>` : '');
+  t.classList.add('on'); clearTimeout(tDesh); tDesh = setTimeout(() => { t.classList.remove('on'); if (conBoton) DESH_C = null; }, conBoton ? 8000 : 2600);
+}
 function aIframe(msg) {
   const f = $('#sc-led'); if (!f) return;
   if (ledListo) { try { f.contentWindow.postMessage(msg, location.origin); } catch (e) {} } else colaLed.push(msg);
@@ -1639,8 +1647,10 @@ document.addEventListener('click', (ev) => {
   const a = b.dataset.accion;
   if (a) { SUELTO.dist = 0; SUELTO.altura = 0; }   /* v10.99 · el aviso de candado soltado se enseña una vez */
   // nuevo cálculo: valores por defecto en el mismo modo de la consola
-  if (a === 'inicio') { const cant = E.cantidad, tec = E.tecnologia; E = DEF(); E.cantidad = cant; E.tecnologia = tec; nlTexto = ''; const i = $('#nl-texto'); if (i) i.value = ''; estadoNl('');
-    if (unaLed()) { guardar(); aIframe({ tipo: 'screens-reset' }); return; } actualizar(); return; }
+  /* v11.99 · «Nuevo cálculo» se puede deshacer: lo de antes se guarda y un aviso con DESHACER lo recupera durante unos segundos */
+  if (a === 'inicio') { DESH_C = { E: JSON.parse(JSON.stringify(E)), nl: nlTexto }; const cant = E.cantidad, tec = E.tecnologia; E = DEF(); E.cantidad = cant; E.tecnologia = tec; nlTexto = ''; const i = $('#nl-texto'); if (i) i.value = ''; estadoNl('');
+    if (unaLed()) { guardar(); aIframe({ tipo: 'screens-reset' }); return; } actualizar(); avisoDeshacer(txtDesh(0), true); return; }
+  if (a === 'deshacer') { if (DESH_C) { E = Object.assign(DEF(), DESH_C.E); nlTexto = DESH_C.nl || ''; const i = $('#nl-texto'); if (i) i.value = nlTexto; DESH_C = null; actualizar(); avisoDeshacer(txtDesh(2), false); } return; }
   if (a === 'idioma') { fijarIdioma(IDIOMAS[(IDIOMAS.indexOf(idioma()) + 1) % IDIOMAS.length]); pintarCabecera();
     if (unaLed()) { pintarConsola(); aIframe({ tipo: 'screens-idioma', lang: idioma() }); return; }
     soltarEscena(); $('#app').innerHTML = ''; actualizar(); return; }

@@ -28,4 +28,15 @@ globalThis.SC_MOTOR = {
     [/salidas?/g, m => m === 'salida' ? 'sortida' : 'sortides'], [/entradas?/g, m => m === 'entrada' ? 'entrada' : 'entrades'], [/capas?/g, m => m === 'capa' ? 'capa' : 'capes'], [/hasta/g, 'fins a'], [/ y /g, ' i '], [/Como /g, 'Com '],
     [/sincronismo, cascada y backup entre equipos/g, 'sincronisme, cascada i backup entre equips'], [/backup de equipo/g, "backup d'equip"], [/ranura/g, 'ranura'], [/con escalador/g, 'amb escalador'], [/ranuras/g, 'ranures'], [/hasta/g, 'fins a'], [/capas/g, 'capes'], [/capa/g, 'capa'], [/ y /g, ' i ']]
 };
+/* SCREENS v11.99 · SYSTEMS v3.20 · filtro por entrada, tarjetas de entrada y accesorios de las fuentes (comun/electronica.js): las reglas concretas, delante */
+globalThis.SC_MOTOR.en.unshift([/Tarjeta de entrada/g, 'Input card'], [/Par de conversores HDMI por fibra \(emisor y receptor\)/g, 'HDMI fibre converter pair (transmitter and receiver)'], [/Conversor de señal analógica a HDMI/g, 'Analogue to HDMI converter'],
+  [/Receptor HDBaseT a HDMI junto al procesador/g, 'HDBaseT to HDMI receiver next to the processor'], [/Decodificador de vídeo por red a HDMI/g, 'Network video to HDMI decoder'], [/Pasarela ST 2110 a HDMI/g, 'ST 2110 to HDMI gateway'],
+  [/Adaptador activo (\S+) → (\S+)/g, 'Active $1 → $2 adapter'], [/sin datos de entradas/g, 'no input data'], [/menos entradas (\S+) de las pedidas/g, 'fewer $1 inputs than requested'], [/tarjeta de entrada por confirmar/g, 'input card to be confirmed'],
+  [/\badaptador /g, 'adapter '], [/^Entradas: /g, 'Inputs: '], [/\bentrada ((?:HDMI|DP|3G-SDI|6G-SDI|12G-SDI)(?: \d\.\d)?)(?=$| ·|,)/g, '$1 input']);
+globalThis.SC_MOTOR.en.push([/verificar con el fabricante/g, 'check with the manufacturer']);
+globalThis.SC_MOTOR.ca.unshift([/Tarjeta de entrada/g, 'Targeta d’entrada'], [/Par de conversores HDMI por fibra \(emisor y receptor\)/g, 'Parell de convertidors HDMI per fibra (emissor i receptor)'], [/Conversor de señal analógica a HDMI/g, 'Convertidor de senyal analògic a HDMI'],
+  [/Receptor HDBaseT a HDMI junto al procesador/g, 'Receptor HDBaseT a HDMI al costat del processador'], [/Decodificador de vídeo por red a HDMI/g, 'Descodificador de vídeo per xarxa a HDMI'], [/Pasarela ST 2110 a HDMI/g, 'Passarel·la ST 2110 a HDMI'],
+  [/Adaptador activo (\S+) → (\S+)/g, 'Adaptador actiu $1 → $2'], [/sin datos de entradas/g, 'sense dades d’entrades'], [/menos entradas (\S+) de las pedidas/g, 'menys entrades $1 de les demanades'], [/tarjeta de entrada por confirmar/g, 'targeta d’entrada per confirmar'],
+  [/^Entradas: /g, 'Entrades: ']);
+globalThis.SC_MOTOR.ca.push([/verificar con el fabricante/g, 'verificar amb el fabricant']);
 globalThis.SC_TR_MOTOR = (txt, l) => { let r = String(txt || ''); (globalThis.SC_MOTOR[l] || []).forEach(([a, b]) => { r = r.replace(a, b); }); return r; };

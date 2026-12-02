@@ -15,6 +15,11 @@ export const idioma = () => actual;
 export function fijaIdioma(l) { if (!IDIOMAS.includes(l)) return; actual = l; try { localStorage.setItem('screens_idioma', l); } catch (e) {} document.documentElement.lang = l; }
 
 const MAPA = {
+  /* v11.99 · escalera de equipos, 3D y HDR, Taurus pequeño */
+  'Escalera de equipos por píxeles': ['Unit ladder by pixels', 'Escala d’equips per píxels'], 'Proyecto': ['Project', 'Projecte'], 'Imagen': ['Image', 'Imatge'],
+  '3D activo: dos imágenes por cuadro, cada puerto carga la mitad de píxeles': ['Active 3D: two images per frame, each port carries half the pixels', '3D actiu: dues imatges per quadre, cada port carrega la meitat de píxels'],
+  'HDR: la señal va a 10 bit y quedan fuera los equipos que solo trabajan a 8 bit': ['HDR: the signal goes at 10 bit and units that only work at 8 bit are left out', 'HDR: el senyal va a 10 bit i queden fora els equips que només treballen a 8 bit'],
+  'Pantalla pequeña: con su entrada HDMI hace de controladora y escala la imagen del ordenador.': ['Small screen: with its HDMI input it acts as the controller and scales the computer image.', 'Pantalla petita: amb la seva entrada HDMI fa de controladora i escala la imatge de l’ordinador.'],
   'Sin procesador que cubra este proyecto con estas opciones.': ['No processor covers this project with these options.', 'Cap processador cobreix aquest projecte amb aquestes opcions.'],
   'Prueba con fibra, sin backup o con escalador «Igual».': ['Try fibre, no backup or scaler «Either».', 'Prova amb fibra, sense backup o amb escalador «Igual».'],
   'Prueba sin backup o con escalador «Igual».': ['Try no backup or scaler «Either».', 'Prova sense backup o amb escalador «Igual».'],

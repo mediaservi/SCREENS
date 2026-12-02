@@ -4,7 +4,7 @@
 
 Web app de mediaservi.com para calcular pantallas LED y de proyección, desde una sola pantalla hasta salas inmersivas de 4 paredes y suelo. Todo funciona en **una sola pantalla fija**, sin desplazar la página en ordenador ni en TV: cabecera, franja de modo y petición, bloques de mandos, dos vistas grandes, una fila de cifras y pie. En el móvil, las mismas piezas se apilan y se recorren por dentro.
 
-**Versión actual: v12.2** · Web: **https://screens.mediaservi.com** · Licencia GPL-3.0
+**Versión actual: v12.3** · Web: **https://screens.mediaservi.com** · Licencia GPL-3.0
 
 - **Una pantalla LED** → la portada (`index.html` + `vista/una-led.js`).
 - **Varias pantallas, sala inmersiva y proyección** → la consola (`vista/consola.html?modo=varias-led | varias-proy | una-proy`, con el cálculo de `screens/app.js`), con el mismo formato.
@@ -78,7 +78,10 @@ Bloques en burbuja sobre gris (tema gris oscuro o gris claro), cabecera oscura c
 
 Los calculadores de audio y escenario que nacieron aquí (primero como «Hardware») son ya una app propia, **SYSTEMS**, con su repositorio (`mediaservi/SYSTEMS`) y su dirección (systems.mediaservi.com). Este repositorio vuelve a contener solo SCREENS.
 
-## Cambios de la versión actual (v12.2)
+## Cambios de la versión actual (v12.3)
+- **Vistas técnicas legibles en el ordenador:** en el bloque de cifras de la consola (proyección y salas), las tres vistas pequeñas (lateral, frontal y cenital) llevan la letra en proporción a la miniatura: pasa de unos 5 px a 10 px en 1366 × 768. La vista en grande no cambia.
+
+## Cambios de la v12.2
 - **Varias pantallas LED y sala inmersiva LED también filtran por entradas:** las fuentes de vídeo que nombra la petición («2 HDMI 2.0 y un DP 1.4», «12G-SDI», «HDMI 2.1») pasan al cálculo de la electrónica, como en la portada de una pantalla: van delante los equipos que las aceptan y se avisa de lo que falta.
 
 ## Cambios de la v12.1

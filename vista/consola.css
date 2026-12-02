@@ -825,3 +825,6 @@ html.piel #res > .soft .soft-pie { margin: 4px 0 0; font: 500 11.5px/1.3 Inter, 
 .bk-tostada.con-desh > span { flex: 1 1 auto; min-width: 0; }
 .bk-tostada.con-desh.on { pointer-events: auto; }
 .bk-tostada.con-desh button { flex: none; min-height: 36px; padding: 6px 16px; border-radius: 10px; border: 0; background: #c6e04a; color: #101114; font: 800 14px/1 Inter, system-ui, sans-serif; letter-spacing: .06em; cursor: pointer; }
+/* v12.3 · vistas técnicas pequeñas (las tres juntas en el bloque de cifras): la letra en proporción a la miniatura, para que no baje de unos 10 px en 1366 × 768 */
+html.bk #bk-tot .bk-vts .vt-rejilla:not(.una) .vt-svg text { font-size: 22px; }
+html.bk #bk-tot .bk-vts .vt-rejilla:not(.una) .vt-svg .vt-uni { display: none; }   /* «(m)» quedaba bajo el botón de ver en grande; las cotas ya llevan «m» y la vista grande lo conserva */

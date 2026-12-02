@@ -3,8 +3,8 @@ import { cargarCatalogo, cargarEquipos, ordenar, enStock, enCamino, marcaStock, 
 document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('[data-salir-interno]'); if (a) { e.preventDefault(); e.stopPropagation(); salirInterno(); } }, true);   /* v10.88 · candado verde: cerrar el acceso interno */
 import { superficies, distanciaPublico, elegirModelo, calcularLed, totales, aplicarPuertas, obstaculoMundo, puertaMundo, PX_PUERTO, fijaParamsLed } from './led.js';
 import { svgPlanoSenal, svgPlanoElec, planCosido } from '../vista/plano-led.js?v=11.13';   // v10.94 · planos técnicos de señal y alimentación en el PDF
-import { tr as trPlano, fijaIdioma as idiomaPlano } from '../vista/idiomas.js?v=11.99';
-import { PROYECTORES, CUERPOS, calcularPared, calcularSuelo, SOLAPE_MAX, SOLAPE_RECO, RECORTE_MAX, analizarSombras, obstaculosEnHaces, rangoLente, fijaParamsProy } from './proyeccion.js?v=11.99';
+import { tr as trPlano, fijaIdioma as idiomaPlano } from '../vista/idiomas.js?v=12.0';
+import { PROYECTORES, CUERPOS, calcularPared, calcularSuelo, SOLAPE_MAX, SOLAPE_RECO, RECORTE_MAX, analizarSombras, obstaculosEnHaces, rangoLente, fijaParamsProy } from './proyeccion.js?v=12.0';
 import { BR, cargarBrian, lista as brLista } from './brian.js';   /* v11.48 · umbrales del cálculo desde BRIAN */
 // v10.54 · marcas de proyección que hay en el catálogo, en su orden de prioridad (a igualdad de resultado: EPSON > VIVITEK > CHRISTIE)
 const ORDEN_MARCA = ['EPSON', 'VIVITEK', 'CHRISTIE'], prioMarca = (m) => { const i = ORDEN_MARCA.indexOf(m); return i < 0 ? ORDEN_MARCA.length : i; };
@@ -29,11 +29,11 @@ import '../comun/web.js';
 globalThis.SC_INTERNO = esInterno;   // v11.19 · los iconos de stock de ficha.js solo se pintan con la llave del admin
 import '../comun/ficha.js?v=11.35';   // v10.50 · con versión: el icono de stock es nuevo
 import '../comun/voz.js';
-import { interpretar } from './peticion.js?v=11.99';
+import { interpretar } from './peticion.js?v=12.0';
 import { vistasTecnicas, activarVistas } from './vistas.js';
-import { t, idiomaInicial, fijarIdioma, idioma, IDIOMAS } from './i18n.js?v=11.99';
+import { t, idiomaInicial, fijarIdioma, idioma, IDIOMAS } from './i18n.js?v=12.0';
 
-const VERSION = 'v11.99';
+const VERSION = 'v12.0';
 // v8.9 · crédito común de AVHUB (credito.js) y seta de aviso de fallos (fallo.js), los mismos en toda la familia
 if (window.AVCREDITO) window.AVCREDITO.alCambiar(() => { try { pintarCabecera(); } catch (e) {} });
 if (window.AVFALLO) { const bi = document.querySelector('#btn-idioma'); if (bi) { const bf = window.AVFALLO.boton({ app: 'SCREENS', version: VERSION, idioma: () => idioma() }); bf.id = 'btn-fallo'; bi.before(bf);

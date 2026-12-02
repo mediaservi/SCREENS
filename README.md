@@ -4,7 +4,7 @@
 
 Web app de mediaservi.com para calcular pantallas LED y de proyección, desde una sola pantalla hasta salas inmersivas de 4 paredes y suelo. Todo funciona en **una sola pantalla fija**, sin desplazar la página en ordenador ni en TV: cabecera, franja de modo y petición, bloques de mandos, dos vistas grandes, una fila de cifras y pie. En el móvil, las mismas piezas se apilan y se recorren por dentro.
 
-**Versión actual: v11.99** · Web: **https://screens.mediaservi.com** · Licencia GPL-3.0
+**Versión actual: v12.0** · Web: **https://screens.mediaservi.com** · Licencia GPL-3.0
 
 - **Una pantalla LED** → la portada (`index.html` + `vista/una-led.js`).
 - **Varias pantallas, sala inmersiva y proyección** → la consola (`vista/consola.html?modo=varias-led | varias-proy | una-proy`, con el cálculo de `screens/app.js`), con el mismo formato.
@@ -78,7 +78,14 @@ Bloques en burbuja sobre gris (tema gris oscuro o gris claro), cabecera oscura c
 
 Los calculadores de audio y escenario que nacieron aquí (primero como «Hardware») son ya una app propia, **SYSTEMS**, con su repositorio (`mediaservi/SYSTEMS`) y su dirección (systems.mediaservi.com). Este repositorio vuelve a contener solo SCREENS.
 
-## Cambios de la versión actual (v11.99)
+## Cambios de la versión actual (v12.0)
+- **Proyectores Vivitek DU7099Z y DU7199Z:** 8000 y 9000 lúmenes, como en el catálogo de Charmex (versión actual de la serie; el DU7299Z sigue en 10000).
+- **Desplazamiento de lente de la serie DU7000Z:** vertical +50 % / −45 % y horizontal ±12 %, el rango de trabajo que da el fabricante (antes se usaba el máximo mecánico).
+- **DU9057Z y DU9059Z:** desplazamiento vertical ±50 % (antes −30 % hacia abajo); lo heredan sus ópticas sin dato propio.
+- **Ópticas D86/D88 de la serie DU7000Z:** imagen mínima de cada una y rendimiento de brillo (la D86-1929 rinde el 89 %); se añade la D88-SMLZ01 (2,22–3,67:1).
+- **Óptica 0,8–1,2:1 de los DU5051Z/DU5053Z:** foco máximo 5,25 m.
+
+## Cambios de la v11.99
 - **Un solo archivo de conectores** para SCREENS y SYSTEMS: `comun/conectores.js` (los 20 tipos de ENTRADAS con su dibujo, su generación y su resolución máxima). La portada ya no lleva su propia copia.
 - **Escalera de equipos por píxeles:** el procesador recomendado es el peldaño más pequeño que cubre la pantalla. En «Equipos del proyecto», una regla con todos los peldaños, dónde cae el proyecto y el equipo elegido.
 - **Taurus pequeño para pantallas pequeñas:** hasta 650.000 px (BRIAN `elec.tbPequeno.maxPx`) va delante el reproductor más pequeño con entrada HDMI, que hace de controladora y escala la imagen del ordenador.

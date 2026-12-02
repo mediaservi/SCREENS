@@ -8,7 +8,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { RectAreaLightUniformsLib } from 'three/addons/lights/RectAreaLightUniformsLib.js';
 import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
 import { HUMAN_PATH } from './figura.js';
-import { colocarPared } from './proyeccion.js?v=11.99';
+import { colocarPared } from './proyeccion.js?v=12.0';
 import { cuerpoProyector } from './cuerpos.js';
 
 const MONO = "'Share Tech Mono', ui-monospace, Menlo, monospace";

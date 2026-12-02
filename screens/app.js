@@ -3,8 +3,8 @@ import { cargarCatalogo, cargarEquipos, ordenar, enStock, enCamino, marcaStock, 
 document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('[data-salir-interno]'); if (a) { e.preventDefault(); e.stopPropagation(); salirInterno(); } }, true);   /* v10.88 · candado verde: cerrar el acceso interno */
 import { superficies, distanciaPublico, elegirModelo, calcularLed, totales, aplicarPuertas, obstaculoMundo, puertaMundo, PX_PUERTO, fijaParamsLed } from './led.js';
 import { svgPlanoSenal, svgPlanoElec, planCosido } from '../vista/plano-led.js?v=11.13';   // v10.94 · planos técnicos de señal y alimentación en el PDF
-import { tr as trPlano, fijaIdioma as idiomaPlano } from '../vista/idiomas.js?v=12.1';
-import { PROYECTORES, CUERPOS, calcularPared, calcularSuelo, SOLAPE_MAX, SOLAPE_RECO, RECORTE_MAX, analizarSombras, obstaculosEnHaces, rangoLente, fijaParamsProy } from './proyeccion.js?v=12.1';
+import { tr as trPlano, fijaIdioma as idiomaPlano } from '../vista/idiomas.js?v=12.2';
+import { PROYECTORES, CUERPOS, calcularPared, calcularSuelo, SOLAPE_MAX, SOLAPE_RECO, RECORTE_MAX, analizarSombras, obstaculosEnHaces, rangoLente, fijaParamsProy } from './proyeccion.js?v=12.2';
 import { BR, cargarBrian, lista as brLista } from './brian.js';   /* v11.48 · umbrales del cálculo desde BRIAN */
 // v10.54 · marcas de proyección que hay en el catálogo, en su orden de prioridad (a igualdad de resultado: EPSON > VIVITEK > CHRISTIE)
 const ORDEN_MARCA = ['EPSON', 'VIVITEK', 'CHRISTIE'], prioMarca = (m) => { const i = ORDEN_MARCA.indexOf(m); return i < 0 ? ORDEN_MARCA.length : i; };
@@ -22,6 +22,7 @@ function alternaMarca(v) {
 }
 import '../comun/equipos.js';   // v10.45 · listas de equipos de fábrica: antes que el motor
 import '../comun/motor-i18n.js';
+import '../comun/conectores.js';   // v12.2 · los conectores (SC_CONN) para el filtro por entradas de la petición
 import '../comun/electronica.js';
 import '../comun/software.js';   /* v11.63 · VNNOX y ViPlex con los reproductores NovaStar */
 import '../comun/pantallas.js';   /* v11.67 · pantallas de proyección reales de charmex.net (la misma lista que SYSTEMS) */
@@ -29,11 +30,11 @@ import '../comun/web.js';
 globalThis.SC_INTERNO = esInterno;   // v11.19 · los iconos de stock de ficha.js solo se pintan con la llave del admin
 import '../comun/ficha.js?v=11.35';   // v10.50 · con versión: el icono de stock es nuevo
 import '../comun/voz.js';
-import { interpretar } from './peticion.js?v=12.1';
+import { interpretar } from './peticion.js?v=12.2';
 import { vistasTecnicas, activarVistas } from './vistas.js';
-import { t, idiomaInicial, fijarIdioma, idioma, IDIOMAS } from './i18n.js?v=12.1';
+import { t, idiomaInicial, fijarIdioma, idioma, IDIOMAS } from './i18n.js?v=12.2';
 
-const VERSION = 'v12.1';
+const VERSION = 'v12.2';
 // v8.9 · crédito común de AVHUB (credito.js) y seta de aviso de fallos (fallo.js), los mismos en toda la familia
 if (window.AVCREDITO) window.AVCREDITO.alCambiar(() => { try { pintarCabecera(); } catch (e) {} });
 if (window.AVFALLO) { const bi = document.querySelector('#btn-idioma'); if (bi) { const bf = window.AVFALLO.boton({ app: 'SCREENS', version: VERSION, idioma: () => idioma() }); bf.id = 'btn-fallo'; bi.before(bf);
@@ -68,7 +69,7 @@ const puenteSale = () => { try { const s = E.esp.sueltas, d = DEF(), suel = !!mo
   if (suel && (lig.includes('elev') || s.elev !== d.esp.sueltas.elev)) k.push('elev'); if (suel && !E.proy.pubNS && (lig.includes('dist') || s.dist !== d.esp.sueltas.dist)) k.push('dist');
   localStorage.setItem(PUENTE_K, JSON.stringify([...new Set(lig.concat(k))]));
   sessionStorage.setItem(PUENTE, JSON.stringify({ t: Date.now(), de: 'consola', k, tam: suel ? { w: s.ancho, h: s.alto, elev: s.elev, dist: s.dist } : null, led: Object.assign({}, E.led),
-    elec: { backup: !!E.elec.backup, escalador: E.elec.escalador, conexion: E.elec.conexion, dante: !!E.elec.dante, marca: E.elec.marca, sel: E.elec.sel, selMedia: E.elec.selMedia } })); } catch (e) {} };
+    elec: { ent: E.elec.ent || [], backup: !!E.elec.backup, escalador: E.elec.escalador, conexion: E.elec.conexion, dante: !!E.elec.dante, marca: E.elec.marca, sel: E.elec.sel, selMedia: E.elec.selMedia } })); } catch (e) {} };
 try { const p = JSON.parse(sessionStorage.getItem(PUENTE) || 'null'); sessionStorage.removeItem(PUENTE);
   if (p && p.de === 'una-led' && Date.now() - p.t < 120000) { const num = (v) => typeof v === 'number' && isFinite(v), en = (v, l) => l.includes(v), s = E.esp.sueltas, K = Array.isArray(p.k) ? p.k : [], va = (x) => K.includes(x);
     if (p.tam) { if (num(p.tam.w) && p.tam.w > 0) s.ancho = p.tam.w; if (num(p.tam.h) && p.tam.h > 0) s.alto = p.tam.h; if (va('elev') && num(p.tam.elev) && p.tam.elev >= 0) s.elev = Math.min(10, p.tam.elev); if (va('dist') && num(p.tam.dist) && p.tam.dist >= 0.5) { s.dist = p.tam.dist; E.proy.pubNS = false; } }
@@ -645,13 +646,24 @@ function vistaVeredicto(c) {
 // puertas (solo en sala, en paredes) y obstáculos del espacio
 const puertasDe = (esp) => (esp.tipo === 'sala' ? (esp.obst || []).filter(o => o.tipo === 'puerta') : []);
 const obstaculosDe = (esp) => (esp.obst || []).filter(o => o.tipo === 'obstaculo').map(o => obstaculoMundo(o, esp));
+/* v12.2 · fuentes de vídeo escritas en la petición → [[id del conector (comun/conectores.js), n], …] (mismo criterio que la portada LED) */
+function entDeTexto(txt) {
+  const t = String(txt || '').toLowerCase(); if (!globalThis.SC_CONN) return [];
+  const PAT = [['hdmi21', /hdmi\s*2\.1/], ['hdmi20', /hdmi\s*2(?:\.0)?\b(?!\.1)/], ['hdmi14', /hdmi\s*1\.4/], ['hdmi13', /hdmi\s*1\.3/], ['dp14', /(?:dp|displayport)\s*1\.4/], ['dp12', /(?:dp|displayport)\s*1\.2/], ['dp11', /(?:dp|displayport)\s*1\.1/],
+    ['sdi12g', /12\s*g[ -]?sdi/], ['sdi6g', /6\s*g[ -]?sdi/], ['sdi3g', /3\s*g[ -]?sdi|\bhd[ -]?sdi/], ['ndi', /\bndi\b/], ['st2110', /st\s*2110/], ['dvi', /\bdvi\b/], ['hdbt4k', /hdbaset\s*4k/], ['hdbt2k', /hdbaset/]];
+  const NUM = { una: 1, un: 1, uno: 1, one: 1, dos: 2, two: 2, tres: 3, three: 3, cuatro: 4, quatre: 4, four: 4 }; let resto = t; const L = [];
+  PAT.forEach(([id, rx]) => { if (!globalThis.SC_CONN.CONN_ID[id]) return; const g = new RegExp('(?:(\\d{1,2}|una|un|uno|one|dos|two|tres|three|cuatro|quatre|four)\\s*(?:x\\s*|entradas?\\s*(?:de\\s*)?|inputs?\\s*|fuentes?\\s*(?:de\\s*)?)?)?' + rx.source); const m = resto.match(g);
+    if (m) { const k = m[1] ? (NUM[m[1]] || parseInt(m[1], 10)) : 1; L.push([id, Math.min(16, Math.max(1, k))]); resto = resto.replace(m[0], ' '); } });
+  if (!L.length && /\bhdmi\b/.test(t)) { const m = t.match(/(\d{1,2})\s*(?:x\s*)?(?:entradas?\s*)?hdmi/); L.push(['hdmi20', m ? Math.min(16, +m[1]) : 1]); }
+  return L.length && L.reduce((a, x) => a + x[1], 0) <= 16 ? L : [];
+}
 // Electrónica de control (LED) y mediaserver (LED y proyección) con el motor común (comun/electronica.js)
 function electronica(c) {
   const e = E.elec, out = { procesadores: [], proc: null, medias: [], media: null, need: 0 };
   if (E.tecnologia === 'led' && c.tot) {
     let L = 1; c.filas.forEach(f => { if (f.r) { f.lin = [L, L + f.r.lineas - 1]; L += f.r.lineas; } });
     const porSup = c.esp.tipo === 'sueltas' ? c.filas.map(f => (f.r ? f.r.lineas : 0)) : null;   // v7.9 · pantallas separadas: conversores por pantalla
-    out.procesadores = ELEC.calcularElectronicas({ lines: c.tot.lineas, totalPix: c.tot.pix, porSup, resW: c.tot.resW, resH: c.tot.resH }, { backup: e.backup, escalador: e.escalador, conexion: e.conexion, entradas: 0 }, []);
+    out.procesadores = ELEC.calcularElectronicas({ lines: c.tot.lineas, totalPix: c.tot.pix, porSup, resW: c.tot.resW, resH: c.tot.resH }, { backup: e.backup, escalador: e.escalador, conexion: e.conexion, entradas: e.ent && e.ent.length ? e.ent.reduce((a, x) => a + x[1], 0) : 0, ent: e.ent && e.ent.length ? e.ent : null }, []);
     out.proc = out.procesadores.find(x => x.key === e.sel) || out.procesadores[0] || null;
     out.need = Math.max(1, c.tot.salidas4k);
   } else if (c.tot) out.need = Math.max(1, c.tot.n);
@@ -1418,6 +1430,7 @@ function calcularPeticion() {
   if (r.tecnologia === 'proy') Object.assign(E.proy, { dist: 0, orient: 'auto', montaje: 'auto', altura: 0, tipo: 'pared' });
   E.proy.lmMin = 0; E.proy.tipoOpt = ''; E.proy.res4k = false; E.proy.resNat = '';   /* v10.99 · cada petición empieza sin los lúmenes mínimos ni el tipo de óptica de la anterior */
   Object.assign(E.led, c.led); Object.assign(E.proy, c.proy); Object.assign(E.elec, c.elec);
+  E.elec.ent = entDeTexto(txt);   /* v12.2 · las fuentes de vídeo que nombra la petición («2 HDMI 2.0 y 12G-SDI») filtran los procesadores, como en la portada LED */
   if (c.proy.tipo === 'mapping' && !r.vistos.some(x => x.k === 'medida')) { const d = Number(E.proy.dist) || 0; alMapping(); if (r.vistos.some(x => x.k === 'distProy')) E.proy.dist = d; }   // v10.63
   if (c.sueltas.salaFondo && !c.proy.dist) E.proy.distMax = Math.max(1, c.sueltas.salaFondo - 0.3);   // v10.89 · el proyector tiene que caber en la sala
   delete E.esp.sueltas.salaAncho; delete E.esp.sueltas.salaFondo;

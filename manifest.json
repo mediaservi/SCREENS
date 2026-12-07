@@ -1,0 +1,14 @@
+{
+  "name": "SCREENS",
+  "short_name": "SCREENS",
+  "description": "Pantallas LED y proyección: una o varias pantallas y salas inmersivas",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#121213",
+  "theme_color": "#232325",
+  "icons": [
+    { "src": "assets/screens-icono-192.png?v=a1", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/screens-icono-512.png?v=a1", "sizes": "512x512", "type": "image/png" }
+  ]
+}

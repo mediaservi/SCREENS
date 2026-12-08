@@ -84,13 +84,14 @@
     q('.avf-add').onclick = function () { fi.click(); };
     fi.onchange = function () { var fs = [].slice.call(fi.files || [], 0, 3 - imgs.length); fi.value = ''; Promise.all(fs.map(reducir)).then(function (ds) { ds.forEach(function (d) { if (d && imgs.length < 3) imgs.push(d); }); pinta(); }); };
     ov.addEventListener('mousedown', function (e) { if (e.target === ov) cerrar(); }); no.onclick = cerrar;
+    function msV() { /* v · número al azar de un solo uso para los topes del panel: se crea al abrir la página, se comparte entre el contador y el botón de fallos, cambia en cada visita y no se guarda */ if (!window.MS_V) { try { var a = new Uint8Array(12); crypto.getRandomValues(a); window.MS_V = Array.prototype.map.call(a, function (b) { return ('0' + b.toString(16)).slice(-2); }).join(''); } catch (e) { window.MS_V = (Date.now().toString(36) + Math.random().toString(36).slice(2, 12)).replace(/[^\w]/g, ''); } } return window.MS_V; }
     go.onclick = function () {
       var texto = txa.value.trim(), correo = em.value.trim();
       if (texto.length < 5) { decir(L.f, 'ko'); txa.focus(); return; }
       if (correo && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(correo)) { decir(L.cm, 'ko'); em.focus(); return; }
       try { if (correo) localStorage.setItem('avhub:fallo:correo', correo); } catch (e) {}
       go.disabled = true; decir(L.s);
-      var datos = { accion: 'fallo', app: o.app || document.title || 'AVHUB', version: (typeof o.version === 'function' ? o.version() : o.version) || '', idioma: idioma(o), correo: correo, texto: texto, web: q('.avf-web').value, url: location.href.split('#')[0].slice(0, 300), pantalla: innerWidth + '×' + innerHeight + ' @' + (window.devicePixelRatio || 1), equipo: navigator.userAgent, imagenes: imgs };
+      var datos = { accion: 'fallo', app: o.app || document.title || 'AVHUB', version: (typeof o.version === 'function' ? o.version() : o.version) || '', idioma: idioma(o), correo: correo, texto: texto, web: q('.avf-web').value, url: location.href.split('#')[0].slice(0, 300), pantalla: innerWidth + '×' + innerHeight + ' @' + (window.devicePixelRatio || 1), equipo: navigator.userAgent, imagenes: imgs, v: msV() };
       fetch(URL_ADMIN, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(datos) }).then(function (r) { return r.json(); }).then(function (j) {
         if (!j || !j.ok) throw new Error((j && j.error) || 'respuesta');
         decir(L.ok, 'ok'); go.remove(); no.textContent = L.cl; txa.disabled = em.disabled = true; q('.avf-add').disabled = true; no.focus();

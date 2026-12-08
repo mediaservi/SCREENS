@@ -42,7 +42,7 @@ const kwMed = (kw) => kw * (BR['led.consumo.medio'] || 33) / 100;   /* v12.7 · 
 /* v12.6 · (coherencia 06-12) el idioma acompaña al salto a otra app de la familia: ?lang=<actual> en los enlaces de la barra AVHUB */
 ['click', 'auxclick'].forEach((ev) => document.addEventListener(ev, (e) => { const a = e.target && e.target.closest && e.target.closest('nav.fam a[href^="http"]'); if (!a) return; try { const u = new URL(a.href); u.searchParams.set('lang', idioma()); a.href = u.href; } catch (er) {} }, true));
 idiomaInicial();   /* el idioma guardado de la familia SCREENS o, la primera vez, el del navegador */
-const ELEC = globalThis.SC_ELEC, FICHA = globalThis.SC_FICHA, VERSION = 'SCREENS v12.11';
+const ELEC = globalThis.SC_ELEC, FICHA = globalThis.SC_FICHA, VERSION = 'SCREENS v12.12';
 /* v11.79 · «sin solución» explicado, como SYSTEMS: los procesadores más cercanos y qué les falta */
 function porQueSinProc(r) {
   return (ELEC.ELEC_DEVICES || []).filter((d) => !d.reproductor).map((d) => { const f = [];

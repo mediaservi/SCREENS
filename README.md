@@ -4,7 +4,7 @@
 
 Calculadora de pantallas LED y de proyección, de una sola pantalla a salas inmersivas de cuatro paredes y suelo.
 
-**Web:** https://screens.mediaservi.com · **Versión actual:** v12.11 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://screens.mediaservi.com · **Versión actual:** v12.12 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Petición en lenguaje natural (escrita, pegada o dictada) que se convierte en una propuesta técnica.
@@ -13,8 +13,9 @@ Calculadora de pantallas LED y de proyección, de una sola pantalla a salas inme
 - Lista de material y PDF con vista previa.
 - Funciona sin conexión e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v12.11)
-- Vuelve la página de configuradores (`/configuradores/`), destino del QR impreso.
+## Cambios de la versión actual (v12.12)
+- El botón de avisar de un fallo manda un número al azar de un solo uso (`v`), que cambia en cada visita y no se guarda, para que los topes contra abusos del servidor no frenen a los demás usuarios.
+- El contador de visitas manda ese mismo número de un solo uso.
 
 Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
 

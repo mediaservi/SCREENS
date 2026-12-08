@@ -15,7 +15,7 @@ El autor del proyecto: mediaservi.com, proyecto personal de un desarrollador par
 
 ## Avisos de fallo
 
-Si usas el botón rojo, se envía: tu descripción, el correo que indiques (opcional), las capturas que adjuntes, la dirección de la página, el tamaño de la pantalla y el tipo de navegador.
+Si usas el botón rojo, se envía: tu descripción, el correo que indiques (opcional), las capturas que adjuntes, la dirección de la página, el tamaño de la pantalla, el tipo de navegador y el mismo número de un solo uso del contador (contra abusos del botón).
 
 - **Para qué:** entender y corregir el fallo y, si dejas un correo, responderte.
 - **Base jurídica:** tu consentimiento al enviarlo (art. 6.1.a del RGPD).
@@ -30,8 +30,9 @@ Desde el 2 de diciembre de 2026, SCREENS lleva el mismo **contador de visitas m�
 - el sitio y la página (por ejemplo, `screens.mediaservi.com` y `/`);
 - las etiquetas de campaña que lleve el enlace, si las lleva: `utm_source`, `utm_campaign` y `utm_content`;
 - el **dominio** de la web de procedencia (por ejemplo, `linkedin.com`), nunca la dirección completa.
+- un número al azar de un solo uso, que se crea al abrir la página, cambia en cada visita y no se guarda: solo sirve para frenar abusos del contador.
 
-Y **no** envía ni guarda: cookies, identificadores, huellas del navegador, direcciones IP, idioma, pantalla, lo que haces en la app ni ningún dato tuyo. No escribe nada en tu navegador y no permite reconocerte entre una visita y otra. La petición sale sin credenciales (`credentials: 'omit'`), así que tampoco viajan cookies de otros servicios. El autor recibe la fecha y los datos de arriba en una hoja de cálculo privada (Google, como proveedor); Google, como cualquier servidor, ve la dirección IP de la conexión, pero el contador no tiene acceso a ella y no la guarda.
+Y **no** envía ni guarda: cookies, identificadores que permitan reconocerte, huellas del navegador, direcciones IP, idioma, pantalla, lo que haces en la app ni ningún dato tuyo. No escribe nada en tu navegador y no permite reconocerte entre una visita y otra. La petición sale sin credenciales (`credentials: 'omit'`), así que tampoco viajan cookies de otros servicios. El autor recibe la fecha y los datos de arriba en una hoja de cálculo privada (Google, como proveedor); Google, como cualquier servidor, ve la dirección IP de la conexión, pero el contador no tiene acceso a ella y no la guarda.
 
 - **Para qué:** saber cuántas visitas tiene cada app y qué enlaces funcionan. Nada más.
 - **Base jurídica:** interés legítimo en conocer, de forma agregada y anónima, el uso de la app (art. 6.1.f del RGPD). Al no usar cookies ni acceder a tu dispositivo, no requiere aviso de consentimiento.

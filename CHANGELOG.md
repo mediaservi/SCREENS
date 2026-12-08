@@ -1,5 +1,8 @@
 # SCREENS · historial de cambios
 
+## v12.12
+- Fallos y contador con número de un solo uso para los topes contra abusos.
+
 ## v12.11
 - Vuelve la página de configuradores (`/configuradores/`), destino del QR impreso.
 

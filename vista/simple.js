@@ -10,7 +10,7 @@
 import { PROYECTORES } from '../screens/proyeccion.js?v=12.10';
 import { BR } from '../screens/brian.js?v=12.10';
 
-const VERSION = 'v12.11';
+const VERSION = 'v12.12';
 const PAG = document.getElementById('consola') ? 'consola' : 'portada';
 const RAIZ = new URL('../', import.meta.url).href;
 /* v11.20 · al saltar de página desde aquí, lo escrito viaja igual que desde la vista completa */

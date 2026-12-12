@@ -1,5 +1,13 @@
 # SCREENS · historial de cambios
 
+## v12.14
+- Página `/que-es.html` con el texto de la herramienta para buscadores, enlazada desde la ventana de información; título de la pestaña descriptivo; `sitemap.xml` y `robots.txt` nuevos.
+
+## v12.13
+- Con un pitch pedido que solo existe en otro entorno (P8 en exterior), se deduce el entorno y se avisa, en portada y consola.
+- Casilla de petición: solo «Pega aquí tu petición»; el resultado ya no la tapa.
+- Página `/verificar/` con reglas, catálogo en JSON y casos de prueba.
+
 ## v12.12
 - Fallos y contador con número de un solo uso para los topes contra abusos.
 

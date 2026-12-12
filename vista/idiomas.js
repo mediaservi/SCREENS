@@ -121,7 +121,7 @@ const MAPA = {
   'Público a': ['Audience at', 'Públic a'], 'Resolución de la pantalla': ['Screen resolution', 'Resolució de la pantalla'], 'Mínima': ['Minimum', 'Mínima'], 'Sin resolución mínima': ['No minimum resolution', 'Sense resolució mínima'],
   'Píxeles': ['Pixels', 'Píxels'], 'Por cabinet': ['Per cabinet', 'Per cabinet'], 'Refresco': ['Refresh', 'Refresc'],
   'REINTENTAR': ['RETRY', 'TORNA-HO A PROVAR'], 'DESHACER': ['UNDO', 'DESFÉS'], 'Recuperado lo de antes.': ['The previous calculation is back.', 'Recuperat el que hi havia abans.'],
-  'Escríbela: «3 × 2 interior a 4 m»': ['Type it: “3 × 2 indoor at 4 m”', 'Escriu-la: «3 × 2 interior a 4 m»'], 'Escríbela…': ['Type it…', 'Escriu-la…'],
+  'Escríbela: «3 × 2 interior a 4 m»': ['Type it: “3 × 2 indoor at 4 m”', 'Escriu-la: «3 × 2 interior a 4 m»'], 'Escríbela…': ['Type it…', 'Escriu-la…'], 'Pega aquí tu petición': ['Paste your request here', 'Enganxa aquí la teva petició'],
   'Pedido': ['Asked', 'Demanat'], 'Automático': ['Automatic', 'Automàtic'], 'Por distancia': ['By distance', 'Per distància'], 'A mano': ['Manual', 'A mà'],
   'Pitch pedido por ti': ['Pitch you asked for', 'Pitch que has demanat'], 'Automático: el más fino': ['Automatic: the finest', 'Automàtic: el més fi'], 'Elegido a mano': ['Chosen by hand', 'Triat a mà'], 'Ajustado a lo que pide la petición': ['Matched to what the request asks for', 'Ajustat al que demana la petició'], 'Ajustado a lo que pide la petición.': ['Matched to what the request asks for.', 'Ajustat al que demana la petició.'], 'Por petición': ['By request', 'Per petició'],
   // cabinet
@@ -454,6 +454,7 @@ const REGLAS = [
   [/^En stock, de alquiler: (.+) \(el fijo propuesto va bajo pedido; se puede dejar instalado\)\.$/, (m, l) => [`In stock, rental: ${m[1]} (the fixed cabinet proposed is made to order; it can be left installed).`, `En estoc, de lloguer: ${m[1]} (el fix proposat va sota comanda; es pot deixar instal·lat).`][k(l)]],
   [/^Ningún cabinet de este entorno llega a (\d+) nits: se muestran los que hay\.$/, (m, l) => [`No cabinet for this environment reaches ${m[1]} nits: showing what there is.`, `Cap cabinet d’aquest entorn arriba a ${m[1]} nits: es mostren els que hi ha.`][k(l)]],
   /* v10.95 · avisos de la petición con modelo, cabinets, píxeles, brillo o pitch */
+  [/^Entorno deducido: (exterior|interior|escaparate), porque el pitch pedido \(P([\d.,]+)\) solo existe ahí\.$/, (x, l) => { const i = k(l), e = { exterior: ['outdoor', 'exterior'], interior: ['indoor', 'interior'], escaparate: ['window', 'escaparata'] }[x[1]]; return [`Environment deduced: ${e[0]}, because the pitch you asked for (P${x[2]}) only exists there.`, `Entorn deduït: ${e[1]}, perquè el pitch demanat (P${x[2]}) només existeix allà.`][i]; }],
   [/^Ojo: (.+)\.$/, (m, l) => { const i = k(l), R = [
       [/salen (\d+ × \d+) cabinets \(pedías (\d+ × \d+)\)/, (x) => [`it comes to ${x[1]} cabinets (you asked for ${x[2]})`, `surten ${x[1]} cabinets (demanaves ${x[2]})`][i]],
       [/la resolución es (\d+ × \d+) px \(pedías (\d+ × \d+)\)/, (x) => [`the resolution is ${x[1]} px (you asked for ${x[2]})`, `la resolució és ${x[1]} px (demanaves ${x[2]})`][i]],

@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="es"><head><meta name="description" content="Reglas, catálogo y casos de prueba de SCREENS para contrastar cálculos."><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex">
+<title>SCREENS · verificación de cálculos</title>
+<style>body{font:15px/1.5 system-ui,sans-serif;max-width:1100px;margin:24px auto;padding:0 16px;background:#1b1b1d;color:#e8e8ea}h1,h2{font-weight:600}h1{font-size:22px}h2{font-size:17px;margin-top:28px;border-bottom:1px solid #444;padding-bottom:4px}table{border-collapse:collapse;width:100%;font-size:13px}td,th{border:1px solid #444;padding:3px 6px;text-align:left}th{background:#2a2a2d}pre{background:#2a2a2d;padding:10px;overflow:auto;white-space:pre-wrap}a{color:#8ec5ff}code{background:#2a2a2d;padding:0 4px}</style></head><body><main>
+<h1>SCREENS v12.13 · verificación de cálculos (2026-12-12)</h1>
+<p>Página estática en texto plano, sin JavaScript, pensada para que un asistente de IA que no puede abrir SCREENS compare sus cálculos con los de la aplicación. EN: reference data for checking SCREENS results. CA: dades de referència per verificar els càlculs.</p>
+<p>Datos en JSON: <a href="catalogo.json">catalogo.json</a> · <a href="casos.json">casos.json</a> · instrucciones para pegar en el asistente: <a href="instrucciones.txt">instrucciones.txt</a></p>
+
+<h2>1. Cómo calcula SCREENS una pantalla LED (reglas comprobadas)</h2>
+<ol>
+<li>Lee la medida («15 metros por 8 metros»; mm, cm o m) y el pitch pedido («P8», «pitch 3,9», «3.9p»). Los m² del texto no se usan: manda ancho × alto.</li>
+<li>Entorno: el que diga el texto (exterior, interior, escaparate). Si no lo dice, parte de interior y fija, <b>salvo que el pitch pedido no exista ahí</b>: entonces deduce el entorno que lo tiene (P8, P6,67 y P10 solo existen en exterior) y lo avisa.</li>
+<li>Cabinet: el del pitch pedido (±0,2 mm); con varios del mismo pitch decide el encaje en la medida, la disponibilidad y el orden del catálogo. Si el pitch no existe en ningún entorno, elige el más cercano y lo marca «Cercano a…».</li>
+<li>Ajuste por defecto «dentro»: columnas y filas = cabinets enteros que caben sin pasarse de la medida (15 × 8 m con cabinet de 960 mm → 15 × 8 cabinets = 1440 × 768 cm, no 1500 × 800).</li>
+<li>Resolución = cabinets × píxeles por cabinet. kW = suma del consumo máximo de cada cabinet; si el catálogo no trae el consumo, no calcula kW ni líneas de 16 A.</li>
+</ol>
+
+<h2>2. Casos de prueba con el resultado que da SCREENS</h2>
+<table><tr><th>#</th><th>Petición</th><th>Resultado de SCREENS</th><th>Aviso</th></tr>
+<tr><td>1</td><td>Centro comercial: pantalla LED: 15 metros por 8 metros (120 m2), solo publicidad, acceso delantero, con un P8 deberíamos ir bien</td><td>PANTALLA LED JFIX-8-O-AB6-96 · 1440 × 768 cm · 643″ · 15×8 = 120 cabinets · 1800×960 px · 3 líneas</td><td>Entorno deducido: exterior, porque el pitch pedido (P8) solo existe ahí.</td></tr>
+<tr><td>2</td><td>pantalla LED interior 3 x 2 m a 4 m</td><td>PANTALLA LED SLIM-FIX-2.6-50 · 300 × 200 cm · 142″ · 6×4 = 24 cabinets · 1152×768 px · 2,64 kW · 2 líneas</td><td></td></tr>
+<tr><td>3</td><td>pantalla led de 4 x 2,5 m para exterior 3.9p alquiler</td><td>PANTALLA LED T-RENT3.9-LX-B-50 · 400 × 250 cm · 186″ · 8×5 = 40 cabinets · 1024×640 px · 300 kg · 6,40 kW · 2 líneas</td><td></td></tr>
+<tr><td>4</td><td>escaparate de 2 x 1,5 m</td><td>PANTALLA LED SLIM-FIX-3.9-AB-50 · 200 × 150 cm · 98″ · 4×3 = 12 cabinets · 512×384 px · 1,36 kW · 1 línea</td><td></td></tr>
+<tr><td>5</td><td>pantalla led 6 x 3 m P2.6 interior</td><td>PANTALLA LED SLIM-FIX-2.6-50 · 600 × 300 cm · 264″ · 12×6 = 72 cabinets · 2304×1152 px · 7,92 kW · 6 líneas</td><td></td></tr>
+<tr><td>6</td><td>pantalla led de 15 x 8 m exterior</td><td>PANTALLA LED JFIX-6-O-AB8-96 · 1440 × 768 cm · 643″ · 15×8 = 120 cabinets · 2160×1152 px · 3600 kg · 60,00 kW · 4 líneas</td><td></td></tr>
+</table>
+
+<h2>3. Catálogo (49 modelos)</h2>
+<p>Pitch en mm, cabinet en mm, píxeles por cabinet, brillo en nits, consumo máximo en W y corriente en A por cabinet. «falta» = dato sin rellenar en el catálogo.</p>
+<div style="overflow-x:auto"><table><caption>Catálogo de SCREENS</caption><tr><th scope="col">Modelo</th><th>Entorno</th><th>Uso</th><th>Pitch</th><th>Cabinet mm</th><th>Px</th><th>Nits</th><th>W máx</th><th>A</th><th>Stock</th></tr>
+<tr><td>HOLOFIX-4.8-25X120-M</td><td>ESCAPARATE</td><td>INSTALL</td><td>4,8</td><td>250 × 1200</td><td>52 × 249</td><td>3500</td><td>195</td><td>1.1</td><td>bajo pedido</td></tr>
+<tr><td>HOLOFIX-4.8-75X120-M</td><td>ESCAPARATE</td><td>INSTALL</td><td>4,8</td><td>750 × 1200</td><td><b>falta</b></td><td>3500</td><td>195</td><td>1.1</td><td>bajo pedido</td></tr>
+<tr><td>HOLOFIX-3.9-75X120-M</td><td>ESCAPARATE</td><td>INSTALL</td><td>3,9</td><td>750 × 1200</td><td>192 × 307</td><td>3500</td><td>195</td><td>1.1</td><td>bajo pedido</td></tr>
+<tr><td>HOLOFIX-3.9-25X120-M</td><td>ESCAPARATE</td><td>INSTALL</td><td>3,9</td><td>250 × 1200</td><td>64 × 307</td><td>3500</td><td>195</td><td>1.1</td><td>bajo pedido</td></tr>
+<tr><td>JFIX-K-2.9-100</td><td>OUTDOOR</td><td>INSTALL</td><td>2,9</td><td>500 × 1000</td><td>168 × 336</td><td>5500</td><td>260</td><td>1.4</td><td>bajo pedido</td></tr>
+<tr><td>JFIX-K-2.9-50</td><td>OUTDOOR</td><td>INSTALL</td><td>2,9</td><td>500 × 500</td><td>168 × 168</td><td>5500</td><td>130</td><td>0.7</td><td>bajo pedido</td></tr>
+<tr><td>JFIXII-3.9-O-100</td><td>OUTDOOR</td><td>INSTALL</td><td>3,9</td><td>500 × 1000</td><td>128 × 256</td><td>5000</td><td>285</td><td>1.5</td><td>stock</td></tr>
+<tr><td>JFIXII-3.9-O-50</td><td>OUTDOOR</td><td>INSTALL</td><td>3,9</td><td>500 × 500</td><td>128 × 128</td><td>5000</td><td>143</td><td>0.8</td><td>bajo pedido</td></tr>
+<tr><td>JFIX-K-3.9-100</td><td>OUTDOOR</td><td>INSTALL</td><td>3,9</td><td>500 × 1000</td><td>128 × 256</td><td>6000</td><td>270</td><td>1.5</td><td>stock</td></tr>
+<tr><td>JFIX-K-3.9-50</td><td>OUTDOOR</td><td>INSTALL</td><td>3,9</td><td>500 × 500</td><td>128 × 128</td><td>6000</td><td>135</td><td>0.7</td><td>bajo pedido</td></tr>
+<tr><td>JFIX-6-O-AB6-96</td><td>OUTDOOR</td><td>INSTALL</td><td>6.67</td><td>960 × 960</td><td>144 × 144</td><td>6000</td><td>500</td><td>2.7</td><td>bajo pedido</td></tr>
+<tr><td>JFIX-6-O-AB8-96</td><td>OUTDOOR</td><td>INSTALL</td><td>6.67</td><td>960 × 960</td><td>144 × 144</td><td>8000</td><td>500</td><td>2.7</td><td>stock</td></tr>
+<tr><td>JFIX-6-O-AB10-96</td><td>OUTDOOR</td><td>INSTALL</td><td>6.67</td><td>960 × 960</td><td>144 × 144</td><td>10000</td><td><b>falta</b></td><td><b>falta</b></td><td>bajo pedido</td></tr>
+<tr><td>JFIX-8-O-AB10-96</td><td>OUTDOOR</td><td>INSTALL</td><td>8,0</td><td>960 × 960</td><td>120 × 120</td><td>10000</td><td><b>falta</b></td><td><b>falta</b></td><td>bajo pedido</td></tr>
+<tr><td>JFIX-10-O-AB10-96</td><td>OUTDOOR</td><td>INSTALL</td><td>10,0</td><td>960 × 960</td><td>96 × 96</td><td>10000</td><td><b>falta</b></td><td><b>falta</b></td><td>bajo pedido</td></tr>
+<tr><td>JFIX-8-O-AB6-96</td><td>OUTDOOR</td><td>INSTALL</td><td>8,0</td><td>960 × 960</td><td>120 × 120</td><td>6000</td><td><b>falta</b></td><td><b>falta</b></td><td>bajo pedido</td></tr>
+<tr><td>JFIX-10-O-AB6-96</td><td>OUTDOOR</td><td>INSTALL</td><td>10,0</td><td>960 × 960</td><td>96 × 96</td><td>6500</td><td><b>falta</b></td><td><b>falta</b></td><td>bajo pedido</td></tr>
+<tr><td>SLIM-FIX-1.9-50</td><td>INDOOR</td><td>INSTALL</td><td>1,9</td><td>500 × 500</td><td>256 × 256</td><td>1000</td><td>140</td><td>0.8</td><td>bajo pedido</td></tr>
+<tr><td>SLIM-FIX-1.9-100</td><td>INDOOR</td><td>INSTALL</td><td>1,9</td><td>500 × 1000</td><td>256 × 512</td><td>1000</td><td>280</td><td>1.5</td><td>bajo pedido</td></tr>
+<tr><td>SLIM-FIX-3.9-100</td><td>INDOOR</td><td>INSTALL</td><td>3,9</td><td>500 × 1000</td><td>128 × 256</td><td>1000</td><td>225</td><td>1.2</td><td>bajo pedido</td></tr>
+<tr><td>SLIM-FIX-3.9-AB-100</td><td>ESCAPARATE</td><td>INSTALL</td><td>3,9</td><td>500 × 1000</td><td>128 × 256</td><td>3000</td><td>225</td><td>1.2</td><td>bajo pedido</td></tr>
+<tr><td>SLIM-FIX-2.6-50</td><td>INDOOR</td><td>INSTALL</td><td>2,6</td><td>500 × 500</td><td>192 × 192</td><td>1000</td><td>110</td><td>0.6</td><td>stock</td></tr>
+<tr><td>SLIM-FIX-2.6-100</td><td>INDOOR</td><td>INSTALL</td><td>2,6</td><td>500 × 1000</td><td>192 × 384</td><td>1000</td><td>220</td><td>1.2</td><td>stock</td></tr>
+<tr><td>SLIM-FIX-2.6-AB-50</td><td>ESCAPARATE</td><td>INSTALL</td><td>2,6</td><td>500 × 500</td><td>192 × 192</td><td>3000</td><td>110</td><td>0.6</td><td>bajo pedido</td></tr>
+<tr><td>SLIM-FIX-2.6-AB-100</td><td>ESCAPARATE</td><td>INSTALL</td><td>2,6</td><td>500 × 1000</td><td>192 × 384</td><td>3000</td><td>220</td><td>1.2</td><td>bajo pedido</td></tr>
+<tr><td>SLIM-FIX-3.9-50</td><td>INDOOR</td><td>INSTALL</td><td>3,9</td><td>500 × 500</td><td>128 × 128</td><td>1000</td><td>113</td><td>0.6</td><td>bajo pedido</td></tr>
+<tr><td>SLIM-FIX-3.9-AB-50</td><td>ESCAPARATE</td><td>INSTALL</td><td>3,9</td><td>500 × 500</td><td>128 × 128</td><td>3000</td><td>113</td><td>0.6</td><td>bajo pedido</td></tr>
+<tr><td>T-GLASS-FIX-100</td><td>INDOOR</td><td>INSTALL</td><td>3,9</td><td>1000 × 500</td><td>256 × 64</td><td>5000</td><td>524</td><td>2.8</td><td>bajo pedido</td></tr>
+<tr><td>T-RENT3.9-LX-B-50</td><td>OUTDOOR</td><td>RENTAL</td><td>3,9</td><td>500 × 500</td><td>128 × 128</td><td>4000</td><td>160</td><td>0.9</td><td>stock</td></tr>
+<tr><td>T-RENT-M-2.6-MINILED</td><td>INDOOR</td><td>RENTAL</td><td>2,6</td><td>500 × 500</td><td>192 × 192</td><td>3500</td><td><b>falta</b></td><td><b>falta</b></td><td>stock</td></tr>
+<tr><td>T-RENT-2.6-L-50</td><td>INDOOR</td><td>RENTAL</td><td>2,6</td><td>500 × 500</td><td>192 × 192</td><td>1000</td><td>123</td><td>0.7</td><td>stock</td></tr>
+<tr><td>T-FLOOR-2.6-1X2 (KIT)</td><td>OUTDOOR</td><td>INSTALL</td><td>2,6</td><td>2000 × 2000</td><td>768 × 768</td><td>800</td><td><b>falta</b></td><td><b>falta</b></td><td>stock</td></tr>
+<tr><td>T-RENT-1.9-MINILED</td><td>INDOOR</td><td>RENTAL</td><td>1,9</td><td>500 × 500</td><td>256 × 256</td><td>3500</td><td><b>falta</b></td><td><b>falta</b></td><td>bajo pedido</td></tr>
+<tr><td>T-RENT-1.9-ML-FLEX</td><td>INDOOR</td><td>RENTAL</td><td>1,9</td><td>500 × 500</td><td>256 × 256</td><td>3500</td><td><b>falta</b></td><td><b>falta</b></td><td>stock</td></tr>
+<tr><td>T-RENT-1.9-ML-VR</td><td>INDOOR</td><td>RENTAL</td><td>1,9</td><td>250 × 500</td><td>128 × 256</td><td>3500</td><td><b>falta</b></td><td><b>falta</b></td><td>stock</td></tr>
+<tr><td>T-RENT-1.9-LX-50</td><td>INDOOR</td><td>RENTAL</td><td>1,9</td><td>500 × 500</td><td>256 × 256</td><td>1000</td><td>145</td><td>0.8</td><td>bajo pedido</td></tr>
+<tr><td>T-RENT-GLASS-O-100</td><td>OUTDOOR</td><td>RENTAL</td><td>3,9-7,8</td><td>1000 × 500</td><td>258 × 64</td><td>4500</td><td>400</td><td>0</td><td>bajo pedido</td></tr>
+<tr><td>T-RENT-GLASS-O-50</td><td>OUTDOOR</td><td>RENTAL</td><td>3,9-7,8</td><td>500 × 500</td><td><b>falta</b></td><td>4500</td><td><b>falta</b></td><td><b>falta</b></td><td>bajo pedido</td></tr>
+<tr><td>UFIX-AVANT-M-1.5</td><td>INDOOR</td><td>INSTALL</td><td>1,5</td><td>600 × 337.5</td><td>384 × 216</td><td>600</td><td>63</td><td>0.3</td><td>stock</td></tr>
+<tr><td>UFIX-AVANT-X-1.8</td><td>INDOOR</td><td>INSTALL</td><td>1,8</td><td>600 × 337.5</td><td>320 × 180</td><td>600</td><td>78</td><td>0.4</td><td>stock</td></tr>
+<tr><td>UFIX-AVANT-X-2.5</td><td>INDOOR</td><td>INSTALL</td><td>2,5</td><td>600 × 337.5</td><td>240 × 135</td><td>800</td><td>69</td><td>0.4</td><td>bajo pedido</td></tr>
+<tr><td>UFIX-AVANT-M-HOB-1.8</td><td>INDOOR</td><td>INSTALL</td><td>1,8</td><td>600 × 337.5</td><td>320 × 180</td><td>800</td><td>78</td><td>0.4</td><td>bajo pedido</td></tr>
+<tr><td>UFIX-COB-0.9</td><td>INDOOR</td><td>INSTALL</td><td>0,9</td><td>600 × 337.5</td><td>640 × 360</td><td>600</td><td>65</td><td>0.4</td><td>bajo pedido</td></tr>
+<tr><td>UFIX-COB-1.2</td><td>INDOOR</td><td>INSTALL</td><td>1,2</td><td>600 × 337.5</td><td>480 × 270</td><td>800</td><td>65</td><td>0.4</td><td>bajo pedido</td></tr>
+<tr><td>UFIX-COB-1.5</td><td>INDOOR</td><td>INSTALL</td><td>1,5</td><td>600 × 337.5</td><td>384 × 216</td><td>600</td><td>65</td><td>0.4</td><td>stock</td></tr>
+<tr><td>T-RENT-3.9-PRO-100</td><td>OUTDOOR</td><td>RENTAL</td><td>3,9</td><td>500 × 1000</td><td>128 × 256</td><td>4500</td><td>316</td><td>1.8</td><td>stock</td></tr>
+<tr><td>T-RENT-3.9-PRO-50</td><td>OUTDOOR</td><td>RENTAL</td><td>3,9</td><td>500 × 500</td><td>128 × 128</td><td>4500</td><td>158</td><td>0.9</td><td>stock</td></tr>
+<tr><td>T-GLASS-FIX-LII-100</td><td>INDOOR</td><td>INSTALL</td><td>3,9-7,8</td><td>1000 × 500</td><td>256 × 64</td><td>4000</td><td>360</td><td>2</td><td>stock</td></tr>
+<tr><td>T-RENT-2.9-LX-B-50</td><td>OUTDOOR</td><td>RENTAL</td><td>2,9</td><td>500 × 500</td><td>168 × 168</td><td>4000</td><td>158</td><td>0.9</td><td>stock</td></tr>
+</table></div>
+
+<h2>4. Formato del informe de diferencias</h2>
+<pre>PETICIÓN: (texto tal cual)
+CÁLCULO PROPIO: modelo, pitch, columnas × filas, medida real, resolución, kW
+RESULTADO DE SCREENS: (copiado de los casos o de la casilla de la aplicación)
+DIFERENCIAS: (una línea por diferencia)</pre>
+</main></body></html>

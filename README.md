@@ -4,7 +4,7 @@
 
 Calculadora de pantallas LED y de proyección, de una sola pantalla a salas inmersivas de cuatro paredes y suelo.
 
-**Web:** https://screens.mediaservi.com · **Versión actual:** v12.12 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://screens.mediaservi.com · **Versión actual:** v12.13 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Petición en lenguaje natural (escrita, pegada o dictada) que se convierte en una propuesta técnica.
@@ -13,9 +13,10 @@ Calculadora de pantallas LED y de proyección, de una sola pantalla a salas inme
 - Lista de material y PDF con vista previa.
 - Funciona sin conexión e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v12.12)
-- El botón de avisar de un fallo manda un número al azar de un solo uso (`v`), que cambia en cada visita y no se guarda, para que los topes contra abusos del servidor no frenen a los demás usuarios.
-- El contador de visitas manda ese mismo número de un solo uso.
+## Cambios de la versión actual (v12.13)
+- Si el pitch pedido no existe en el entorno por defecto (P8, P6,67 y P10 solo hay en exterior) y el texto no dice el entorno, se deduce el entorno que lo tiene y se avisa (antes elegía en silencio el pitch más cercano). Portada y consola.
+- La casilla de la petición solo muestra «Pega aquí tu petición» (español, inglés y catalán); el resultado ya no la tapa.
+- Nueva página [`/verificar/`](https://screens.mediaservi.com/verificar/): reglas, catálogo (JSON) y casos de prueba con el resultado de SCREENS, para contrastar cálculos con un asistente que no puede abrir la aplicación.
 
 Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
 

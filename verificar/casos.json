@@ -1,0 +1,43 @@
+{
+ "version_app": "12.13",
+ "fecha": "2026-12-12",
+ "nota": "Resultado que da SCREENS al escribir cada petición en su casilla (mismo texto, idioma español).",
+ "casos": [
+  {
+   "id": 1,
+   "peticion": "Centro comercial: pantalla LED: 15 metros por 8 metros (120 m2), solo publicidad, acceso delantero, con un P8 deberíamos ir bien",
+   "resultado_screens": "PANTALLA LED JFIX-8-O-AB6-96 · 1440 × 768 cm · 643″ · 15×8 = 120 cabinets · 1800×960 px · 3 líneas",
+   "aviso_screens": "Entorno deducido: exterior, porque el pitch pedido (P8) solo existe ahí."
+  },
+  {
+   "id": 2,
+   "peticion": "pantalla LED interior 3 x 2 m a 4 m",
+   "resultado_screens": "PANTALLA LED SLIM-FIX-2.6-50 · 300 × 200 cm · 142″ · 6×4 = 24 cabinets · 1152×768 px · 2,64 kW · 2 líneas",
+   "aviso_screens": null
+  },
+  {
+   "id": 3,
+   "peticion": "pantalla led de 4 x 2,5 m para exterior 3.9p alquiler",
+   "resultado_screens": "PANTALLA LED T-RENT3.9-LX-B-50 · 400 × 250 cm · 186″ · 8×5 = 40 cabinets · 1024×640 px · 300 kg · 6,40 kW · 2 líneas",
+   "aviso_screens": null
+  },
+  {
+   "id": 4,
+   "peticion": "escaparate de 2 x 1,5 m",
+   "resultado_screens": "PANTALLA LED SLIM-FIX-3.9-AB-50 · 200 × 150 cm · 98″ · 4×3 = 12 cabinets · 512×384 px · 1,36 kW · 1 línea",
+   "aviso_screens": null
+  },
+  {
+   "id": 5,
+   "peticion": "pantalla led 6 x 3 m P2.6 interior",
+   "resultado_screens": "PANTALLA LED SLIM-FIX-2.6-50 · 600 × 300 cm · 264″ · 12×6 = 72 cabinets · 2304×1152 px · 7,92 kW · 6 líneas",
+   "aviso_screens": null
+  },
+  {
+   "id": 6,
+   "peticion": "pantalla led de 15 x 8 m exterior",
+   "resultado_screens": "PANTALLA LED JFIX-6-O-AB8-96 · 1440 × 768 cm · 643″ · 15×8 = 120 cabinets · 2160×1152 px · 3600 kg · 60,00 kW · 4 líneas",
+   "aviso_screens": null
+  }
+ ]
+}

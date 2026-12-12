@@ -1,0 +1,1036 @@
+{
+ "version_app": "12.13",
+ "fecha": "2026-12-12",
+ "nota": "Copia del catálogo que usa SCREENS. consumo_max_w vacío = falta el dato en el catálogo (SCREENS no calcula kW ni líneas de 16 A).",
+ "modelos": [
+  {
+   "crm": "HOLOFIX-4.8-25X120-M",
+   "entorno": "ESCAPARATE",
+   "uso": "INSTALL",
+   "familia": "HOLO",
+   "tecnologia": "SMD",
+   "pitch_mm": "4,8",
+   "cabinet_mm": [
+    250,
+    1200
+   ],
+   "cabinet_px": [
+    52,
+    249
+   ],
+   "brillo_nits": 3500,
+   "consumo_max_w": 195,
+   "corriente_a": 1.1,
+   "mantenimiento": "trasero",
+   "stock": "bajo pedido"
+  },
+  {
+   "crm": "HOLOFIX-4.8-75X120-M",
+   "entorno": "ESCAPARATE",
+   "uso": "INSTALL",
+   "familia": "HOLO",
+   "tecnologia": "SMD",
+   "pitch_mm": "4,8",
+   "cabinet_mm": [
+    750,
+    1200
+   ],
+   "cabinet_px": [
+    null,
+    null
+   ],
+   "brillo_nits": 3500,
+   "consumo_max_w": 195,
+   "corriente_a": 1.1,
+   "mantenimiento": "trasero",
+   "stock": "bajo pedido"
+  },
+  {
+   "crm": "HOLOFIX-3.9-75X120-M",
+   "entorno": "ESCAPARATE",
+   "uso": "INSTALL",
+   "familia": "HOLO",
+   "tecnologia": "SMD",
+   "pitch_mm": "3,9",
+   "cabinet_mm": [
+    750,
+    1200
+   ],
+   "cabinet_px": [
+    192,
+    307
+   ],
+   "brillo_nits": 3500,
+   "consumo_max_w": 195,
+   "corriente_a": 1.1,
+   "mantenimiento": "trasero",
+   "stock": "bajo pedido"
+  },
+  {
+   "crm": "HOLOFIX-3.9-25X120-M",
+   "entorno": "ESCAPARATE",
+   "uso": "INSTALL",
+   "familia": "HOLO",
+   "tecnologia": "SMD",
+   "pitch_mm": "3,9",
+   "cabinet_mm": [
+    250,
+    1200
+   ],
+   "cabinet_px": [
+    64,
+    307
+   ],
+   "brillo_nits": 3500,
+   "consumo_max_w": 195,
+   "corriente_a": 1.1,
+   "mantenimiento": "trasero",
+   "stock": "bajo pedido"
+  },
+  {
+   "crm": "JFIX-K-2.9-100",
+   "entorno": "OUTDOOR",
+   "uso": "INSTALL",
+   "familia": "Jfix",
+   "tecnologia": "SMD",
+   "pitch_mm": "2,9",
+   "cabinet_mm": [
+    500,
+    1000
+   ],
+   "cabinet_px": [
+    168,
+    336
+   ],
+   "brillo_nits": 5500,
+   "consumo_max_w": 260,
+   "corriente_a": 1.4,
+   "mantenimiento": "frontal y posterior",
+   "stock": "bajo pedido"
+  },
+  {
+   "crm": "JFIX-K-2.9-50",
+   "entorno": "OUTDOOR",
+   "uso": "INSTALL",
+   "familia": "Jfix",
+   "tecnologia": "SMD",
+   "pitch_mm": "2,9",
+   "cabinet_mm": [
+    500,
+    500
+   ],
+   "cabinet_px": [
+    168,
+    168
+   ],
+   "brillo_nits": 5500,
+   "consumo_max_w": 130,
+   "corriente_a": 0.7,
+   "mantenimiento": "frontal y posterior",
+   "stock": "bajo pedido"
+  },
+  {
+   "crm": "JFIXII-3.9-O-100",
+   "entorno": "OUTDOOR",
+   "uso": "INSTALL",
+   "familia": "Jfix",
+   "tecnologia": "SMD",
+   "pitch_mm": "3,9",
+   "cabinet_mm": [
+    500,
+    1000
+   ],
+   "cabinet_px": [
+    128,
+    256
+   ],
+   "brillo_nits": 5000,
+   "consumo_max_w": 285,
+   "corriente_a": 1.5,
+   "mantenimiento": "frontal y posterior",
+   "stock": "stock"
+  },
+  {
+   "crm": "JFIXII-3.9-O-50",
+   "entorno": "OUTDOOR",
+   "uso": "INSTALL",
+   "familia": "Jfix",
+   "tecnologia": "SMD",
+   "pitch_mm": "3,9",
+   "cabinet_mm": [
+    500,
+    500
+   ],
+   "cabinet_px": [
+    128,
+    128
+   ],
+   "brillo_nits": 5000,
+   "consumo_max_w": 143,
+   "corriente_a": 0.8,
+   "mantenimiento": "frontal y posterior",
+   "stock": "bajo pedido"
+  },
+  {
+   "crm": "JFIX-K-3.9-100",
+   "entorno": "OUTDOOR",
+   "uso": "INSTALL",
+   "familia": "Jfix",
+   "tecnologia": "SMD COPPER",
+   "pitch_mm": "3,9",
+   "cabinet_mm": [
+    500,
+    1000
+   ],
+   "cabinet_px": [
+    128,
+    256
+   ],
+   "brillo_nits": 6000,
+   "consumo_max_w": 270,
+   "corriente_a": 1.5,
+   "mantenimiento": "frontal y posterior",
+   "stock": "stock"
+  },
+  {
+   "crm": "JFIX-K-3.9-50",
+   "entorno": "OUTDOOR",
+   "uso": "INSTALL",
+   "familia": "Jfix",
+   "tecnologia": "SMD COPPER",
+   "pitch_mm": "3,9",
+   "cabinet_mm": [
+    500,
+    500
+   ],
+   "cabinet_px": [
+    128,
+    128
+   ],
+   "brillo_nits": 6000,
+   "consumo_max_w": 135,
+   "corriente_a": 0.7,
+   "mantenimiento": "frontal+posterior",
+   "stock": "bajo pedido"
+  },
+  {
+   "crm": "JFIX-6-O-AB6-96",
+   "entorno": "OUTDOOR",
+   "uso": "INSTALL",
+   "familia": "Jfix",
+   "tecnologia": "SMD",
+   "pitch_mm": "6.67",
+   "cabinet_mm": [
+    960,
+    960
+   ],
+   "cabinet_px": [
+    144,
+    144
+   ],
+   "brillo_nits": 6000,
+   "consumo_max_w": 500,
+   "corriente_a": 2.7,
+   "mantenimiento": "frontal y posterior",
+   "stock": "bajo pedido"
+  },
+  {
+   "crm": "JFIX-6-O-AB8-96",
+   "entorno": "OUTDOOR",
+   "uso": "INSTALL",
+   "familia": "Jfix",
+   "tecnologia": "SMD",
+   "pitch_mm": "6.67",
+   "cabinet_mm": [
+    960,
+    960
+   ],
+   "cabinet_px": [
+    144,
+    144
+   ],
+   "brillo_nits": 8000,
+   "consumo_max_w": 500,
+   "corriente_a": 2.7,
+   "mantenimiento": "frontal y posterior",
+   "stock": "stock"
+  },
+  {
+   "crm": "JFIX-6-O-AB10-96",
+   "entorno": "OUTDOOR",
+   "uso": "INSTALL",
+   "familia": "Jfix",
+   "tecnologia": "SMD GOLD",
+   "pitch_mm": "6.67",
+   "cabinet_mm": [
+    960,
+    960
+   ],
+   "cabinet_px": [
+    144,
+    144
+   ],
+   "brillo_nits": 10000,
+   "consumo_max_w": null,
+   "corriente_a": 0,
+   "mantenimiento": "frontal+posterior",
+   "stock": "bajo pedido"
+  },
+  {
+   "crm": "JFIX-8-O-AB10-96",
+   "entorno": "OUTDOOR",
+   "uso": "INSTALL",
+   "familia": "Jfix",
+   "tecnologia": "SMD GOLD",
+   "pitch_mm": "8,0",
+   "cabinet_mm": [
+    960,
+    960
+   ],
+   "cabinet_px": [
+    120,
+    120
+   ],
+   "brillo_nits": 10000,
+   "consumo_max_w": null,
+   "corriente_a": 0,
+   "mantenimiento": "frontal+posterior",
+   "stock": "bajo pedido"
+  },
+  {
+   "crm": "JFIX-10-O-AB10-96",
+   "entorno": "OUTDOOR",
+   "uso": "INSTALL",
+   "familia": "Jfix",
+   "tecnologia": "SMD GOLD",
+   "pitch_mm": "10,0",
+   "cabinet_mm": [
+    960,
+    960
+   ],
+   "cabinet_px": [
+    96,
+    96
+   ],
+   "brillo_nits": 10000,
+   "consumo_max_w": null,
+   "corriente_a": 0,
+   "mantenimiento": "frontal+posterior",
+   "stock": "bajo pedido"
+  },
+  {
+   "crm": "JFIX-8-O-AB6-96",
+   "entorno": "OUTDOOR",
+   "uso": "INSTALL",
+   "familia": "Jfix",
+   "tecnologia": "SMD COPPER",
+   "pitch_mm": "8,0",
+   "cabinet_mm": [
+    960,
+    960
+   ],
+   "cabinet_px": [
+    120,
+    120
+   ],
+   "brillo_nits": 6000,
+   "consumo_max_w": null,
+   "corriente_a": 0,
+   "mantenimiento": "frontal+posterior",
+   "stock": "bajo pedido"
+  },
+  {
+   "crm": "JFIX-10-O-AB6-96",
+   "entorno": "OUTDOOR",
+   "uso": "INSTALL",
+   "familia": "Jfix",
+   "tecnologia": "SMD COPPER",
+   "pitch_mm": "10,0",
+   "cabinet_mm": [
+    960,
+    960
+   ],
+   "cabinet_px": [
+    96,
+    96
+   ],
+   "brillo_nits": 6500,
+   "consumo_max_w": null,
+   "corriente_a": 0,
+   "mantenimiento": "frontal+posterior",
+   "stock": "bajo pedido"
+  },
+  {
+   "crm": "SLIM-FIX-1.9-50",
+   "entorno": "INDOOR",
+   "uso": "INSTALL",
+   "familia": "Slimfix",
+   "tecnologia": "SMD",
+   "pitch_mm": "1,9",
+   "cabinet_mm": [
+    500,
+    500
+   ],
+   "cabinet_px": [
+    256,
+    256
+   ],
+   "brillo_nits": 1000,
+   "consumo_max_w": 140,
+   "corriente_a": 0.8,
+   "mantenimiento": "frontal/trasero",
+   "stock": "bajo pedido"
+  },
+  {
+   "crm": "SLIM-FIX-1.9-100",
+   "entorno": "INDOOR",
+   "uso": "INSTALL",
+   "familia": "Slimfix",
+   "tecnologia": "SMD",
+   "pitch_mm": "1,9",
+   "cabinet_mm": [
+    500,
+    1000
+   ],
+   "cabinet_px": [
+    256,
+    512
+   ],
+   "brillo_nits": 1000,
+   "consumo_max_w": 280,
+   "corriente_a": 1.5,
+   "mantenimiento": "frontal/trasero",
+   "stock": "bajo pedido"
+  },
+  {
+   "crm": "SLIM-FIX-3.9-100",
+   "entorno": "INDOOR",
+   "uso": "INSTALL",
+   "familia": "Slimfix",
+   "tecnologia": "SMD",
+   "pitch_mm": "3,9",
+   "cabinet_mm": [
+    500,
+    1000
+   ],
+   "cabinet_px": [
+    128,
+    256
+   ],
+   "brillo_nits": 1000,
+   "consumo_max_w": 225,
+   "corriente_a": 1.2,
+   "mantenimiento": "frontal/trasero",
+   "stock": "bajo pedido"
+  },
+  {
+   "crm": "SLIM-FIX-3.9-AB-100",
+   "entorno": "ESCAPARATE",
+   "uso": "INSTALL",
+   "familia": "Slimfix",
+   "tecnologia": "SMD",
+   "pitch_mm": "3,9",
+   "cabinet_mm": [
+    500,
+    1000
+   ],
+   "cabinet_px": [
+    128,
+    256
+   ],
+   "brillo_nits": 3000,
+   "consumo_max_w": 225,
+   "corriente_a": 1.2,
+   "mantenimiento": "frontal/trasero",
+   "stock": "bajo pedido"
+  },
+  {
+   "crm": "SLIM-FIX-2.6-50",
+   "entorno": "INDOOR",
+   "uso": "INSTALL",
+   "familia": "Slimfix",
+   "tecnologia": "SMD",
+   "pitch_mm": "2,6",
+   "cabinet_mm": [
+    500,
+    500
+   ],
+   "cabinet_px": [
+    192,
+    192
+   ],
+   "brillo_nits": 1000,
+   "consumo_max_w": 110,
+   "corriente_a": 0.6,
+   "mantenimiento": "frontal y posterior",
+   "stock": "stock"
+  },
+  {
+   "crm": "SLIM-FIX-2.6-100",
+   "entorno": "INDOOR",
+   "uso": "INSTALL",
+   "familia": "Slimfix",
+   "tecnologia": "SMD",
+   "pitch_mm": "2,6",
+   "cabinet_mm": [
+    500,
+    1000
+   ],
+   "cabinet_px": [
+    192,
+    384
+   ],
+   "brillo_nits": 1000,
+   "consumo_max_w": 220,
+   "corriente_a": 1.2,
+   "mantenimiento": "frontal y posterior",
+   "stock": "stock"
+  },
+  {
+   "crm": "SLIM-FIX-2.6-AB-50",
+   "entorno": "ESCAPARATE",
+   "uso": "INSTALL",
+   "familia": "Slimfix",
+   "tecnologia": "SMD",
+   "pitch_mm": "2,6",
+   "cabinet_mm": [
+    500,
+    500
+   ],
+   "cabinet_px": [
+    192,
+    192
+   ],
+   "brillo_nits": 3000,
+   "consumo_max_w": 110,
+   "corriente_a": 0.6,
+   "mantenimiento": "frontal y posterior",
+   "stock": "bajo pedido"
+  },
+  {
+   "crm": "SLIM-FIX-2.6-AB-100",
+   "entorno": "ESCAPARATE",
+   "uso": "INSTALL",
+   "familia": "Slimfix",
+   "tecnologia": "SMD",
+   "pitch_mm": "2,6",
+   "cabinet_mm": [
+    500,
+    1000
+   ],
+   "cabinet_px": [
+    192,
+    384
+   ],
+   "brillo_nits": 3000,
+   "consumo_max_w": 220,
+   "corriente_a": 1.2,
+   "mantenimiento": "frontal y posterior",
+   "stock": "bajo pedido"
+  },
+  {
+   "crm": "SLIM-FIX-3.9-50",
+   "entorno": "INDOOR",
+   "uso": "INSTALL",
+   "familia": "Slimfix",
+   "tecnologia": "SMD",
+   "pitch_mm": "3,9",
+   "cabinet_mm": [
+    500,
+    500
+   ],
+   "cabinet_px": [
+    128,
+    128
+   ],
+   "brillo_nits": 1000,
+   "consumo_max_w": 113,
+   "corriente_a": 0.6,
+   "mantenimiento": "frontal/trasero",
+   "stock": "bajo pedido"
+  },
+  {
+   "crm": "SLIM-FIX-3.9-AB-50",
+   "entorno": "ESCAPARATE",
+   "uso": "INSTALL",
+   "familia": "Slimfix",
+   "tecnologia": "SMD",
+   "pitch_mm": "3,9",
+   "cabinet_mm": [
+    500,
+    500
+   ],
+   "cabinet_px": [
+    128,
+    128
+   ],
+   "brillo_nits": 3000,
+   "consumo_max_w": 113,
+   "corriente_a": 0.6,
+   "mantenimiento": "frontal/trasero",
+   "stock": "bajo pedido"
+  },
+  {
+   "crm": "T-GLASS-FIX-100",
+   "entorno": "INDOOR",
+   "uso": "INSTALL",
+   "familia": "T·Glass",
+   "tecnologia": "SMD",
+   "pitch_mm": "3,9",
+   "cabinet_mm": [
+    1000,
+    500
+   ],
+   "cabinet_px": [
+    256,
+    64
+   ],
+   "brillo_nits": 5000,
+   "consumo_max_w": 524,
+   "corriente_a": 2.8,
+   "mantenimiento": "frontal",
+   "stock": "bajo pedido"
+  },
+  {
+   "crm": "T-RENT3.9-LX-B-50",
+   "entorno": "OUTDOOR",
+   "uso": "RENTAL",
+   "familia": "T·Rent",
+   "tecnologia": "SMD",
+   "pitch_mm": "3,9",
+   "cabinet_mm": [
+    500,
+    500
+   ],
+   "cabinet_px": [
+    128,
+    128
+   ],
+   "brillo_nits": 4000,
+   "consumo_max_w": 160,
+   "corriente_a": 0.9,
+   "mantenimiento": "frontal y posterior",
+   "stock": "stock"
+  },
+  {
+   "crm": "T-RENT-M-2.6-MINILED",
+   "entorno": "INDOOR",
+   "uso": "RENTAL",
+   "familia": "T·Rent",
+   "tecnologia": "MINILED",
+   "pitch_mm": "2,6",
+   "cabinet_mm": [
+    500,
+    500
+   ],
+   "cabinet_px": [
+    192,
+    192
+   ],
+   "brillo_nits": 3500,
+   "consumo_max_w": null,
+   "corriente_a": 0,
+   "mantenimiento": "trasero",
+   "stock": "stock"
+  },
+  {
+   "crm": "T-RENT-2.6-L-50",
+   "entorno": "INDOOR",
+   "uso": "RENTAL",
+   "familia": "T·Rent",
+   "tecnologia": "SMD",
+   "pitch_mm": "2,6",
+   "cabinet_mm": [
+    500,
+    500
+   ],
+   "cabinet_px": [
+    192,
+    192
+   ],
+   "brillo_nits": 1000,
+   "consumo_max_w": 123,
+   "corriente_a": 0.7,
+   "mantenimiento": "trasero",
+   "stock": "stock"
+  },
+  {
+   "crm": "T-FLOOR-2.6-1X2 (KIT)",
+   "entorno": "OUTDOOR",
+   "uso": "INSTALL",
+   "familia": "T·Rent",
+   "tecnologia": "GOB",
+   "pitch_mm": "2,6",
+   "cabinet_mm": [
+    2000,
+    2000
+   ],
+   "cabinet_px": [
+    768,
+    768
+   ],
+   "brillo_nits": 800,
+   "consumo_max_w": null,
+   "corriente_a": 0,
+   "mantenimiento": "trasero",
+   "stock": "stock"
+  },
+  {
+   "crm": "T-RENT-1.9-MINILED",
+   "entorno": "INDOOR",
+   "uso": "RENTAL",
+   "familia": "T·Rent",
+   "tecnologia": "MINILED",
+   "pitch_mm": "1,9",
+   "cabinet_mm": [
+    500,
+    500
+   ],
+   "cabinet_px": [
+    256,
+    256
+   ],
+   "brillo_nits": 3500,
+   "consumo_max_w": null,
+   "corriente_a": 0,
+   "mantenimiento": "trasero",
+   "stock": "bajo pedido"
+  },
+  {
+   "crm": "T-RENT-1.9-ML-FLEX",
+   "entorno": "INDOOR",
+   "uso": "RENTAL",
+   "familia": "T·Rent",
+   "tecnologia": "MINILED",
+   "pitch_mm": "1,9",
+   "cabinet_mm": [
+    500,
+    500
+   ],
+   "cabinet_px": [
+    256,
+    256
+   ],
+   "brillo_nits": 3500,
+   "consumo_max_w": null,
+   "corriente_a": 0,
+   "mantenimiento": "trasero",
+   "stock": "stock"
+  },
+  {
+   "crm": "T-RENT-1.9-ML-VR",
+   "entorno": "INDOOR",
+   "uso": "RENTAL",
+   "familia": "T·Rent",
+   "tecnologia": "MINILED",
+   "pitch_mm": "1,9",
+   "cabinet_mm": [
+    250,
+    500
+   ],
+   "cabinet_px": [
+    128,
+    256
+   ],
+   "brillo_nits": 3500,
+   "consumo_max_w": null,
+   "corriente_a": 0,
+   "mantenimiento": "trasero",
+   "stock": "stock"
+  },
+  {
+   "crm": "T-RENT-1.9-LX-50",
+   "entorno": "INDOOR",
+   "uso": "RENTAL",
+   "familia": "T·Rent",
+   "tecnologia": "SMD",
+   "pitch_mm": "1,9",
+   "cabinet_mm": [
+    500,
+    500
+   ],
+   "cabinet_px": [
+    256,
+    256
+   ],
+   "brillo_nits": 1000,
+   "consumo_max_w": 145,
+   "corriente_a": 0.8,
+   "mantenimiento": "frontal y posterior",
+   "stock": "bajo pedido"
+  },
+  {
+   "crm": "T-RENT-GLASS-O-100",
+   "entorno": "OUTDOOR",
+   "uso": "RENTAL",
+   "familia": "T·Rent",
+   "tecnologia": "SMD",
+   "pitch_mm": "3,9-7,8",
+   "cabinet_mm": [
+    1000,
+    500
+   ],
+   "cabinet_px": [
+    258,
+    64
+   ],
+   "brillo_nits": 4500,
+   "consumo_max_w": 400,
+   "corriente_a": 0,
+   "mantenimiento": "frontal y posterior",
+   "stock": "bajo pedido"
+  },
+  {
+   "crm": "T-RENT-GLASS-O-50",
+   "entorno": "OUTDOOR",
+   "uso": "RENTAL",
+   "familia": "T·Rent",
+   "tecnologia": "SMD",
+   "pitch_mm": "3,9-7,8",
+   "cabinet_mm": [
+    500,
+    500
+   ],
+   "cabinet_px": [
+    null,
+    null
+   ],
+   "brillo_nits": 4500,
+   "consumo_max_w": null,
+   "corriente_a": 0,
+   "mantenimiento": "trasero",
+   "stock": "bajo pedido"
+  },
+  {
+   "crm": "UFIX-AVANT-M-1.5",
+   "entorno": "INDOOR",
+   "uso": "INSTALL",
+   "familia": "UfixAvant",
+   "tecnologia": "SMD",
+   "pitch_mm": "1,5",
+   "cabinet_mm": [
+    600,
+    337.5
+   ],
+   "cabinet_px": [
+    384,
+    216
+   ],
+   "brillo_nits": 600,
+   "consumo_max_w": 63,
+   "corriente_a": 0.3,
+   "mantenimiento": "frontal",
+   "stock": "stock"
+  },
+  {
+   "crm": "UFIX-AVANT-X-1.8",
+   "entorno": "INDOOR",
+   "uso": "INSTALL",
+   "familia": "UfixAvant",
+   "tecnologia": "SMD",
+   "pitch_mm": "1,8",
+   "cabinet_mm": [
+    600,
+    337.5
+   ],
+   "cabinet_px": [
+    320,
+    180
+   ],
+   "brillo_nits": 600,
+   "consumo_max_w": 78,
+   "corriente_a": 0.4,
+   "mantenimiento": "frontal",
+   "stock": "stock"
+  },
+  {
+   "crm": "UFIX-AVANT-X-2.5",
+   "entorno": "INDOOR",
+   "uso": "INSTALL",
+   "familia": "UfixAvant",
+   "tecnologia": "SMD",
+   "pitch_mm": "2,5",
+   "cabinet_mm": [
+    600,
+    337.5
+   ],
+   "cabinet_px": [
+    240,
+    135
+   ],
+   "brillo_nits": 800,
+   "consumo_max_w": 69,
+   "corriente_a": 0.4,
+   "mantenimiento": "frontal",
+   "stock": "bajo pedido"
+  },
+  {
+   "crm": "UFIX-AVANT-M-HOB-1.8",
+   "entorno": "INDOOR",
+   "uso": "INSTALL",
+   "familia": "UfixAvant",
+   "tecnologia": "HOB",
+   "pitch_mm": "1,8",
+   "cabinet_mm": [
+    600,
+    337.5
+   ],
+   "cabinet_px": [
+    320,
+    180
+   ],
+   "brillo_nits": 800,
+   "consumo_max_w": 78,
+   "corriente_a": 0.4,
+   "mantenimiento": "frontal",
+   "stock": "bajo pedido"
+  },
+  {
+   "crm": "UFIX-COB-0.9",
+   "entorno": "INDOOR",
+   "uso": "INSTALL",
+   "familia": "UfixCOB",
+   "tecnologia": "COB",
+   "pitch_mm": "0,9",
+   "cabinet_mm": [
+    600,
+    337.5
+   ],
+   "cabinet_px": [
+    640,
+    360
+   ],
+   "brillo_nits": 600,
+   "consumo_max_w": 65,
+   "corriente_a": 0.4,
+   "mantenimiento": "frontal",
+   "stock": "bajo pedido"
+  },
+  {
+   "crm": "UFIX-COB-1.2",
+   "entorno": "INDOOR",
+   "uso": "INSTALL",
+   "familia": "UfixCOB",
+   "tecnologia": "COB",
+   "pitch_mm": "1,2",
+   "cabinet_mm": [
+    600,
+    337.5
+   ],
+   "cabinet_px": [
+    480,
+    270
+   ],
+   "brillo_nits": 800,
+   "consumo_max_w": 65,
+   "corriente_a": 0.4,
+   "mantenimiento": "frontal y posterior",
+   "stock": "bajo pedido"
+  },
+  {
+   "crm": "UFIX-COB-1.5",
+   "entorno": "INDOOR",
+   "uso": "INSTALL",
+   "familia": "UfixCOB",
+   "tecnologia": "COB",
+   "pitch_mm": "1,5",
+   "cabinet_mm": [
+    600,
+    337.5
+   ],
+   "cabinet_px": [
+    384,
+    216
+   ],
+   "brillo_nits": 600,
+   "consumo_max_w": 65,
+   "corriente_a": 0.4,
+   "mantenimiento": "frontal y posterior",
+   "stock": "stock"
+  },
+  {
+   "crm": "T-RENT-3.9-PRO-100",
+   "entorno": "OUTDOOR",
+   "uso": "RENTAL",
+   "familia": "T·Rent",
+   "tecnologia": "SMD",
+   "pitch_mm": "3,9",
+   "cabinet_mm": [
+    500,
+    1000
+   ],
+   "cabinet_px": [
+    128,
+    256
+   ],
+   "brillo_nits": 4500,
+   "consumo_max_w": 316,
+   "corriente_a": 1.8,
+   "mantenimiento": "frontal y posterior",
+   "stock": "stock"
+  },
+  {
+   "crm": "T-RENT-3.9-PRO-50",
+   "entorno": "OUTDOOR",
+   "uso": "RENTAL",
+   "familia": "T·Rent",
+   "tecnologia": "SMD",
+   "pitch_mm": "3,9",
+   "cabinet_mm": [
+    500,
+    500
+   ],
+   "cabinet_px": [
+    128,
+    128
+   ],
+   "brillo_nits": 4500,
+   "consumo_max_w": 158,
+   "corriente_a": 0.9,
+   "mantenimiento": "frontal y posterior",
+   "stock": "stock"
+  },
+  {
+   "crm": "T-GLASS-FIX-LII-100",
+   "entorno": "INDOOR",
+   "uso": "INSTALL",
+   "familia": "T·Glass",
+   "tecnologia": "SMD",
+   "pitch_mm": "3,9-7,8",
+   "cabinet_mm": [
+    1000,
+    500
+   ],
+   "cabinet_px": [
+    256,
+    64
+   ],
+   "brillo_nits": 4000,
+   "consumo_max_w": 360,
+   "corriente_a": 2,
+   "mantenimiento": "posterior",
+   "stock": "stock"
+  },
+  {
+   "crm": "T-RENT-2.9-LX-B-50",
+   "entorno": "OUTDOOR",
+   "uso": "RENTAL",
+   "familia": "T·Rent",
+   "tecnologia": "SMD",
+   "pitch_mm": "2,9",
+   "cabinet_mm": [
+    500,
+    500
+   ],
+   "cabinet_px": [
+    168,
+    168
+   ],
+   "brillo_nits": 4000,
+   "consumo_max_w": 158,
+   "corriente_a": 0.9,
+   "mantenimiento": "frontal y posterior",
+   "stock": "stock"
+  }
+ ]
+}

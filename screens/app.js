@@ -3,9 +3,9 @@ import { cargarCatalogo, cargarEquipos, ordenar, enStock, enCamino, marcaStock, 
 document.addEventListener('click', (e) => { const a = e.target.closest && e.target.closest('[data-salir-interno]'); if (a) { e.preventDefault(); e.stopPropagation(); salirInterno(); } }, true);   /* v10.88 · candado verde: cerrar el acceso interno */
 import { superficies, distanciaPublico, elegirModelo, calcularLed, totales, aplicarPuertas, obstaculoMundo, puertaMundo, PX_PUERTO, fijaParamsLed } from './led.js';
 import { svgPlanoSenal, svgPlanoElec, planCosido } from '../vista/plano-led.js?v=11.13';   // v10.94 · planos técnicos de señal y alimentación en el PDF
-import { tr as trPlano, fijaIdioma as idiomaPlano } from '../vista/idiomas.js?v=12.10';
-import { PROYECTORES, CUERPOS, calcularPared, calcularSuelo, SOLAPE_MAX, SOLAPE_RECO, RECORTE_MAX, analizarSombras, obstaculosEnHaces, rangoLente, fijaParamsProy } from './proyeccion.js?v=12.10';
-import { BR, cargarBrian, lista as brLista } from './brian.js?v=12.10';   /* v11.48 · umbrales del cálculo desde los parámetros */
+import { tr as trPlano, fijaIdioma as idiomaPlano } from '../vista/idiomas.js?v=12.13';
+import { PROYECTORES, CUERPOS, calcularPared, calcularSuelo, SOLAPE_MAX, SOLAPE_RECO, RECORTE_MAX, analizarSombras, obstaculosEnHaces, rangoLente, fijaParamsProy } from './proyeccion.js?v=12.13';
+import { BR, cargarBrian, lista as brLista } from './brian.js?v=12.13';   /* v11.48 · umbrales del cálculo desde los parámetros */
 // v10.54 · marcas de proyección que hay en el catálogo, en su orden de prioridad (a igualdad de resultado: EPSON > VIVITEK > CHRISTIE)
 const ORDEN_MARCA = ['EPSON', 'VIVITEK', 'CHRISTIE'], prioMarca = (m) => { const i = ORDEN_MARCA.indexOf(m); return i < 0 ? ORDEN_MARCA.length : i; };
 /* v11.7 · proyectores que se priorizan en salas inmersivas */
@@ -30,11 +30,11 @@ import '../comun/web.js';
 globalThis.SC_INTERNO = esInterno;   // v11.19 · los iconos de disponibilidad de ficha.js solo se pintan con el acceso interno
 import '../comun/ficha.js?v=11.35';   // v10.50 · con versión: el icono de disponibilidad es nuevo
 import '../comun/voz.js';
-import { interpretar } from './peticion.js?v=12.10';
+import { interpretar } from './peticion.js?v=12.13';
 import { vistasTecnicas, activarVistas } from './vistas.js';
-import { t, idiomaInicial, fijarIdioma, idioma, IDIOMAS } from './i18n.js?v=12.10';
+import { t, idiomaInicial, fijarIdioma, idioma, IDIOMAS } from './i18n.js?v=12.13';
 
-const VERSION = 'v12.12';
+const VERSION = 'v12.13';
 // v8.9 · crédito común de AVHUB (credito.js) y seta de aviso de fallos (fallo.js), los mismos en toda la familia
 if (window.AVCREDITO) window.AVCREDITO.alCambiar(() => { try { pintarCabecera(); } catch (e) {} });
 if (window.AVFALLO) { const bi = document.querySelector('#btn-idioma'); if (bi) { const bf = window.AVFALLO.boton({ app: 'SCREENS', version: VERSION, idioma: () => idioma() }); bf.id = 'btn-fallo'; bi.before(bf);
@@ -1472,7 +1472,10 @@ function calcularPeticion() {
   if (c.elec.backup || c.elec.conexion) E.elec.sel = '';
   if (r.pitch && !ledNombre) {   // v7.9 · «P1.5», «pitch 1,5»…: el modelo de ese pitch (si el catálogo lo tiene)
     const l = listaLed(), cob = r.cob ? l.filter(m => /cob/i.test(m.tech + ' ' + m.crm)) : [];
-    const m = (cob.length ? cob : l).find(x => Math.abs(x.pitch - r.pitch) < 0.07);
+    let m = (cob.length ? cob : l).find(x => Math.abs(x.pitch - r.pitch) < 0.07);
+    /* v12.13 · si ese pitch no existe en el entorno por defecto y el texto no dice el entorno (P8 solo hay en exterior), se deduce el entorno que lo tiene */
+    if (!m && !c.led.tipo && catalogo.length) { const x = ['OUTDOOR', 'ESCAPARATE', 'INDOOR'].map(tp => catalogo.find(y => y.tipo === tp && Math.abs(y.pitch - r.pitch) < 0.07)).find(Boolean);
+      if (x) { E.led.tipo = x.tipo; if (!c.led.clase) E.led.clase = x.class; const m2 = listaLed().find(y => Math.abs(y.pitch - r.pitch) < 0.07); if (m2) { m = m2; r.vistos.push({ k: 'texto', v: x.tipo + ' (pitch)' }); } } }
     const v = r.vistos.find(x => x.k === 'pitch'); if (m) { E.led.crm = m.crm; if (v) v.ok = m.crm; }
   }
   actualizar();

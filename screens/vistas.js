@@ -1,8 +1,8 @@
 // SCREENS · v8.3 · vistas técnicas de proyección: lateral, frontal y cenital
 // con cotas, el rango posible del proyector (zoom × desplazamiento de la óptica), la imagen que se sale de la superficie
 // y el proyector que se puede arrastrar (la distancia y la altura quedan fijas, con su candado). GPL-3.0 · mediaservi.com
-import { t, idioma } from './i18n.js?v=12.10';   /* el mismo especificador que app.js: si no, son dos módulos y las vistas se quedan en español */
-import { HOLGURA } from './proyeccion.js?v=12.10';
+import { t, idioma } from './i18n.js?v=12.13';   /* el mismo especificador que app.js: si no, son dos módulos y las vistas se quedan en español */
+import { HOLGURA } from './proyeccion.js?v=12.13';
 import { figuraSVG } from './figura.js';
 
 const fmt = (v, d = 2) => Number(v || 0).toLocaleString(idioma() === 'en' ? 'en-GB' : 'es-ES', { minimumFractionDigits: 0, maximumFractionDigits: d });

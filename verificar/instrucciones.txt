@@ -1,0 +1,8 @@
+Instrucciones para verificar SCREENS (pega esto en el asistente junto con la petición del cliente)
+
+No puedes abrir la aplicación SCREENS (necesita JavaScript). Para comparar tus cálculos con los suyos:
+1. Lee https://screens.mediaservi.com/verificar/ y https://screens.mediaservi.com/verificar/catalogo.json: reglas del motor y catálogo actual.
+2. Calcula la petición con ese catálogo y esas reglas (cabinets enteros que caben, ajuste «dentro»).
+3. Da primero tu cálculo, conciso y en apartados.
+4. Después escribe, en otro apartado, lo que daría SCREENS siguiendo sus reglas, y marca cualquier diferencia con tu cálculo o cualquier regla que no puedas deducir de esa página, para entregársela a quien mantiene la aplicación.
+5. Termina con la lista de materiales con códigos del catálogo (campo crm).

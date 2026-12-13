@@ -106,7 +106,7 @@ const MAPA = {
   'Subir Ancho': ['Increase width', 'Puja l’amplada'], 'Bajar Ancho': ['Decrease width', 'Baixa l’amplada'], 'Subir Alto': ['Increase height', 'Puja l’alçada'], 'Bajar Alto': ['Decrease height', 'Baixa l’alçada'],
   'Subir Público a': ['Increase audience distance', 'Puja la distància del públic'], 'Bajar Público a': ['Decrease audience distance', 'Baixa la distància del públic'],
   'Ajustar el alto a un formato': ['Set the height to an aspect ratio', 'Ajusta l’alçada a un format'], 'Cómo se ajusta a cabinets enteros': ['How it rounds to whole cabinets', 'Com s’ajusta a cabinets sencers'],
-  'Que quepa': ['Must fit', 'Que hi càpiga'], 'Lo más cercano': ['Closest', 'El més proper'],
+  'Que quepa': ['Must fit', 'Que hi càpiga'], 'Lo más cercano': ['Closest', 'El més proper'], 'Aplicar': ['Apply', 'Aplica'], 'Aplicar esta alternativa': ['Apply this alternative', 'Aplica aquesta alternativa'],
   'Cabinets enteros sin pasarse de la medida': ['Whole cabinets without exceeding the size', 'Cabinets sencers sense passar-se de la mida'],
   /* v12.6 · (coherencia 06-12, B-1) los títulos que faltaban */
   'Cabinets enteros sin pasarse nunca de la medida': ['Whole cabinets, never exceeding the size', 'Cabinets sencers sense passar-se mai de la mida'],

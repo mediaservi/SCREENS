@@ -21,8 +21,8 @@ function stockInterno(m, nCab) { if (!esInterno()) return ''; const b = stkNum(m
   const alt = alts.length ? `<h5>${cabe === false || u == null ? 'Alternativas con stock suficiente' : 'Otras opciones con stock'}</h5>` + alts.map((k) => `<button type="button" class="alt" data-alt-crm="${esc(k.x.crm)}"><span><b>${esc(k.x.crm)}</b><small>P${String(k.x.pitch).replace('.', ',')} · ${k.q.cols}×${k.q.rows} = ${k.q.cab} cab · ${(k.q.ancho * 100).toFixed(0)}×${(k.q.alto * 100).toFixed(0)} cm</small></span><em class="v">${k.d} uds</em></button>`).join('') : (cabe === false ? '<h5>Alternativas</h5><p>Ningún otro modelo de este entorno tiene stock suficiente en un batch para esta medida.</p>' : '');
   return `${u == null ? '<span class="stk-int sin">Sin dato</span>' : `<span class="stk-int"><b class="${col}">${u}${enCamino(m) ? '*' : ''}</b>${cabe == null ? '' : ` <b class="${cabe ? 'v' : 'r'}">${cabe ? '✓' : '✗'}</b>`}${enCamino(m) ? ` <b class="a" title="En camino · reposición prevista">* ${esc(caminoTxt(m))}</b>` : ''}</span>`}<div id="stk-pop" class="stk-pop" popover><button type="button" class="stk-x" popovertarget="stk-pop" popovertargetaction="hide" aria-label="Cerrar" title="Cerrar">✕</button><h4>Stock interno · ${esc(m.crm)}</h4>${det}${alt}<p>Un proyecto no mezcla batches. Solo tú ves estos datos.</p></div>`; }
 const AV_BATCH = () => ({ en: 'This screen and its spare cabinet need more pieces than are left in a single production batch: check availability before quoting it.', ca: 'Aquesta pantalla i el seu cabinet de reserva necessiten més peces de les que queden en un mateix lot de fabricació: consulta la disponibilitat abans d’oferir-la.' })[document.documentElement.lang] || 'Esta pantalla y su cabinet de reserva necesitan más piezas de las que quedan en un mismo lote de fabricación: consulta la disponibilidad antes de ofertarla.';   /* v10.70 · un proyecto nunca mezcla lotes */
-import { calcularLed, lineasCosido, PX_PUERTO, fijaParamsLed, salidasFuente, fijaCarga } from '../screens/led.js?v=12.14';
-import { BR, cargarBrian } from '../screens/brian.js?v=12.14';
+import { calcularLed, lineasCosido, PX_PUERTO, fijaParamsLed, salidasFuente, fijaCarga } from '../screens/led.js?v=12.15';
+import { BR, cargarBrian } from '../screens/brian.js?v=12.15';
 import { leeSitio, pantallaDeSala } from '../screens/sitio.js';   /* v11.54 · el sitio de la petición (sala, sol, público) */   /* v11.49 · todas las reglas del cálculo LED desde los parámetros (servidor) */
 import { HUMAN_PATH } from '../screens/figura.js';
 import { svgPlanoSenal, svgPlanoElec } from './plano-led.js?v=11.13';   /* v10.94 · planos técnicos de señal y de alimentación */
@@ -35,14 +35,14 @@ import '../comun/web.js';   /* v11.67 · página y PDF de cada equipo en la web 
 globalThis.SC_INTERNO = esInterno;   /* v11.19 · los iconos de disponibilidad de ficha.js solo se pintan con el acceso interno */
 import '../comun/ficha.js?v=11.35';   /* v10.50 · con versión: el icono de disponibilidad es nuevo y una copia vieja en caché no lo tendría */
 import '../comun/voz.js';
-import { idiomaInicial, idioma, fijaIdioma, vigila, tr, IDIOMAS, NOMBRE } from './idiomas.js?v=12.14';
+import { idiomaInicial, idioma, fijaIdioma, vigila, tr, IDIOMAS, NOMBRE } from './idiomas.js?v=12.15';
 /* v12.6 · distancias mínima y óptima con las reglas de los parámetros (metros por mm de pitch y factor de la óptima), como «Nítida desde» */
 const dMinM = (m) => m.pitch * (BR['led.distancia.metrosPorMmPitch'] || 1), dOptM = (m) => dMinM(m) * (BR['led.distancia.optimaFactor'] || 3);
 const kwMed = (kw) => kw * (BR['led.consumo.medio'] || 33) / 100;   /* v12.7 · consumo medio = % del máximo (parámetros led.consumo.medio, 33 por defecto); los circuitos siguen con el máximo */
 /* v12.6 · (coherencia 06-12) el idioma acompaña al salto a otra app de la familia: ?lang=<actual> en los enlaces de la barra AVHUB */
 ['click', 'auxclick'].forEach((ev) => document.addEventListener(ev, (e) => { const a = e.target && e.target.closest && e.target.closest('nav.fam a[href^="http"]'); if (!a) return; try { const u = new URL(a.href); u.searchParams.set('lang', idioma()); a.href = u.href; } catch (er) {} }, true));
 idiomaInicial();   /* el idioma guardado de la familia SCREENS o, la primera vez, el del navegador */
-const ELEC = globalThis.SC_ELEC, FICHA = globalThis.SC_FICHA, VERSION = 'SCREENS v12.14';
+const ELEC = globalThis.SC_ELEC, FICHA = globalThis.SC_FICHA, VERSION = 'SCREENS v12.15';
 /* v11.79 · «sin solución» explicado, como SYSTEMS: los procesadores más cercanos y qué les falta */
 function porQueSinProc(r) {
   return (ELEC.ELEC_DEVICES || []).filter((d) => !d.reproductor).map((d) => { const f = [];
@@ -525,7 +525,7 @@ function avisosLed(R) {
   if (Math.abs(dw) > lim || Math.abs(dh) > lim) {
     av('La pantalla no se ajusta a la medida pedida: ' + mm(W) + ' × ' + mm(H) + ' → ' + mm(r.ancho) + ' × ' + mm(r.alto) + ' (' + (dw < 0 ? '−' : '+') + pc(dw) + ' / ' + (dh < 0 ? '−' : '+') + pc(dh) + ').');
     if (R.holo && H > r.alto + 0.01) av('El HOLO admite como mucho ' + (BR['led.holo.filasMax'] || 2) + ' filas (' + mm(Math.max(...R.holo.alturas) * (BR['led.holo.filasMax'] || 2) / 1000) + ' de alto).');
-    else if (E.ajuste !== 'cerca' && !r.noCabe) { const q = calcularLed({ ancho: W, alto: H }, m, 'cerca'); if (Math.abs(q.ancho - W) / W < Math.max(Math.abs(dw), 1e-9) || Math.abs(q.alto - H) / H < Math.max(Math.abs(dh), 1e-9)) av('Con «Lo más cercano»: ' + q.cols + ' × ' + q.rows + ' cabinets = ' + mm(q.ancho) + ' × ' + mm(q.alto) + '.'); } }
+    else if (E.ajuste !== 'cerca' && !r.noCabe) { const q = calcularLed({ ancho: W, alto: H }, m, 'cerca'); if (Math.abs(q.ancho - W) / W < Math.max(Math.abs(dw), 1e-9) || Math.abs(q.alto - H) / H < Math.max(Math.abs(dh), 1e-9)) A.push(['av', 'Con «Lo más cercano»: ' + q.cols + ' × ' + q.rows + ' cabinets = ' + mm(q.ancho) + ' × ' + mm(q.alto) + '.', '', ['ajuste', 'cerca']]); }   /* v12.15 · el cuarto valor es la acción de un toque: «Aplicar» */ }
   else if (E.ajuste === 'margen' && (dw > 1e-6 || dh > 1e-6)) av('Margen de «Hasta +' + pc(BR['led.encaje.pasarseMax'] ?? 0.05) + '»: la pantalla se pasa ' + pc(Math.max(dw, dh)) + ' de la medida pedida (' + mm(r.ancho) + ' × ' + mm(r.alto) + '). Comprueba que hay sitio.');
   /* v11.66 · (bloque 0, error 1) si en la medida no cabe ni un cabinet de este modelo, se avisa y se proponen los que sí caben */
   if (r.noCabe && !R.holo) { const caben = (R.lista || []).filter((x) => x.cabAncho / 1000 <= W + 0.005 && x.cabAlto / 1000 <= H + 0.005).slice(0, 3).map((x) => x.crm);
@@ -807,7 +807,7 @@ function zonas(el, AV) {
     { const e3 = g('M3E'), eb = g('M3B'); if (e3 && eb) { const cu = eb.querySelector('.blk-cu'); e3.querySelectorAll('.blk-cu > *').forEach((o) => cu.appendChild(o)); e3.remove(); const tb = eb.querySelector('.blk-cab > b'); if (tb) tb.textContent = 'Electrónica y señal'; } }
     if (DET === 'res') [lect[0], g('M3D'), lect[1], g('M3F')].forEach((x) => { if (x) { x.style.gridArea = 'auto'; det.appendChild(x); } });
     else { ['M3D', 'M3F'].forEach((id) => { const b = g(id); if (b) b.remove(); });
-      det.innerHTML = DET === 'mat' ? tablaMaterial() : AV.length ? `<ul class="avs">${AV.map((a) => `<li class="${a[0]}"><i></i><span>${esc(a[1])}</span></li>`).join('')}</ul>` : '<div class="avs-ok"><i></i>Sin avisos: todo dentro de lo recomendado</div>'; }
+      det.innerHTML = DET === 'mat' ? tablaMaterial() : AV.length ? `<ul class="avs">${AV.map((a) => `<li class="${a[0]}"><i></i><span>${esc(a[1])}</span>${a[3] ? `<button type="button" class="tog mini av-aplica" data-set="${esc(a[3][0])}" data-v="${esc(a[3][1])}" title="Aplicar esta alternativa">Aplicar</button>` : ''}</li>`).join('')}</ul>` : '<div class="avs-ok"><i></i>Sin avisos: todo dentro de lo recomendado</div>'; }
   } else { const t = mk('template', ''); t.innerHTML = blk('', 'RES', 'Resultados', 'var(--linea)', '', LEY, 'res'); res = t.content.firstChild; ['M3D', 'M3F'].forEach((id) => { const b = g(id); if (b) b.remove(); }); }
   PZ.forEach(([n, tit, ids]) => { const ab = PZV.includes(n), s = mk('section', 'pz' + (ab ? ' ab' : ''), `<header class="pz-cab"><button type="button" class="pz-bt" data-pz="${n}" aria-expanded="${ab}" title="${ab ? 'Plegar este paso' : 'Abrir este paso'}"><i class="pz-n" data-crudo>${n}</i><b>${tit}</b><span class="pz-res">${ab ? '' : pzRes(n)}</span></button>${bt('nuevo', 'Restablecer este paso', `data-rpz="${n}"`, 'rblk')}</header><div class="pz-cu"></div>`); s.dataset.pzs = n; const cu = s.lastChild; ids.forEach((id, i) => { const b = g(id); if (!b) return; b.style.gridArea = 'auto';
     /* v11.40 · VISTA ÚNICA: en los pasos 2 y 3 lo básico se ve y lo profesional (resolución; reparto de cabinets) va en su cajón MÁS AJUSTES */
@@ -1415,7 +1415,7 @@ monta(); todo(); vigila(); requestAnimationFrame(ajustaTextos); if (document.fon
 { let vista = false; try { vista = !!localStorage.getItem('screens-blocks-guia'); } catch (e) {} /* v11.40 · vista única: la guía ya no salta sola */ }   /* v10.49 · en SIMPLE no: la guía de PRO sale la primera vez que se pasa a PRO */
 addEventListener('resize', () => { const g = $('#guia'); if (g) { const n = [...g.querySelectorAll('.guia-pie span i')].findIndex((i) => i.classList.contains('on')); guia(Math.max(0, n)); } });
 /* botones comunes de la familia: instalar y avisar de un fallo (los mismos de la versión clásica) */
-{ const h = $('#hueco-comun'); if (h) { if (window.AVINSTALA) { try { h.appendChild(window.AVINSTALA.boton({ app: 'SCREENS', idioma: () => idioma(), sw: false })); } catch (e) {} } if (window.AVFALLO) { try { h.appendChild(window.AVFALLO.boton({ app: 'SCREENS', version: VERSION, idioma: () => idioma() })); } catch (e) {} }
+{ const h = $('#hueco-comun'); if (h) { if (window.AVINSTALA) { try { h.appendChild(window.AVINSTALA.boton({ app: 'SCREENS', idioma: () => idioma(), sw: '../sw.js' })   /* v12.15 · la portada registra el mismo service worker de la raíz (la base de esta página es vista/) */); } catch (e) {} } if (window.AVFALLO) { try { h.appendChild(window.AVFALLO.boton({ app: 'SCREENS', version: VERSION, idioma: () => idioma() })); } catch (e) {} }
   /* v10.42 · el candado del panel, el último del grupo de la derecha (pegado a la esquina lo recortaban las ventanas redondeadas) */
   const ae = document.querySelector('.admin-esq'); if (ae) h.appendChild(ae); } }
 cargarEquipos(() => { if (R) todo(); });

@@ -101,6 +101,9 @@
     var c = p.querySelector('.blq-cab'); if (c) c.setAttribute('aria-expanded', 'true'); }); }
   function primera() { try { var q = JSON.parse(localStorage.getItem('screens_blocks_modo') || 'null'); if (!q) return; localStorage.removeItem('screens_blocks_modo'); ['tecnologia:' + q.t, 'cantidad:' + q.c].forEach(function (s) { var k = s.split(':'), b = $('#consola [data-set="' + k[0] + '"][data-v="' + k[1] + '"]'); if (b && b.getAttribute('aria-pressed') !== 'true') b.click(); }); } catch (x) {} }
 
+  /* v12.15 · el modo vive en la dirección: al cambiar de botón se actualiza ?modo=… (sin recargar), y al recargar la consola vuelve el mismo modo y no el de la dirección con la que se abrió */
+  function sincroniza() { try { var c = $('#consola [data-set="cantidad"][aria-pressed="true"]'), t = $('#consola [data-set="tecnologia"][aria-pressed="true"]'); if (!c || !t) return; var m = c.getAttribute('data-v') + '-' + t.getAttribute('data-v'), q = new URLSearchParams(location.search); if (q.get('modo') === m) return; q.set('modo', m); history.replaceState(null, '', location.pathname + '?' + q.toString() + location.hash); } catch (x) {} }
+
   /* avisos breves */
   var tT = 0; function tostada(s, ms) { var t = document.getElementById('bk-tostada'); if (!t) { t = document.createElement('div'); t.id = 'bk-tostada'; t.className = 'bk-tostada'; t.setAttribute('role', 'status'); t.setAttribute('aria-live', 'polite'); de.appendChild(t); } t.textContent = s; t.classList.add('on'); clearTimeout(tT); tT = setTimeout(function () { t.classList.remove('on'); }, ms || 3200); }
 
@@ -249,7 +252,7 @@
     var pend = 0, hecho = false, mo; (mo = new MutationObserver(function () { if (pend) return; pend = requestAnimationFrame(function () { pend = 0; if (document.body.classList.contains('con-led')) { location.replace('./'); return; } enganchaPdf(); NUEVOS = 0; piezas(); marcos(); coloca(); rellena(); ajustaSel(); refrescaVisor();
       /* las columnas se acaban de pintar: se vuelven a repartir ya con los iconos puestos (la consola pliega lo que no cabe al cambiar de tamaño) */
       if (NUEVOS && de.classList.contains('bk')) requestAnimationFrame(function () { dispatchEvent(new Event('resize')); });
-      if (!hecho && $('#consola [data-set]')) { hecho = true; primera(); }
+      if (!hecho && $('#consola [data-set]')) { hecho = true; primera(); } if (hecho) sincroniza();
       /* lo que acaba de cambiar esta misma respuesta no vuelve a disparar el observador (antes entraba en bucle a 60 fps en reposo) */
       mo.takeRecords(); }); })).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'aria-pressed'] });
     piezas(); marcos(); coloca();

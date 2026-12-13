@@ -1,5 +1,11 @@
 # SCREENS · historial de cambios
 
+## v12.15
+- Portada con service worker: se guarda una copia sin conexión de toda la app (portada y las cuatro modalidades, con sus módulos) desde la primera visita; sin red, `?modo=…` y `?lang=…` abren la copia de la misma página.
+- La consola conserva el modo al recargar: la dirección sigue al modo elegido (`?modo=…`) en lugar de volver al de la dirección con la que se abrió.
+- «Aplicar» en el aviso de tamaño: un toque cambia el ajuste a «Lo más cercano», la alternativa que el aviso ya calculaba.
+- Sin hacer todavía: historial de los últimos 10 cálculos (pendiente de decidir).
+
 ## v12.14
 - Página `/que-es.html` con el texto de la herramienta para buscadores, enlazada desde la ventana de información; título de la pestaña descriptivo; `sitemap.xml` y `robots.txt` nuevos.
 

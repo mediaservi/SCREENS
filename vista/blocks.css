@@ -708,6 +708,7 @@ table.mat a { color: inherit; text-decoration: underline; text-underline-offset:
 .det-res > .blk { box-shadow: none; background: var(--campo); border-radius: calc(var(--u) * 11); }
 .det-res > .blk .rblk { display: none; }
 .det-mat, .det-av { overflow: auto; scrollbar-width: thin; }
+.avs li .av-aplica { flex: none; margin-left: auto; align-self: center; white-space: nowrap; }   /* v12.15 · «Aplicar» en un aviso */
 .avs { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: calc(var(--u) * 8); }
 .avs li, .avs-ok { display: flex; align-items: flex-start; gap: calc(var(--u) * 10); padding: calc(var(--u) * 10) calc(var(--u) * 12); border: 1px solid var(--linea); border-radius: calc(var(--u) * 10); background: var(--campo); font-size: calc(var(--u) * 14.5); line-height: 1.3; }
 .avs li > i, .avs-ok > i { margin-top: .2em; }

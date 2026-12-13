@@ -4,7 +4,7 @@
 
 Calculadora de pantallas LED y de proyección, de una sola pantalla a salas inmersivas de cuatro paredes y suelo.
 
-**Web:** https://screens.mediaservi.com · **Versión actual:** v12.14 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://screens.mediaservi.com · **Versión actual:** v12.15 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Petición en lenguaje natural (escrita, pegada o dictada) que se convierte en una propuesta técnica.
@@ -13,8 +13,11 @@ Calculadora de pantallas LED y de proyección, de una sola pantalla a salas inme
 - Lista de material y PDF con vista previa.
 - Funciona sin conexión e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v12.14)
-- Página `/que-es.html` con el texto de la herramienta para buscadores, enlazada desde la ventana de información; título de la pestaña descriptivo; `sitemap.xml` y `robots.txt` nuevos.
+## Cambios de la versión actual (v12.15)
+- Portada con service worker: se guarda una copia sin conexión de toda la app (portada y las cuatro modalidades, con sus módulos) desde la primera visita; sin red, `?modo=…` y `?lang=…` abren la copia de la misma página.
+- La consola conserva el modo al recargar: la dirección sigue al modo elegido (`?modo=…`) en lugar de volver al de la dirección con la que se abrió.
+- «Aplicar» en el aviso de tamaño: un toque cambia el ajuste a «Lo más cercano», la alternativa que el aviso ya calculaba.
+- Sin hacer todavía: historial de los últimos 10 cálculos (pendiente de decidir).
 
 Versiones anteriores: [`CHANGELOG.md`](CHANGELOG.md).
 

@@ -4,7 +4,7 @@
 
 Calculadora de pantallas LED y de proyección, de una sola pantalla a salas inmersivas de cuatro paredes y suelo.
 
-**Web:** https://screens.mediaservi.com · **Versión actual:** v12.15 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://screens.mediaservi.com · **Versión actual:** v12.16 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Petición en lenguaje natural (escrita, pegada o dictada) que se convierte en una propuesta técnica.
@@ -13,7 +13,13 @@ Calculadora de pantallas LED y de proyección, de una sola pantalla a salas inme
 - Lista de material y PDF con vista previa.
 - Funciona sin conexión e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v12.15)
+## Cambios de la versión actual (v12.16)
+- El texto libre de la pantalla LED ya entiende la familia nombrada sin pitch («LED exterior TRAULUX JFIX-K de alto brillo»): solo se proponen modelos de esa familia y, si no existe en ese entorno o uso, se dice en un aviso en lugar de cambiarla por otra.
+- Si la petición da dos medidas con «o» («3,50 × 2,50 m o 4,00 × 2,50 m»), se calcula la primera y la otra sale como aviso con su botón «Aplicar» (con cuántos cabinets y qué resolución da).
+- Un modelo nombrado que no es del entorno pedido (SLIM-FIX en «exterior») ya no se impone: se avisa y se muestran los del entorno pedido. Un modelo que no está en el catálogo también se avisa («Modelo pedido no disponible»).
+- Al pegar una petición se calcula sola (también con el botón de pegar), y una petición escrita antes de que llegue el catálogo se vuelve a leer cuando llega.
+
+_v12.15:_
 - Portada con service worker: se guarda una copia sin conexión de toda la app (portada y las cuatro modalidades, con sus módulos) desde la primera visita; sin red, `?modo=…` y `?lang=…` abren la copia de la misma página.
 - La consola conserva el modo al recargar: la dirección sigue al modo elegido (`?modo=…`) en lugar de volver al de la dirección con la que se abrió.
 - «Aplicar» en el aviso de tamaño: un toque cambia el ajuste a «Lo más cercano», la alternativa que el aviso ya calculaba.

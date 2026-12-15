@@ -478,7 +478,7 @@ const REGLAS = [
   [/^El HOLO admite como mucho (\d+) filas \((.+) de alto\)\.$/, (m, l) => [`HOLO allows at most ${m[1]} rows (${m[2]} high).`, `L’HOLO admet com a màxim ${m[1]} files (${m[2]} d’alt).`][k(l)]],
   [/^Con «Lo más cercano»: (.+) cabinets = (.+)\.$/, (m, l) => [`With «Closest»: ${m[1]} cabinets = ${m[2]}.`, `Amb «El més proper»: ${m[1]} cabinets = ${m[2]}.`][k(l)]],
   /* v12.16 · petición con familia, medida alternativa y modelo que no corresponde */
-  [/^También pedías (.+ m) × (.+ m): con este cabinet salen (\d+) × (\d+) cabinets = (.+ m) × (.+ m) · (\d+)×(\d+) px\.$/, (m, l) => [`You also asked for ${m[1]} × ${m[2]}: with this cabinet you get ${m[3]} × ${m[4]} cabinets = ${m[5]} × ${m[6]} · ${m[7]}×${m[8]} px.`, `També demanaves ${m[1]} × ${m[2]}: amb aquest cabinet surten ${m[3]} × ${m[4]} cabinets = ${m[5]} × ${m[6]} · ${m[7]}×${m[8]} px.`][k(l)]],
+  [/^Otra medida pedida: (.+ m) × (.+ m) → con este cabinet salen (\d+) × (\d+) cabinets = (.+ m) × (.+ m) · (\d+)×(\d+) px\.$/, (m, l) => [`Other size requested: ${m[1]} × ${m[2]} → with this cabinet you get ${m[3]} × ${m[4]} cabinets = ${m[5]} × ${m[6]} · ${m[7]}×${m[8]} px.`, `Altra mida demanada: ${m[1]} × ${m[2]} → amb aquest cabinet surten ${m[3]} × ${m[4]} cabinets = ${m[5]} × ${m[6]} · ${m[7]}×${m[8]} px.`][k(l)]],
   [/^(.+) no existe de (alquiler|instalación fija): se propone el de (alquiler|instalación fija)\.$/, (m, l) => { const u = { 'alquiler': ['rental', 'lloguer'], 'instalación fija': ['fixed installation', 'instal·lació fixa'] }, i = k(l); return [`${m[1]} does not exist for ${u[m[2]][i]}: the ${u[m[3]][i]} version is proposed.`, `${m[1]} no existeix de ${u[m[2]][i]}: es proposa el de ${u[m[3]][i]}.`][i]; }],
   [/^No hay modelos (.+) para este entorno: se muestran los demás\.$/, (m, l) => [`There are no ${m[1]} models for this environment: showing the others.`, `No hi ha models ${m[1]} per a aquest entorn: es mostren els altres.`][k(l)]],
   [/^El modelo (.+) es de (exterior|interior|escaparate) y has pedido (exterior|interior|escaparate): no se ofrece\. Se muestran los de (exterior|interior|escaparate)\.$/, (m, l) => { const e = { exterior: ['outdoor', 'exterior'], interior: ['indoor', 'interior'], escaparate: ['shop window', 'aparador'] }, i = k(l); return [`Model ${m[1]} is ${e[m[2]][0]} and you asked for ${e[m[3]][0]}: it is not offered. Showing the ${e[m[4]][0]} ones.`, `El model ${m[1]} és d’${e[m[2]][1]} i has demanat ${e[m[3]][1]}: no s’ofereix. Es mostren els d’${e[m[4]][1]}.`][i]; }],
@@ -514,6 +514,8 @@ export function tr(es) {
   const t = String(es), c = t.replace(/\s+/g, ' ').trim(); if (!c) return es;
   const d = MAPA[c]; if (d) return t.replace(t.trim(), d[k(actual)]);
   for (const [re, f] of REGLAS) { const m = c.match(re); if (m) return t.replace(t.trim(), f(m, actual)); }
+  /* v12.16 · varios avisos unidos en una línea («… se muestran los demás. El modelo … no está en el catálogo…»): se traduce cada frase por separado */
+  if (/\.\s+\S/.test(c)) { const ps = c.split(/(?<=\.)\s+/), out = ps.map((x) => { const d2 = MAPA[x]; if (d2) return d2[k(actual)]; for (const [re, f] of REGLAS) { const m = x.match(re); if (m) return f(m, actual); } return x; }); if (out.some((x, i) => x !== ps[i])) return t.replace(t.trim(), out.join(' ')); }
   return es;
 }
 const ATR = ['title', 'aria-label', 'placeholder'];

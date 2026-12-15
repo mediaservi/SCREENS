@@ -2,7 +2,7 @@
 
 ## v12.16
 - El texto libre de la pantalla LED ya entiende la familia nombrada sin pitch («LED exterior TRAULUX JFIX-K de alto brillo»): solo se proponen modelos de esa familia y, si no existe en ese entorno o uso, se dice en un aviso en lugar de cambiarla por otra.
-- Si la petición da dos medidas con «o» («3,50 × 2,50 m o 4,00 × 2,50 m»), se calcula la primera y la otra sale como aviso con su botón «Aplicar» (con cuántos cabinets y qué resolución da).
+- Si la petición da dos medidas con «o» («3,50 × 2,50 m o 4,00 × 2,50 m»), se calcula la primera y la otra sale como aviso «Otra medida pedida» con su botón «Aplicar» (con cuántos cabinets y qué resolución da).
 - Un modelo nombrado que no es del entorno pedido (SLIM-FIX en «exterior») ya no se impone: se avisa y se muestran los del entorno pedido. Un modelo que no está en el catálogo también se avisa («Modelo pedido no disponible»).
 - Al pegar una petición se calcula sola (también con el botón de pegar), y una petición escrita antes de que llegue el catálogo se vuelve a leer cuando llega.
 

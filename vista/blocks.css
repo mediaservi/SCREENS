@@ -1032,3 +1032,8 @@ select[data-crm] option.stk { background: #0f5a50; color: #e4fbf7; }
   [data-blk="S1B"] .lienzo.panea > svg { position: static; inset: auto; flex: none; max-width: none; display: block; order: 2; }
   [data-blk="S1B"] .lienzo.panea > .cosidos, [data-blk="S1B"] .lienzo.panea > .mangas, [data-blk="S1B"] .lienzo.panea > .tira { position: sticky; left: 0; top: auto; transform: none; order: 1; align-self: stretch; justify-content: center; flex-wrap: wrap; margin: calc(var(--u) * 6) 0 0; }
 }
+
+/* v12.16 · otra medida pedida (con «o»), bajo el título del resultado */
+.altmed { display: flex; align-items: center; gap: 8px; margin: 4px 0 2px; padding: 4px 8px; border: 1px solid var(--linea, rgba(255,255,255,.15)); border-radius: 6px; font-size: .78em; line-height: 1.25; }
+.altmed span { flex: 1 1 auto; min-width: 0; }
+.altmed .av-aplica { flex: none; white-space: nowrap; }

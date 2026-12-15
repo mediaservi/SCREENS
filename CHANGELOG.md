@@ -1,5 +1,8 @@
 # SCREENS · historial de cambios
 
+## v12.17
+- Cabinets GOLD (soldadura de oro) bajo pedido de fábrica: con un cabinet GOLD en estado «bajo pedido» sale el aviso «Bajo pedido de fábrica, consultar plazo» (pantalla, Avisos, y línea del material/PDF), sin plazo en días. Una petición nueva con medidas ya no hereda «soldadura de oro» de la anterior.
+
 ## v12.16
 - Combinar cabinets de distinto tamaño (vuelve la función del configurador clásico): cuando la serie tiene cabinet de 50 × 100 además del de 50 × 50 (JFIX-K 2.9 y 3.9, entre otros), la pantalla se monta con los grandes y se completa con los pequeños (400 × 250 cm: 16 de 50 × 100 + 8 de 50 × 50 = 24 piezas en lugar de 40). Botón «100+50» junto al giro para quitarlo; la lista de material y el aviso lo reflejan. Peso, consumo y corriente salen con los cabinets reales de cada tamaño (el de 100 no pesa lo doble exacto), y el plano y el cuadro de cabinets dibujan los de 50 × 100. Solo en exterior (en interior el stock se cuenta por cabinet de 50). «Soldadura de oro» en el texto marca la opción tropicalizada (GOLD) del catálogo; si la familia no la tiene, se avisa.
 - El texto libre de la pantalla LED ya entiende la familia nombrada sin pitch («LED exterior TRAULUX JFIX-K de alto brillo»): solo se proponen modelos de esa familia y, si no existe en ese entorno o uso, se dice en un aviso en lugar de cambiarla por otra.

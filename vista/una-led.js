@@ -21,8 +21,8 @@ function stockInterno(m, nCab) { if (!esInterno()) return ''; const b = stkNum(m
   const alt = alts.length ? `<h5>${cabe === false || u == null ? 'Alternativas con stock suficiente' : 'Otras opciones con stock'}</h5>` + alts.map((k) => `<button type="button" class="alt" data-alt-crm="${esc(k.x.crm)}"><span><b>${esc(k.x.crm)}</b><small>P${String(k.x.pitch).replace('.', ',')} · ${k.q.cols}×${k.q.rows} = ${k.q.cab} cab · ${(k.q.ancho * 100).toFixed(0)}×${(k.q.alto * 100).toFixed(0)} cm</small></span><em class="v">${k.d} uds</em></button>`).join('') : (cabe === false ? '<h5>Alternativas</h5><p>Ningún otro modelo de este entorno tiene stock suficiente en un batch para esta medida.</p>' : '');
   return `${u == null ? '<span class="stk-int sin">Sin dato</span>' : `<span class="stk-int"><b class="${col}">${u}${enCamino(m) ? '*' : ''}</b>${cabe == null ? '' : ` <b class="${cabe ? 'v' : 'r'}">${cabe ? '✓' : '✗'}</b>`}${enCamino(m) ? ` <b class="a" title="En camino · reposición prevista">* ${esc(caminoTxt(m))}</b>` : ''}</span>`}<div id="stk-pop" class="stk-pop" popover><button type="button" class="stk-x" popovertarget="stk-pop" popovertargetaction="hide" aria-label="Cerrar" title="Cerrar">✕</button><h4>Stock interno · ${esc(m.crm)}</h4>${det}${alt}<p>Un proyecto no mezcla batches. Solo tú ves estos datos.</p></div>`; }
 const AV_BATCH = () => ({ en: 'This screen and its spare cabinet need more pieces than are left in a single production batch: check availability before quoting it.', ca: 'Aquesta pantalla i el seu cabinet de reserva necessiten més peces de les que queden en un mateix lot de fabricació: consulta la disponibilitat abans d’oferir-la.' })[document.documentElement.lang] || 'Esta pantalla y su cabinet de reserva necesitan más piezas de las que quedan en un mismo lote de fabricación: consulta la disponibilidad antes de ofertarla.';   /* v10.70 · un proyecto nunca mezcla lotes */
-import { calcularLed, lineasCosido, PX_PUERTO, fijaParamsLed, salidasFuente, fijaCarga } from '../screens/led.js?v=12.16';
-import { BR, cargarBrian } from '../screens/brian.js?v=12.16';
+import { calcularLed, lineasCosido, PX_PUERTO, fijaParamsLed, salidasFuente, fijaCarga } from '../screens/led.js?v=12.17';
+import { BR, cargarBrian } from '../screens/brian.js?v=12.17';
 import { leeSitio, pantallaDeSala } from '../screens/sitio.js';   /* v11.54 · el sitio de la petición (sala, sol, público) */   /* v11.49 · todas las reglas del cálculo LED desde los parámetros (servidor) */
 import { HUMAN_PATH } from '../screens/figura.js';
 import { svgPlanoSenal, svgPlanoElec } from './plano-led.js?v=11.13';   /* v10.94 · planos técnicos de señal y de alimentación */
@@ -35,14 +35,14 @@ import '../comun/web.js';   /* v11.67 · página y PDF de cada equipo en la web 
 globalThis.SC_INTERNO = esInterno;   /* v11.19 · los iconos de disponibilidad de ficha.js solo se pintan con el acceso interno */
 import '../comun/ficha.js?v=11.35';   /* v10.50 · con versión: el icono de disponibilidad es nuevo y una copia vieja en caché no lo tendría */
 import '../comun/voz.js';
-import { idiomaInicial, idioma, fijaIdioma, vigila, tr, IDIOMAS, NOMBRE } from './idiomas.js?v=12.16';
+import { idiomaInicial, idioma, fijaIdioma, vigila, tr, IDIOMAS, NOMBRE } from './idiomas.js?v=12.17';
 /* v12.6 · distancias mínima y óptima con las reglas de los parámetros (metros por mm de pitch y factor de la óptima), como «Nítida desde» */
 const dMinM = (m) => m.pitch * (BR['led.distancia.metrosPorMmPitch'] || 1), dOptM = (m) => dMinM(m) * (BR['led.distancia.optimaFactor'] || 3);
 const kwMed = (kw) => kw * (BR['led.consumo.medio'] || 33) / 100;   /* v12.7 · consumo medio = % del máximo (parámetros led.consumo.medio, 33 por defecto); los circuitos siguen con el máximo */
 /* v12.6 · (coherencia 06-12) el idioma acompaña al salto a otra app de la familia: ?lang=<actual> en los enlaces de la barra AVHUB */
 ['click', 'auxclick'].forEach((ev) => document.addEventListener(ev, (e) => { const a = e.target && e.target.closest && e.target.closest('nav.fam a[href^="http"]'); if (!a) return; try { const u = new URL(a.href); u.searchParams.set('lang', idioma()); a.href = u.href; } catch (er) {} }, true));
 idiomaInicial();   /* el idioma guardado de la familia SCREENS o, la primera vez, el del navegador */
-const ELEC = globalThis.SC_ELEC, FICHA = globalThis.SC_FICHA, VERSION = 'SCREENS v12.16';
+const ELEC = globalThis.SC_ELEC, FICHA = globalThis.SC_FICHA, VERSION = 'SCREENS v12.17';
 /* v11.79 · «sin solución» explicado, como SYSTEMS: los procesadores más cercanos y qué les falta */
 function porQueSinProc(r) {
   return (ELEC.ELEC_DEVICES || []).filter((d) => !d.reproductor).map((d) => { const f = [];
@@ -194,6 +194,7 @@ if (E.fondo === 'propio' && !FPROP) E.fondo = DEF.fondo;
 /* v10.95 · lo que la petición da en cabinets o en píxeles y no en metros: se aplica al acabar el cálculo, con el cabinet ya elegido */
 let PEND = null, REINT = false;   /* v12.16 · REINT: petición escrita antes de que llegue el catálogo; se vuelve a leer cuando llega */
 /* v12.16 · familia del modelo («JFIX-K», «SLIM-FIX», «JFIXII»): el código hasta la primera cifra */
+const esGoldPedido = (m) => !!m && /gold/i.test(String(m.tech || '')) && /^order$/i.test(String(m.disp || '').trim());
 const ampT = (r, a) => (R && R.mezcla && R.mezcla.amp ? R.mezcla.amp : r.cab * a);
 const nCab = (r) => (R && R.mezcla ? R.mezcla.nG + R.mezcla.nP : r.cab);
 const famKey = (m) => (String(m.crm || '').toUpperCase().match(/^[A-Z][A-Z\- ]*?(?=-?\d|$)/) || [''])[0].replace(/[- ]+$/, '');
@@ -280,7 +281,7 @@ function interpreta(raw, nueva) {
   { const rm = /\b(4k|uhd|2160p)\b/.test(t) ? '4K' : /\b(fhd|full ?hd|1080p)\b/.test(t) ? 'FHD' : /\b(hd|720p)\b/.test(t) ? 'HD' : '';
     if (rm) { E.resMin = rm; v.push(rm); } }
   if (/transparen|\bholo|t.?glass/.test(t)) { E.transp = true; v.push('transparente'); }
-  if (/soldadura (?:de )?oro|contactos (?:de )?oro|\bgold\b|tropicali[sz]ad|cerca del mar/.test(t)) { E.gold = true; v.push('soldadura de oro'); }   /* v12.16 · «soldadura de oro» = cabinets GOLD del catálogo */
+  if (/soldadura (?:de )?oro|contactos (?:de )?oro|\bgold\b|tropicali[sz]ad|cerca del mar/.test(t)) { E.gold = true; v.push('soldadura de oro'); } else if (d) E.gold = false;   /* una petición nueva con medidas no hereda «soldadura de oro» de la anterior; */ /* v12.16 · «soldadura de oro» = cabinets GOLD del catálogo */
   if (/sol directo|sol directe|pleno sol|ple sol|direct sun/.test(t)) E.sol = 'directo'; else if (/sol indirecto|sol indirecte|sombra|ombra|indirect sun|shade/.test(t)) E.sol = 'indirecto';
   else if (SIT.sol) E.sol = SIT.sol;   /* v11.54 · «le da el sol por la tarde» */
   if (/(sin|sense|without|no) (backup|redundanc)/.test(t)) E.backup = false; else if (/backup|redundan/.test(t)) E.backup = true;
@@ -559,6 +560,7 @@ function nivelRes(w, h) { const t = BR['led.formato.tolerancia'] ?? 0.03, n = NI
 function avisosLed(R) {
   const { m, r } = R, A = [], av = (t) => A.push(['av', t]), pc = (x) => fmt(Math.abs(x) * 100) + ' %', mm = (x) => fmt(x, 2) + ' m';
   if (R.mezcla) A.push(['av', 'Cabinets combinados: ' + R.mezcla.nG + ' × ' + R.mezcla.gr.crm + (R.mezcla.nP ? ' + ' + R.mezcla.nP + ' × ' + m.crm : '') + ' = ' + (R.mezcla.nG + R.mezcla.nP) + ' piezas en lugar de ' + R.mezcla.antes + ' de ' + m.cabAncho / 10 + ' × ' + m.cabAlto / 10 + ' cm (la lista de material usa estas; el cosido y el dibujo cuentan módulos de ' + m.cabAncho / 10 + ' × ' + m.cabAlto / 10 + ').']);
+  if (esGoldPedido(m)) A.push(['av', 'Bajo pedido de fábrica, consultar plazo.', 'gold']);
   if (E.alt && E.alt.length === 2 && !r.noCabe) { const q = calcularLed({ ancho: E.alt[0], alto: E.alt[1] }, m, E.ajuste); A.push(['av', 'Otra medida pedida: ' + mm(E.alt[0]) + ' × ' + mm(E.alt[1]) + ' → con este cabinet salen ' + q.cols + ' × ' + q.rows + ' cabinets = ' + mm(q.ancho) + ' × ' + mm(q.alto) + ' · ' + q.resW + '×' + q.resH + ' px.', 'alt', ['medAlt', E.alt.join(',')]]); }   /* v12.16 */
   /* medida: cada lado a más de led.encaje.aviso (10 %) de lo pedido; con «Que quepa», lo que se pasa por el redondeo (hasta led.encaje.pasarseMax, 5 %) también se dice */
   const W = +E.w, H = +E.h, dw = (r.ancho - W) / W, dh = (r.alto - H) / H, lim = BR['led.encaje.aviso'] || 0.1;
@@ -1277,6 +1279,7 @@ function material() {
   L.push({ c: 1, ref: 'PC de control', desc: 'Con el software del fabricante y cable USB / Ethernet', g: 'ctrl' });
   /* v10.35 · pantalla de exterior (v10.36: y de escaparate): siempre el sensor de luz, que ajusta solo el brillo a la luz ambiente (se conecta a la electrónica) */
   if (E.tipo === 'OUTDOOR' || E.tipo === 'ESCAPARATE') L.push({ c: 1, ref: 'NS060', url: busca('NS060'), desc: 'Sensor de luz 5 m para pantalla LED (brillo automático según la luz ambiente; se conecta a la electrónica)', g: 'ctrl' });
+  if (esGoldPedido(m)) L.push({ c: '', ref: 'Cabinets GOLD bajo pedido', desc: 'Bajo pedido de fábrica, consultar plazo', g: 'extra' });
   if (E.gold) L.push({ c: '', ref: 'Variante tropicalizada', desc: 'Entorno marino / húmedo: contactos chapados en oro y protección anticorrosión en cabinets, tarjetas y electrónica (consultar disponibilidad por fabricante)', g: 'extra' });
   return L;
 }

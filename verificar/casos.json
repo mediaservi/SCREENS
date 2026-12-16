@@ -1,6 +1,6 @@
 {
- "version_app": "12.13",
- "fecha": "2026-12-12",
+ "version_app": "12.18",
+ "fecha": "2026-12-16",
  "nota": "Resultado que da SCREENS al escribir cada petición en su casilla (mismo texto, idioma español).",
  "casos": [
   {
@@ -38,6 +38,24 @@
    "peticion": "pantalla led de 15 x 8 m exterior",
    "resultado_screens": "PANTALLA LED JFIX-6-O-AB8-96 · 1440 × 768 cm · 643″ · 15×8 = 120 cabinets · 2160×1152 px · 3600 kg · 60,00 kW · 4 líneas",
    "aviso_screens": null
+  },
+  {
+   "id": 7,
+   "peticion": "Jo crec que hem d’anar a una solució 1.2 la resolució 480x270 píxels 600 nits. Son tres monitors amb tres fonts diferents, tots alimentats per Brightsign. Ens podries enviar pressupost de la pantalla, una d’elles amb marc i la mínima electrònica necessària, per poder entrar un HDMI.",
+   "resultado_screens": "PANTALLA LED UFIX-COB-1.2 · 60 × 34 cm · 27″ · 1×1 = 1 cabinet · 480×270 px",
+   "aviso_screens": "La petición es de 3 pantallas iguales: este cálculo es de UNA; multiplica material y presupuesto por 3. (+ «Pide marco: no es una pieza del catálogo, hay que consultarlo.»; electrónica mínima: sin backup, sin escalador, 1 entrada HDMI)"
+  },
+  {
+   "id": 8,
+   "peticion": "Creo que debemos ir a una solución de 1,2 con resolución 480x270 píxeles y 600 nits. Son tres pantallas, una con marco, alimentadas por BrightSign. Presupuesto con la electrónica mínima, con una entrada HDMI.",
+   "resultado_screens": "PANTALLA LED UFIX-COB-1.2 · 60 × 34 cm · 27″ · 1×1 = 1 cabinet · 480×270 px",
+   "aviso_screens": "La petición es de 3 pantallas iguales: este cálculo es de UNA; multiplica material y presupuesto por 3. (+ «Pide marco: no es una pieza del catálogo, hay que consultarlo.»; electrónica mínima: sin backup, sin escalador, 1 entrada HDMI)"
+  },
+  {
+   "id": 9,
+   "peticion": "We think we need a 1.2 pitch solution, resolution 480x270 pixels and 600 nits. Three screens fed by BrightSign, one with a frame, minimal electronics with one HDMI input.",
+   "resultado_screens": "PANTALLA LED UFIX-COB-1.2 · 60 × 34 cm · 27″ · 1×1 = 1 cabinet · 480×270 px",
+   "aviso_screens": "La petición es de 3 pantallas iguales: este cálculo es de UNA; multiplica material y presupuesto por 3. (+ «Pide marco: no es una pieza del catálogo, hay que consultarlo.»; electrónica mínima: sin backup, sin escalador, 1 entrada HDMI)"
   }
  ]
 }

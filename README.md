@@ -4,7 +4,7 @@
 
 Calculadora de pantallas LED y de proyección, de una sola pantalla a salas inmersivas de cuatro paredes y suelo.
 
-**Web:** https://screens.mediaservi.com · **Versión actual:** v12.17 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://screens.mediaservi.com · **Versión actual:** v12.18 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Petición en lenguaje natural (escrita, pegada o dictada) que se convierte en una propuesta técnica.
@@ -13,7 +13,11 @@ Calculadora de pantallas LED y de proyección, de una sola pantalla a salas inme
 - Lista de material y PDF con vista previa.
 - Funciona sin conexión e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v12.17)
+## Cambios de la versión actual (v12.18)
+- El texto libre entiende «solució/solución/solution 1.2» como pitch (antes solo «pitch»/«paso»/«P1.2»), la cantidad («tres monitors», «3 pantallas»: aviso de que el cálculo es de una y se multiplica), «con marco / amb marc» (aviso: hay que consultarlo), «electrónica mínima» (sin backup ni escalador, conexión directa), «BrightSign» (sin mediaserver) y una entrada HDMI. Caso en español, catalán e inglés añadido a `verificar/casos.json`.
+- Arranque limpio: al abrir la app en una pestaña nueva se olvida el proyecto de la visita anterior (medidas, petición escrita, puente entre modalidades, pasos abiertos); se conservan idioma, tema, fondo propio y guía. Recargar en la misma pestaña no borra nada.
+
+_v12.17:_
 - Cabinets GOLD (soldadura de oro) bajo pedido de fábrica: con un cabinet GOLD en estado «bajo pedido» sale el aviso «Bajo pedido de fábrica, consultar plazo» (pantalla, Avisos, y línea del material/PDF), sin plazo en días. Una petición nueva con medidas ya no hereda «soldadura de oro» de la anterior.
 
 _v12.16:_

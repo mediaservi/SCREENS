@@ -1,5 +1,8 @@
 # SCREENS · historial de cambios
 
+## v12.21
+- Las palabras con que el texto libre reconoce pitch, cantidad, marco, electrónica mínima y fuente (BrightSign) se editan en BRIAN › SCREENS (claves `led.pal.pitch`, `led.pal.cantidad`, `led.pal.marco`, `led.pal.minima`, `led.pal.fuente`: listas separadas por comas, sin acentos). Si BRIAN no responde o el valor no sirve, se usan las de fábrica.
+
 ## v12.20
 - Los avisos nuevos de la petición (cantidad de pantallas, marco, electrónica mínima, BrightSign) están traducidos a catalán e inglés.
 

@@ -507,7 +507,7 @@ const REGLAS = [
   [/^(\d+) zonas de (.+) px · cada una (.+)$/, (m, l) => [`${m[1]} zones of ${m[2]} px · each ${m[3]}`, `${m[1]} zones de ${m[2]} px · cadascuna ${m[3]}`][k(l)]],
   [/^(.+) Mpx repartidos en (\d+) equipos$/, (m, l) => [`${m[1]} Mpx split across ${m[2]} units`, `${m[1]} Mpx repartits en ${m[2]} equips`][k(l)]],
   /* v11.56 · veredicto primero */
-  /* v12.20 · avisos de la petición: cantidad y marco */
+  /* v12.21 · avisos de la petición: cantidad y marco */
   [/^La petición es de (\d+) pantallas iguales: este cálculo es de UNA; multiplica material y presupuesto por (\d+)\.$/, (m, l) => [`The request is for ${m[1]} identical screens: this calculation is for ONE; multiply the material and the quote by ${m[2]}.`, `La petició és de ${m[1]} pantalles iguals: aquest càlcul és d’UNA; multiplica material i pressupost per ${m[2]}.`][k(l)]],
   [/^(\d+) pantallas$/, (m, l) => [`${m[1]} screens`, `${m[1]} pantalles`][k(l)]],
   [/^Revisa (\d+) avisos$/, (m, l) => [`Check ${m[1]} warnings`, `Revisa ${m[1]} avisos`][k(l)]],

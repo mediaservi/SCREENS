@@ -21,8 +21,8 @@ function stockInterno(m, nCab) { if (!esInterno()) return ''; const b = stkNum(m
   const alt = alts.length ? `<h5>${cabe === false || u == null ? 'Alternativas con stock suficiente' : 'Otras opciones con stock'}</h5>` + alts.map((k) => `<button type="button" class="alt" data-alt-crm="${esc(k.x.crm)}"><span><b>${esc(k.x.crm)}</b><small>P${String(k.x.pitch).replace('.', ',')} · ${k.q.cols}×${k.q.rows} = ${k.q.cab} cab · ${(k.q.ancho * 100).toFixed(0)}×${(k.q.alto * 100).toFixed(0)} cm</small></span><em class="v">${k.d} uds</em></button>`).join('') : (cabe === false ? '<h5>Alternativas</h5><p>Ningún otro modelo de este entorno tiene stock suficiente en un batch para esta medida.</p>' : '');
   return `${u == null ? '<span class="stk-int sin">Sin dato</span>' : `<span class="stk-int"><b class="${col}">${u}${enCamino(m) ? '*' : ''}</b>${cabe == null ? '' : ` <b class="${cabe ? 'v' : 'r'}">${cabe ? '✓' : '✗'}</b>`}${enCamino(m) ? ` <b class="a" title="En camino · reposición prevista">* ${esc(caminoTxt(m))}</b>` : ''}</span>`}<div id="stk-pop" class="stk-pop" popover><button type="button" class="stk-x" popovertarget="stk-pop" popovertargetaction="hide" aria-label="Cerrar" title="Cerrar">✕</button><h4>Stock interno · ${esc(m.crm)}</h4>${det}${alt}<p>Un proyecto no mezcla batches. Solo tú ves estos datos.</p></div>`; }
 const AV_BATCH = () => ({ en: 'This screen and its spare cabinet need more pieces than are left in a single production batch: check availability before quoting it.', ca: 'Aquesta pantalla i el seu cabinet de reserva necessiten més peces de les que queden en un mateix lot de fabricació: consulta la disponibilitat abans d’oferir-la.' })[document.documentElement.lang] || 'Esta pantalla y su cabinet de reserva necesitan más piezas de las que quedan en un mismo lote de fabricación: consulta la disponibilidad antes de ofertarla.';   /* v10.70 · un proyecto nunca mezcla lotes */
-import { calcularLed, lineasCosido, PX_PUERTO, fijaParamsLed, salidasFuente, fijaCarga } from '../screens/led.js?v=12.17';
-import { BR, cargarBrian } from '../screens/brian.js?v=12.17';
+import { calcularLed, lineasCosido, PX_PUERTO, fijaParamsLed, salidasFuente, fijaCarga } from '../screens/led.js?v=12.19';
+import { BR, cargarBrian } from '../screens/brian.js?v=12.19';
 import { leeSitio, pantallaDeSala } from '../screens/sitio.js';   /* v11.54 · el sitio de la petición (sala, sol, público) */   /* v11.49 · todas las reglas del cálculo LED desde los parámetros (servidor) */
 import { HUMAN_PATH } from '../screens/figura.js';
 import { svgPlanoSenal, svgPlanoElec } from './plano-led.js?v=11.13';   /* v10.94 · planos técnicos de señal y de alimentación */
@@ -35,14 +35,14 @@ import '../comun/web.js';   /* v11.67 · página y PDF de cada equipo en la web 
 globalThis.SC_INTERNO = esInterno;   /* v11.19 · los iconos de disponibilidad de ficha.js solo se pintan con el acceso interno */
 import '../comun/ficha.js?v=11.35';   /* v10.50 · con versión: el icono de disponibilidad es nuevo y una copia vieja en caché no lo tendría */
 import '../comun/voz.js';
-import { idiomaInicial, idioma, fijaIdioma, vigila, tr, IDIOMAS, NOMBRE } from './idiomas.js?v=12.17';
+import { idiomaInicial, idioma, fijaIdioma, vigila, tr, IDIOMAS, NOMBRE } from './idiomas.js?v=12.19';
 /* v12.6 · distancias mínima y óptima con las reglas de los parámetros (metros por mm de pitch y factor de la óptima), como «Nítida desde» */
 const dMinM = (m) => m.pitch * (BR['led.distancia.metrosPorMmPitch'] || 1), dOptM = (m) => dMinM(m) * (BR['led.distancia.optimaFactor'] || 3);
 const kwMed = (kw) => kw * (BR['led.consumo.medio'] || 33) / 100;   /* v12.7 · consumo medio = % del máximo (parámetros led.consumo.medio, 33 por defecto); los circuitos siguen con el máximo */
 /* v12.6 · (coherencia 06-12) el idioma acompaña al salto a otra app de la familia: ?lang=<actual> en los enlaces de la barra AVHUB */
 ['click', 'auxclick'].forEach((ev) => document.addEventListener(ev, (e) => { const a = e.target && e.target.closest && e.target.closest('nav.fam a[href^="http"]'); if (!a) return; try { const u = new URL(a.href); u.searchParams.set('lang', idioma()); a.href = u.href; } catch (er) {} }, true));
 idiomaInicial();   /* el idioma guardado de la familia SCREENS o, la primera vez, el del navegador */
-const ELEC = globalThis.SC_ELEC, FICHA = globalThis.SC_FICHA, VERSION = 'SCREENS v12.18';
+const ELEC = globalThis.SC_ELEC, FICHA = globalThis.SC_FICHA, VERSION = 'SCREENS v12.19';
 /* v11.79 · «sin solución» explicado, como SYSTEMS: los procesadores más cercanos y qué les falta */
 function porQueSinProc(r) {
   return (ELEC.ELEC_DEVICES || []).filter((d) => !d.reproductor).map((d) => { const f = [];
@@ -251,7 +251,7 @@ function interpreta(raw, nueva) {
   /* v10.63 · una petición nueva empieza de cero en lo que se puede pedir por escrito (no hereda «transparente», el sol ni la resolución de la anterior) */
   if (d || cabs || px || mod) { E.transp = false; E.sol = ''; E.resMin = ''; E.nitsMin = 0;
     /* v11.34 · y tampoco hereda exterior ni alquiler: si el texto ha cambiado y ya no los nombra, vuelve a interior y fija (con el mismo texto, lo elegido con los botones se respeta) */
-    if (nueva) { E.tipo = DEF.tipo; E.clase = DEF.clase; } }
+    if (nueva) { E.tipo = DEF.tipo; E.clase = DEF.clase; E.backup = DEF.backup; E.escalador = DEF.escalador; E.conexion = DEF.conexion; E.marca = DEF.marca; } }   /* v12.19 · tampoco hereda la electrónica mínima, el backup ni el mediaserver de la petición anterior */
   /* v11.34 · «no hace falta que sea de exterior», «no exterior», «not outdoor»: un exterior negado es interior; «dentro de…» también */
   const tu = t.replace(/(?:\bno\b|\bnot\b|n't|\bsin\b|\bsense\b|\bwithout\b|\btampoco\b|\bni\b)[^.,;:!?\n]{0,45}?(?:exterior|outdoor|outside|intemperie|aire libre|aire lliure|fachada|facana|facade|\bcalle\b|carrer|street|terraza|terrassa)/g, ' interior ');
   if (/escaparate|vitrina|shop ?window|storefront|aparador/.test(t)) { E.tipo = 'ESCAPARATE'; v.push('escaparate'); }
@@ -262,10 +262,10 @@ function interpreta(raw, nueva) {
     if (ts.length === 1 && ts[0] !== E.tipo) { E.tipo = ts[0]; v.push((ts[0] === 'OUTDOOR' ? 'exterior' : ts[0] === 'ESCAPARATE' ? 'escaparate' : 'interior') + ' (deducido por ' + E.fam + ')'); } }
   if (/alquiler|lloguer|rental|\brent\b|evento|event|esdeveniment|\bgira\b|\btour\b|concierto|concert|feria|fira|escenario|escenari|\bstage\b|temporal/.test(t)) { E.clase = 'RENTAL'; v.push('alquiler'); }
   else if (/instalacion|instal.lacio|instalar|\bfij[oa]\b|\bfix[ae]?\b|fixed|permanent|install/.test(t)) { E.clase = 'INSTALL'; v.push('fija'); }
-  const p = resto.match(/\b(?:pitch|paso|pas|solucio|solucion|solution)\s*(?:de\s*|d'\s*|:\s*)?(\d{1,2}(?:\.\d+)?)|\bp\s?(\d{1,2}(?:\.\d+)?)\b|(\d{1,2}(?:\.\d+)?)\s*(?:mm\s*)?(?:de\s*)?(?:pitch|paso)/) || (() => { const m = resto.match(/(?:^|[^\d.])(\d{1,2}(?:\.\d+)?)\s?p(?![a-z0-9])/); return m && (/\./.test(m[1]) || parseFloat(m[1]) <= 20) ? [0, m[1]] : null; })();
+  const p = resto.match(/\b(?:pitch|paso|pas|solucio|solucion|solution)\s*(?:de\s*|d'\s*|:\s*)?(\d{1,2}(?:\.\d+)?)(?!\s*(?:pantall|monitor|screen|display|cabinet|equip))|\bp\s?(\d{1,2}(?:\.\d+)?)\b|(\d{1,2}(?:\.\d+)?)\s*(?:mm\s*)?(?:de\s*)?(?:pitch|paso)/) || (() => { const m = resto.match(/(?:^|[^\d.])(\d{1,2}(?:\.\d+)?)\s?p(?![a-z0-9])/); return m && (/\./.test(m[1]) || parseFloat(m[1]) <= 20) ? [0, m[1]] : null; })();
   if (p) { E.pitch = parseFloat(p[1] || p[2] || p[3]); E.crm = '';
     /* v10.63 · varios pitch («P2.0 y P1.8»): valen todos y se elige entre ellos con las mismas reglas (encaje, disponibilidad…) */
-    E.pitchOtros = [...resto.matchAll(/\bp\s?(\d{1,2}(?:\.\d+)?)\b|\b(?:pitch|paso|pas|solucio|solucion|solution)\s*(?:de\s*|d'\s*|:\s*)?(\d{1,2}(?:\.\d+)?)/g)].map((x) => parseFloat(x[1] || x[2])).filter((x) => x > 0 && x <= 20 && x !== E.pitch);
+    E.pitchOtros = [...resto.matchAll(/\bp\s?(\d{1,2}(?:\.\d+)?)\b|\b(?:pitch|paso|pas|solucio|solucion|solution)\s*(?:de\s*|d'\s*|:\s*)?(\d{1,2}(?:\.\d+)?)(?!\s*(?:pantall|monitor|screen|display|cabinet|equip))/g)].map((x) => parseFloat(x[1] || x[2])).filter((x) => x > 0 && x <= 20 && x !== E.pitch);
     v.push('pitch ' + [E.pitch].concat(E.pitchOtros).join(' / ')); } else if (d || v.length) { E.pitch = 0; E.pitchOtros = []; E.crm = ''; }
   /* v12.14 · el pitch pedido manda sobre el entorno que no se ha dicho: si no existe en el entorno por defecto (P8 solo hay en exterior), se deduce el entorno
      que sí lo tiene y se avisa, en lugar de cambiar de pitch en silencio («pedido P8» → «cercano 3,9») */
@@ -286,13 +286,13 @@ function interpreta(raw, nueva) {
   else if (SIT.sol) E.sol = SIT.sol;   /* v11.54 · «le da el sol por la tarde» */
   if (/(sin|sense|without|no) (backup|redundanc)/.test(t)) E.backup = false; else if (/backup|redundan/.test(t)) E.backup = true;
   if (/fibra|fiber|fibre/.test(t)) E.conexion = 'fibra';
-  /* v12.18 · cantidad, marco y electrónica mínima en texto libre (ES/CA/EN): «tres monitors», «3 pantallas», «amb marc», «la mínima electrònica per entrar un HDMI» */
+  /* v12.19 · cantidad, marco y electrónica mínima en texto libre (ES/CA/EN): «tres monitors», «3 pantallas», «amb marc», «la mínima electrònica per entrar un HDMI» */
   { const NU = { un: 1, una: 1, uno: 1, one: 1, dos: 2, dues: 2, two: 2, tres: 3, three: 3, cuatro: 4, quatre: 4, four: 4, cinco: 5, cinc: 5, five: 5, seis: 6, sis: 6, six: 6 };
     const qm = t.match(/(?:\bson\b|\bsom\b|\bsón\b|\bare\b|\bhay\b|\bde\b|\bpara\b|\bper a\b|\bwe need\b|\bnecesito\b|\bnecessito\b|\bsón\b|^|\s)(\d{1,2}|un|una|uno|dos|dues|tres|cuatro|quatre|cinco|cinc|seis|sis|one|two|three|four|five|six)\s+(?:x\s*)?(?:monitor(?:s|es)?|pantalla(?:s)?|pantalles|screens?|displays?|videowalls?|equipos|equips)(?![a-z])/);
     E.uds = qm ? Math.min(99, Math.max(1, NU[qm[1]] || parseInt(qm[1], 10) || 1)) : 1; if (E.uds > 1) v.push(E.uds + ' pantallas');
-    E.marco = /\b(?:con|amb|with)\s+(?:un\s+|el\s+|el\s+seu\s+)?(?:marco|marc|frame|bezel)\b|\b(?:marco|marc|frame)\b/.test(t); if (E.marco) v.push('con marco');
-    if (/(?:minima|minim|minimal|minimum|basic|basica)\s+(?:electronica|electronics?)|(?:electronica|electronics?)\s+(?:minima|minim|minimal|basica)|solo\s+(?:la\s+)?(?:recepto|tarjeta)|nomes\s+(?:la\s+)?(?:recepto|targeta)/.test(t)) { E.escalador = 'sin'; E.backup = false; E.conexion = 'directo'; v.push('electrónica mínima'); }
-    if (/brightsign|bright sign|reproductor|reproductor|media ?player/.test(t)) { E.marca = 'ninguno'; v.push('fuente BrightSign'); } }
+    E.marco = /(?<!\b(?:sin|sense|without|no)\s)\b(?:marco|frame|bezel)\b|\bamb\s+(?:un\s+|el\s+)?marc\b/.test(t); if (E.marco) v.push('con marco');
+    if (/(?:minima|minim|minimal|minimum|basic|basica)\s+(?:electronica|electronics?)|(?:electronica|electronics?)\s+(?:minima|minim|minimal|basica)|solo\s+(?:la\s+)?(?:recepto|tarjeta)|nomes\s+(?:la\s+)?(?:recepto|targeta)/.test(t)) { E.escalador = 'sin'; if (!/\bbackup|redundan/.test(t)) E.backup = false; E.conexion = 'directo'; v.push('electrónica mínima'); }
+    if (/brightsign|bright sign/.test(t) && !/mediaserver|media server|servidor de|content server/.test(t)) { E.marca = 'ninguno'; v.push('fuente BrightSign'); } }
   /* v11.83 · la petición entiende las entradas de vídeo, como SYSTEMS: «2 HDMI 2.0», «NDI», «12G-SDI», «DP 1.4»… y las pone en ENTRADAS */
   { const PAT = [['hdmi21', /hdmi\s*2\.1/], ['hdmi20', /hdmi\s*2(?:\.0)?\b(?!\.1)/], ['hdmi14', /hdmi\s*1\.4/], ['hdmi13', /hdmi\s*1\.3/], ['dp14', /(?:dp|displayport)\s*1\.4/], ['dp12', /(?:dp|displayport)\s*1\.2/], ['dp11', /(?:dp|displayport)\s*1\.1/],
       ['sdi12g', /12\s*g[ -]?sdi/], ['sdi6g', /6\s*g[ -]?sdi/], ['sdi3g', /3\s*g[ -]?sdi|\bhd[ -]?sdi/], ['ndi', /\bndi\b/], ['st2110', /st\s*2110/], ['dvi', /\bdvi\b/], ['vga', /\bvga\b/], ['hdbt4k', /hdbaset\s*4k/], ['hdbt2k', /hdbaset/], ['usb', /\busb\b/]];

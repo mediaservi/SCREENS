@@ -4,7 +4,7 @@
 
 Calculadora de pantallas LED y de proyección, de una sola pantalla a salas inmersivas de cuatro paredes y suelo.
 
-**Web:** https://screens.mediaservi.com · **Versión actual:** v12.19 · **Licencia:** [GPL-3.0](LICENSE)
+**Web:** https://screens.mediaservi.com · **Versión actual:** v12.20 · **Licencia:** [GPL-3.0](LICENSE)
 
 ## Funciones
 - Petición en lenguaje natural (escrita, pegada o dictada) que se convierte en una propuesta técnica.
@@ -13,7 +13,10 @@ Calculadora de pantallas LED y de proyección, de una sola pantalla a salas inme
 - Lista de material y PDF con vista previa.
 - Funciona sin conexión e instalable (PWA) · español, inglés y catalán.
 
-## Cambios de la versión actual (v12.19)
+## Cambios de la versión actual (v12.20)
+- Los avisos nuevos de la petición (cantidad de pantallas, marco, electrónica mínima, BrightSign) están traducidos a catalán e inglés.
+
+_v12.19:_
 - Revisión de la v12.18: «sin marco» ya no activa el aviso de marco; «BrightSign» no anula un mediaserver pedido; «solución 2 pantallas» no se lee como pitch; la petición nueva ya no hereda la electrónica mínima, el backup ni el mediaserver; el arranque limpio no borra al saltar entre páginas de la app.
 
 _v12.18:_

@@ -274,6 +274,7 @@ const MAPA = {
   'Verde: lo que tú decides y entra en el cálculo': ['Green: what you decide, which goes into the calculation', 'Verd: el que tu decideixes i entra en el càlcul'],
   'Blanco: lo que sale del cálculo': ['White: what the calculation gives', 'Blanc: el que surt del càlcul'],
   'Azul: solo cambia lo que se ve, no el cálculo': ['Blue: only changes what you see, not the calculation', 'Blau: només canvia el que es veu, no el càlcul'],
+  'Pide marco: no es una pieza del catálogo, hay que consultarlo.': ['A frame is requested: it is not a catalogue part, it must be checked.', 'Demana marc: no és una peça del catàleg, cal consultar-ho.'], 'con marco': ['with frame', 'amb marc'], 'electrónica mínima': ['minimal electronics', 'electrònica mínima'], 'fuente BrightSign': ['BrightSign source', 'font BrightSign'],
   'Con backup': ['With backup', 'Amb backup'], 'Sin backup': ['No backup', 'Sense backup'],
   /* v10.25 · aviso común de las apps de cálculo */
   'Cálculo automático que puede contener errores: revísalo antes de presupuestar o instalar.': ['Automatic calculation that may contain errors: check it before quoting or installing.', 'Càlcul automàtic que pot contenir errors: revisa’l abans de pressupostar o instal·lar.'],
@@ -506,6 +507,9 @@ const REGLAS = [
   [/^(\d+) zonas de (.+) px · cada una (.+)$/, (m, l) => [`${m[1]} zones of ${m[2]} px · each ${m[3]}`, `${m[1]} zones de ${m[2]} px · cadascuna ${m[3]}`][k(l)]],
   [/^(.+) Mpx repartidos en (\d+) equipos$/, (m, l) => [`${m[1]} Mpx split across ${m[2]} units`, `${m[1]} Mpx repartits en ${m[2]} equips`][k(l)]],
   /* v11.56 · veredicto primero */
+  /* v12.20 · avisos de la petición: cantidad y marco */
+  [/^La petición es de (\d+) pantallas iguales: este cálculo es de UNA; multiplica material y presupuesto por (\d+)\.$/, (m, l) => [`The request is for ${m[1]} identical screens: this calculation is for ONE; multiply the material and the quote by ${m[2]}.`, `La petició és de ${m[1]} pantalles iguals: aquest càlcul és d’UNA; multiplica material i pressupost per ${m[2]}.`][k(l)]],
+  [/^(\d+) pantallas$/, (m, l) => [`${m[1]} screens`, `${m[1]} pantalles`][k(l)]],
   [/^Revisa (\d+) avisos$/, (m, l) => [`Check ${m[1]} warnings`, `Revisa ${m[1]} avisos`][k(l)]],
   [/^Nítida desde (.+) m$/, (m, l) => [`Sharp from ${m[1]}\u00a0m`, `Nítida des de ${m[1]}\u00a0m`][k(l)]],
   [/^(.+) · máx\. (.+)$/, (m, l) => m[1] + ' · ' + ['max. ', 'màx. '][k(l)] + m[2].replace(' / ', ' / ')],

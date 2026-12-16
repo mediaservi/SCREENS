@@ -1,5 +1,8 @@
 # SCREENS · historial de cambios
 
+## v12.20
+- Los avisos nuevos de la petición (cantidad de pantallas, marco, electrónica mínima, BrightSign) están traducidos a catalán e inglés.
+
 ## v12.19
 - Revisión de la v12.18: «sin marco» ya no activa el aviso de marco; «BrightSign» no anula un mediaserver pedido; «solución 2 pantallas» no se lee como pitch; la petición nueva ya no hereda la electrónica mínima, el backup ni el mediaserver; el arranque limpio no borra al saltar entre páginas de la app.
 

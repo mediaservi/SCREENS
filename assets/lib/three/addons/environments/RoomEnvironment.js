@@ -88,7 +88,7 @@ class RoomEnvironment extends Scene {
 
 		// +x
 		const light3 = new Mesh( geometry, createAreaLightMaterial( 17 ) );
-		light3.position.set( 14.904, 12.198, - 1.832 );
+		light3.position.set( 14.904, 12.208, - 1.832 );
 		light3.scale.set( 0.15, 4.265, 6.331 );
 		this.add( light3 );
 
